@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Hidden Valley</title>
+<link rel="icon" href="data:,">
+<!-- Bird's-Eye Hidden Valley: the Hidden Valley model at CanalWay Center, Cleveland, alive. Every model and sound is
+     made in the game's own code (src/). -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8d9294; font-family: system-ui, -apple-system, sans-serif; cursor: default; }
+  canvas { display: block; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 9vmin system-ui; color: #fff; text-shadow: 0 0.06em 0 #2b4a6a; z-index: 20; }
+  /* the name, top left, for the first few seconds */
+  #title { position: fixed; left: calc(env(safe-area-inset-left) + 14px); top: calc(env(safe-area-inset-top) + 12px); z-index: 3; pointer-events: none;
+           font: 900 22px system-ui; color: #fff; text-shadow: 0 2px 0 #2b4a6a, 0 0 10px rgba(0,0,0,0.35); transition: opacity 1.2s; }
+  #title small { display: block; font: 700 13px system-ui; color: #e8f6fb; margin-top: 2px; }
+  #title.away { opacity: 0; }
+  /* three round buttons, top right: straight down again, peek from the side, sound */
+  #buttons { position: fixed; right: calc(env(safe-area-inset-right) + 10px); top: calc(env(safe-area-inset-top) + 10px); z-index: 4; display: flex; flex-direction: column; gap: 10px; }
+  #buttons button { width: 52px; height: 52px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.9); background: rgba(43,74,106,0.55); color: #fff; font-size: 24px;
+                    display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.3); cursor: pointer; }
+  #buttons button:active { transform: scale(0.9); }
+  /* the words that pop out of what he taps: HOOONK! TOOT TOOT! */
+  #words { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+  .word { position: absolute; transform: translate(-50%, -50%); font: 900 30px system-ui; white-space: nowrap; letter-spacing: 0.02em;
+          text-shadow: 0 3px 0 #2b2b2b, 0 0 12px rgba(0,0,0,0.45); animation: word 1.5s ease-out forwards; }
+  @keyframes word { 0% { opacity: 0; transform: translate(-50%, -30%) scale(0.3); } 15% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+                    25% { transform: translate(-50%, -65%) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -160%) scale(1); } }
+  #fps { position: fixed; left: 10px; bottom: 8px; color: #fff; font: 12px ui-monospace, monospace; z-index: 3; pointer-events: none; }
+</style>
+<!-- 👆 No zoom, no text highlight, no long-press bubble: downloads/touch-feel.html -->
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head>
+<body>
+<div id="loading">🦅 …</div>
+<div id="title">Hidden Valley<small>tap anything!</small></div>
+<div id="buttons"><button id="home" aria-label="Look straight down">🦅</button><button id="peek" aria-label="Peek from the side">👀</button><button id="mute" aria-label="Sound">🔊</button></div>
+<div id="words"></div>
+<div id="fps"></div>
+<script src="birdseye.js?v=6e8da05"></script>
+</body>
+</html>
