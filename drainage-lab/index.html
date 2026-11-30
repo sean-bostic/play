@@ -32,7 +32,7 @@
   #bottom { position: fixed; left: calc(var(--sl) + 8px); right: calc(var(--sr) + 8px); bottom: calc(var(--sb) + 8px); display: flex; flex-direction: column; gap: 6px; z-index: 10; pointer-events: none; }
   #bottom > * { pointer-events: auto; }
   #tip { align-self: center; max-width: 560px; text-align: center; font-size: 13px; padding: 6px 12px; background: rgba(12, 24, 34, 0.78); border-radius: 10px; }
-  #tip:empty { display: none; } #tip.warn { background: rgba(140, 30, 20, 0.9); }
+  #tip { pointer-events: none !important; } #tip:empty { display: none; } #tip.warn { background: rgba(140, 30, 20, 0.9); }
   #stormbar { display: flex; gap: 6px; align-items: center; padding: 6px; }
   #stormbar select { flex: 1; min-width: 0; font: 700 13px system-ui; color: var(--text); background: #1d3345; border: 0; border-radius: 9px; padding: 9px 8px; }
   #rain-btn { background: var(--go); color: #04121c; font-weight: 800; border-radius: 9px; padding: 9px 14px; white-space: nowrap; }
@@ -79,9 +79,38 @@
   #labels { position: fixed; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
   #labels div { position: absolute; transform: translate(-50%, -130%); background: rgba(12, 24, 34, 0.85); border-radius: 8px; padding: 3px 7px; font-size: 11px; white-space: nowrap; } #labels div.warn { white-space: normal; width: max-content; max-width: min(300px, 76vw); text-align: center; } #labels div.warn { background: rgba(160, 35, 22, 0.95); }
   #banner { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--st) + 70px); z-index: 12; background: var(--gold); color: #1a1400; border-radius: 12px; padding: 8px 14px; font-weight: 800; display: none; text-align: center; max-width: calc(100vw - 30px); }
-  #toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 190px); z-index: 40; background: #04121ce6; border-radius: 10px; padding: 8px 14px; display: none; max-width: calc(100vw - 40px); text-align: center; }
+  #toast { pointer-events: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 190px); z-index: 40; background: #04121ce6; border-radius: 10px; padding: 8px 14px; display: none; max-width: calc(100vw - 40px); text-align: center; }
+  /* 📱 the drop-in view: close over the ground, a big tray of tools that stay in hand */
+  .drop-done { display: none !important; } body.dropin .drop-done { display: flex !important; background: var(--ok); color: #04121c; } body.dropin #drop-btn { display: none; }
+  #drop-btn { background: #1d4a6a; box-shadow: inset 0 0 0 2px var(--go); }
+  body.dropin #tools { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; gap: 6px; }
+  body.dropin .tool { min-width: 0; min-height: 62px; justify-content: center; font-size: 12px; } body.dropin .tool span { font-size: 28px; }
+  /* the camera card: what an outlet or a basin is doing, in big numbers */
+  #camcard { right: calc(var(--sr) + 8px); top: calc(var(--st) + 80px); width: min(320px, calc(100vw - 16px)); padding: 12px 14px; box-sizing: border-box; z-index: 20; max-height: calc(100vh - var(--st) - var(--sb) - 230px); overflow-y: auto; touch-action: pan-y; border: 1px solid #ffffff1a; }
+  body.raining #camcard, body.special #camcard { top: calc(var(--st) + 8px); max-height: calc(100vh - var(--st) - var(--sb) - 110px); }
+  .cc-h { font-weight: 800; font-size: 15px; padding-right: 24px; }
+  .flow { font: 900 46px/1.05 system-ui, -apple-system, sans-serif; letter-spacing: -1px; font-variant-numeric: tabular-nums; margin: 6px 0 0; background: linear-gradient(100deg, #9ff7ff, #3fb0ff 45%, #b98cff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 8px #2fa8ff77); }
+  .flow small { font-size: 15px; letter-spacing: 0; -webkit-text-fill-color: #cfe3f2; } .flow.small { font-size: 34px; } .flow.dry { filter: grayscale(0.85) opacity(0.75); }
+  .cc-sub { color: var(--dim); font-size: 12px; font-weight: 600; margin: 2px 0 6px; }
+  .xs { width: 100%; height: auto; max-height: 120px; display: block; background: linear-gradient(#8fb6d6, #c6dceb 45%); border-radius: 10px; margin: 6px 0; } .xs-t { font: 700 9px system-ui; fill: #ffffff; paint-order: stroke; stroke: #0007; stroke-width: 2px; }
+  .cc-pick { flex-wrap: nowrap; } .cc-pick .btn { text-align: center; flex: 1 1 0; min-width: 0; } .cc-pick .cc-ride { flex: 0 0 64px; } .cc-pick .btn small { font-size: 11px; } #camcard .row { margin-top: 6px; } #camcard .btn { text-align: center; padding: 11px 8px; }
+  .permit { margin-top: 8px; padding: 9px 12px; border-radius: 10px; color: #241a00; font-weight: 900; font-size: 16px; background: repeating-linear-gradient(135deg, #ffd24a 0 14px, #ffbf1f 14px 28px); box-shadow: 0 0 0 2px #241a00 inset; }
+  .permit small { display: block; font-weight: 600; font-size: 11.5px; }
+  #labels div.permit { background: #ffcc22; color: #241a00; font-weight: 900; font-size: 12px; margin: 0; padding: 4px 8px; box-shadow: 0 0 0 2px #241a00 inset; }
+  .fillbar { height: 10px; border-radius: 5px; background: #ffffff1c; overflow: hidden; margin: 6px 0 2px; } .fillbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3fb0ff, #9ff7ff); transition: width 0.25s; }
+  /* while a camera of its own is on (inside a basin, the flow cam), the building things get out of the way */
+  body.special #top, body.special #tools, body.special #labels, body.special #tip { display: none !important; }
+  /* 🏅 points popping up as the water's caught (Game) */
+  #pops { position: fixed; inset: 0; pointer-events: none; z-index: 7; overflow: hidden; }
+  .pop { position: absolute; transform: translate(-50%, -50%); font: 900 30px system-ui, -apple-system, sans-serif; color: #ffd24a; --o: #3a2600; text-shadow: 2px 0 0 var(--o), -2px 0 0 var(--o), 0 2px 0 var(--o), 0 -2px 0 var(--o), 1.5px 1.5px 0 var(--o), -1.5px -1.5px 0 var(--o), 1.5px -1.5px 0 var(--o), -1.5px 1.5px 0 var(--o), 0 4px 12px #000a; animation: pop 1.5s ease-out forwards; white-space: nowrap; }
+  .pop.basin { color: #8be9ff; --o: #04314a; } .pop.pipe { color: #b9ff8f; --o: #173a00; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(0.4); } 14% { opacity: 1; transform: translate(-50%, -70%) scale(1.3); } 30% { transform: translate(-50%, -90%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -280%) scale(0.9); } }
+  #catch { display: none; font: 900 17px system-ui; color: var(--gold); padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; } body.raining:not(.pro) #catch { display: block; }
+  #catch.bump { animation: bump 0.35s; } @keyframes bump { 40% { transform: scale(1.35); } }
   @media (max-width: 520px) { #stats { font-size: 11px; gap: 1px 8px; } .tool { min-width: 54px; } #title b { max-width: 34vw; } }
-  @media (max-height: 460px) { #tip { display: none; } .tool { flex-direction: row; min-width: 0; } #coach { top: calc(var(--st) + 54px); } }
+  @media (max-height: 460px) { #tip { display: none; } .tool { flex-direction: row; min-width: 0; } #coach { top: calc(var(--st) + 54px); }
+    body.dropin #tools { grid-template-columns: repeat(9, 1fr); } body.dropin .tool { min-height: 50px; flex-direction: column; } body.dropin .tool span { font-size: 24px; }
+    #camcard { top: calc(var(--st) + 8px); width: 440px; padding: 10px 12px; } .cc-main { display: flex; gap: 10px; align-items: center; } .cc-main > * { flex: 1 1 0; min-width: 0; } #toast { left: calc((100vw - 450px) / 2); max-width: calc(100vw - 480px); bottom: auto; top: calc(var(--st) + 70px); } #camcard .cc-sub { margin-bottom: 2px; } #camcard .permit small { display: none; } .cc-pick .btn small { font-size: 10px; } #camcard .btn { padding: 8px 6px; } .permit { margin-top: 4px; padding: 6px 10px; font-size: 14px; } #camcard { max-height: calc(100vh - var(--st) - var(--sb) - 150px); } .flow { font-size: 34px; } .xs { max-height: 72px; } body.raining #camcard, body.special #camcard { max-height: calc(100vh - var(--st) - var(--sb) - 80px); } }
   @media print { body > *:not(#report) { display: none !important; } #report { position: static; display: block; background: #fff; color: #000; box-shadow: none; max-width: none; } #report p, #report td { color: #000 !important; } #report .kpi { background: #eee; } #report .noprint { display: none; } html, body { overflow: visible; height: auto; background: #fff; } }
 </style>
 <!-- 👆 touch feel (downloads/touch-feel.html) -->
@@ -103,6 +132,7 @@
 <body>
 <canvas id="view"></canvas>
 <div id="labels"></div>
+<div id="pops"></div>
 <div id="loading">💧 Drainage<small>building the yard…</small></div>
 
 <div id="top">
@@ -129,7 +159,9 @@
       <b id="storm-name"></b>
       <button id="rain-btn">▶ Rain</button>
       <button id="speed-btn" class="sq">60×</button>
-      <button id="cam-btn" class="sq" title="Next camera">📷</button>
+      <b id="catch">💧 0</b>
+      <button id="cam-btn" class="sq" title="Next camera (C)">📷</button>
+      <button id="flow-btn" class="sq" title="Flow cam: ride the water down the pipe (F)">🌊</button>
       <button id="dry-btn" class="sq" title="Dry the yard">☀️</button>
       <button id="stop-btn" class="sq" title="Stop the storm">⏹</button>
     </div>
@@ -144,7 +176,8 @@
 <div id="result" class="sheet"></div>
 <div id="report" class="sheet"></div>
 <div id="coach" class="sheet"></div>
+<div id="camcard" class="sheet"></div>
 <div id="toast"></div>
-<script src="drainage.js?v=c44f27d"></script>
+<script src="drainage.js?v=8c6fe95"></script>
 </body>
 </html>
