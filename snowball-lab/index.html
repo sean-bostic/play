@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Snowball</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe6ee; font-family: system-ui, -apple-system, sans-serif; }
+  canvas { display: block; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 6vmin system-ui; color: #1d3557; background: #dfe6ee; z-index: 20; }
+  /* the buttons up top: the family, the game, the weather, the view, settings */
+  #bar { position: fixed; left: calc(env(safe-area-inset-left) + 2vmin); top: calc(env(safe-area-inset-top) + 2vmin); z-index: 7; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100vw - 4vmin); }
+  #bar button { min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: rgba(29,53,87,0.82); color: #fff; font: 700 22px system-ui; cursor: pointer; box-shadow: 0 2px 8px #0004; }
+  #bar button.on { background: #f5c242; }
+  #bar button[data-b="mode"] { margin-left: 8px; }
+  #panel { display: none; position: fixed; left: calc(env(safe-area-inset-left) + 2vmin); top: calc(env(safe-area-inset-top) + 2vmin + 54px); z-index: 12; width: min(360px, calc(100vw - 24px));
+    flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(12,22,38,0.88); color: #fff; font: 600 15px system-ui; touch-action: pan-y; }
+  #panel.open { display: flex; }
+  #panel .title { display: flex; justify-content: space-between; align-items: center; color: #fff3b0; font-weight: 800; }
+  #panel button { padding: 10px; border: 0; border-radius: 8px; background: #2c4a73; color: #fff; font: 700 15px system-ui; cursor: pointer; text-align: left; }
+  #panel .title button { padding: 4px 10px; }
+  #panel label { display: grid; grid-template-columns: 90px 1fr 48px; align-items: center; gap: 8px; }
+  #panel label b { text-align: right; }
+  #panel .hint { font-size: 13px; color: #cfe0f2; }
+  #stats { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 2vmin + 56px); transform: translateX(-50%); z-index: 5; padding: 4px 12px; border-radius: 10px; pointer-events: none;
+    background: rgba(12,22,38,0.5); color: #fff; font: 700 15px system-ui; white-space: nowrap; }
+  #stats:empty { display: none; }
+  /* the match's snowmen and your snowballs (snow.js drawHud) */
+  #snowhud { display: none; position: fixed; right: calc(env(safe-area-inset-right) + 2vmin); top: calc(env(safe-area-inset-top) + 2vmin); z-index: 6; padding: 6px 10px; border-radius: 12px;
+    background: rgba(12,22,38,0.6); color: #fff; font: 800 18px system-ui; pointer-events: none; }
+  #snowhud.show { display: block; }
+  #snowhud .team { display: grid; grid-template-columns: auto 70px 40px; align-items: center; gap: 6px; padding: 2px 6px; border-left: 4px solid var(--c); margin: 2px 0; }
+  #snowhud .team em { height: 10px; border-radius: 5px; background: #fff3; overflow: hidden; }
+  #snowhud .team em i { display: block; height: 100%; background: var(--c); border-radius: 5px; transition: width 0.3s; }
+  #snowhud .team b { text-align: right; font-size: 14px; }
+  #snowhud .team.me { background: #fff2; }
+  #snowhud .free { padding: 2px 6px; font-size: 15px; }
+  #snowhud div { display: flex; justify-content: space-between; gap: 10px; padding: 1px 4px; border-radius: 6px; }
+  #snowhud .ammo { display: block; margin-top: 4px; text-align: center; font-size: 15px; background: none !important; color: #fff !important; }
+  #snowhud i { font-weight: 600; font-size: 12px; font-style: normal; }
+  @media (max-width: 640px) { #snowhud { top: calc(env(safe-area-inset-top) + 2vmin + 104px); font-size: 15px; } #stats { top: calc(env(safe-area-inset-top) + 2vmin + 104px); left: calc(env(safe-area-inset-left) + 2vmin); transform: none; } }
+  #charge { display: none; position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12vmin); transform: translateX(-50%); width: min(260px, 50vw); height: 16px; border-radius: 8px;
+    background: rgba(12,22,38,0.6); border: 2px solid #fff; overflow: hidden; z-index: 6; pointer-events: none; }
+  #charge.show { display: block; }
+  #charge i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8fd3ff, #f5c242, #e0483c); }
+  #banner { position: fixed; left: 0; right: 0; top: 30%; width: fit-content; max-width: 84vw; margin: 0 auto; padding: 1vmin 6vmin; text-align: center; pointer-events: none; z-index: 10; opacity: 0;
+    font: 800 max(15px, 3.2vmin)/1.25 "Avenir Next", Avenir, system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #f5c242;
+    background: radial-gradient(closest-side, rgba(8,10,18,0.55), rgba(8,10,18,0)); text-shadow: 0 0 2px #000, 0 1px 3px #000c; }
+  #banner.show { animation: banner 2s ease-out forwards; }
+  @keyframes banner { 0% { opacity: 0; transform: scale(1.2); } 8% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+  #hint { position: fixed; left: 50%; bottom: 4vmin; transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 10px; background: rgba(12,22,38,0.75); color: #fff;
+    font: 600 14px system-ui; opacity: 0; transition: opacity 0.5s; pointer-events: none; white-space: nowrap; }
+  #hint.show { opacity: 1; }
+</style>
+<!-- 👆 No zoom, no text highlight, no long-press bubble: downloads/touch-feel.html -->
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head>
+<body>
+<div id="loading">❄️ Snowball…</div>
+<div id="bar"></div>
+<div id="panel"></div>
+<div id="stats"></div>
+<div id="snowhud"></div>
+<div id="charge"><i></i></div>
+<div id="banner"></div>
+<div id="hint">Arrows / WASD run · Space throws (hold: harder) · R rolls a snowball (3 high: a snowman) · V 1st / 3rd person · Tab the next one</div>
+<script src="snowball.js?v=cd27cff"></script>
+</body>
+</html>
