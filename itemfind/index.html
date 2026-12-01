@@ -24,5 +24,16 @@
     addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   })();
 </script>
+<!-- no zooming the page at all (the user, 2026-12-01): the picture fits the screen and the game's magnifying glass is
+     the only way to look closer. Blocks Ctrl/Cmd + - 0, Ctrl+wheel and trackpad pinch (Chrome, the Mac app),
+     double-tap zoom, and Safari's pinch (gesture events, above). -->
+<script id="no-zoom">
+  (() => {
+    addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+    addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_', '0'].includes(e.key)) e.preventDefault(); });
+    addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchstart', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
 </head>
-<body><div id="app"></div><script src="art/shapes.js?v=738f049"></script><script src="itemfind.js?v=738f049"></script></body></html>
+<body><div id="app"></div><script src="art/shapes.js?v=632ad7b"></script><script src="itemfind.js?v=632ad7b"></script></body></html>
