@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a2520">
+<title>Marble Run</title>
+<!-- Marble Run (Dad Hour Studios): build glow-green marble track on the basement floor and let the marble go.
+     The physics is in src/core (no page needed: npm test). The basement is Callsign's, imported live (src/level.js). -->
+<style>
+  :root { --panel: rgba(28, 24, 20, 0.62); --line: rgba(255, 245, 225, 0.18); --ink: #fbf7ef; --dim: #c9bfae; --green: #9be84a; --yellow: #f2c418; --red: #d8443c;
+          --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+          --sl: env(safe-area-inset-left); --sr: env(safe-area-inset-right); --st: env(safe-area-inset-top); --sb: env(safe-area-inset-bottom); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2520; color: var(--ink); font-family: var(--sans); }
+  canvas#view { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+  .glass { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+  #top { position: fixed; left: calc(var(--sl) + 12px); top: calc(var(--st) + 10px); pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  #top b { font-size: 16px; letter-spacing: 0.04em; } #top b i { font-style: normal; color: var(--green); }
+  #status { display: block; font-size: 12px; color: var(--dim); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  #side { position: fixed; right: calc(var(--sr) + 10px); top: calc(var(--st) + 10px); display: flex; flex-direction: column; gap: 8px; }
+  #side button { width: 50px; height: 50px; border-radius: 14px; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  #side button.on { background: rgba(155, 232, 74, 0.35); border-color: var(--green); }
+  #b-run { background: rgba(155, 232, 74, 0.85) !important; border-color: #d7ff9e !important; color: #13210a; font-size: 24px !important; }
+  #b-run.on { background: rgba(216, 68, 60, 0.85) !important; border-color: #ffb0a8 !important; color: #fff; }
+  #b-erase.on { background: rgba(216, 68, 60, 0.55) !important; border-color: #ffb0a8 !important; }
+
+  #tray { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 10px); display: flex; gap: 6px; padding: 6px; border-radius: 18px; max-width: calc(100vw - 20px); box-sizing: border-box; }
+  #tray button { width: 64px; height: 64px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid transparent; flex: 0 1 64px; min-width: 0; }
+  #tray button svg { width: 40px; height: 36px; }
+  #tray button span { font-size: 10.5px; color: var(--dim); white-space: nowrap; }
+  #tray button.on { background: rgba(155, 232, 74, 0.22); border-color: var(--green); }
+  #tray button.on span { color: var(--ink); }
+  body.erasing #tray, body.running #tray { opacity: 0.45; }
+
+  #lift { position: fixed; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 92px); display: flex; flex-direction: column; align-items: center; border-radius: 14px; padding: 4px; gap: 2px; }
+  #lift button { width: 50px; height: 44px; font-size: 20px; border-radius: 10px; }
+  #lift button:active { background: rgba(242, 196, 24, 0.35); }
+  #lift .lv { font: 700 15px var(--sans); color: var(--yellow); text-align: center; line-height: 1.05; }
+  #lift .lv small { display: block; font-size: 9.5px; font-weight: 500; color: var(--dim); letter-spacing: 0.04em; }
+  body.erasing #lift { display: none; }
+
+  #hint { position: fixed; left: 50%; bottom: calc(var(--sb) + 96px); transform: translateX(-50%); padding: 8px 14px; border-radius: 12px; font-size: 13.5px; text-align: center; max-width: min(78vw, 420px); pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+  #hint.show { opacity: 1; }
+
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 72dvh; display: none; flex-direction: column; padding: 14px calc(var(--sr) + 16px) calc(var(--sb) + 14px) calc(var(--sl) + 16px); box-sizing: border-box; border-radius: 18px 18px 0 0; background: rgba(30, 26, 22, 0.94); border-top: 1px solid var(--line); z-index: 5; }
+  .sheet.open { display: flex; }
+  .sheet h2 { margin: 0 0 4px; font-size: 18px; } .sheet p.lede { margin: 0 0 10px; color: var(--dim); font-size: 13px; }
+  .sheet .scroll { overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; min-height: 0; flex: 1; display: grid; gap: 6px; align-content: start; }
+  .row { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+  .row .t { flex: 1; min-width: 0; } .row .t b { display: block; font-size: 14.5px; } .row .t span { display: block; font-size: 12px; color: var(--dim); }
+  .btn { min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.07); font-weight: 600; font-size: 14px; }
+  .btn.go { background: rgba(155, 232, 74, 0.85); color: #13210a; border-color: #d7ff9e; }
+  .btn.x { min-width: 44px; padding: 0; color: #ffb0a8; }
+  .savebar { display: flex; gap: 8px; margin: 0 0 10px; } .savebar input { flex: 1; min-width: 0; min-height: 44px; border-radius: 11px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.3); color: var(--ink); padding: 0 12px; font: 15px var(--sans); }
+  .foot { display: flex; gap: 8px; padding-top: 10px; } .foot .btn { flex: 1; }
+  .empty { color: var(--dim); font-size: 13px; padding: 6px 2px; }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    #side { flex-direction: column; gap: 5px; top: calc(var(--st) + 6px); } #side button { width: 44px; height: 44px; font-size: 19px; border-radius: 12px; }
+    #tray button { width: 58px; height: 52px; } #tray button svg { width: 34px; height: 28px; } #tray { bottom: calc(var(--sb) + 6px); padding: 4px; }
+    #lift { bottom: auto; top: calc(var(--st) + 6px); right: calc(var(--sr) + 62px); flex-direction: row; } #lift button { width: 42px; height: 40px; }
+    #hint { bottom: calc(var(--sb) + 72px); }
+    .sheet { left: auto; top: 0; width: min(50vw, 440px); max-height: none; border-radius: 0; border-top: 0; border-left: 1px solid var(--line); padding-top: calc(var(--st) + 12px); }
+  }
+  @media (pointer: fine) { #keys { display: block !important; } }
+  #keys { display: none; position: fixed; left: calc(var(--sl) + 12px); bottom: 12px; font-size: 11px; color: var(--dim); text-shadow: 0 1px 2px #000; pointer-events: none; line-height: 1.6; }
+  #keys b { color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+  @media (max-width: 1000px) { #keys { display: none !important; } }
+</style>
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<header id="top"><b>Marble <i>Run</i></b><span id="status">Loading the basement…</span></header>
+<nav id="side">
+  <button id="b-run" class="glass" aria-label="Start the marble">▶</button>
+  <button id="b-cam" class="glass" aria-label="Switch camera">🎥</button>
+  <button id="b-erase" class="glass" aria-label="Erase pieces">🗑️</button>
+  <button id="b-save" class="glass" aria-label="Save and load tracks">💾</button>
+  <button id="b-show" class="glass" aria-label="Showcase">✨</button>
+  <button id="b-glow" class="glass" aria-label="Lights off">🌙</button>
+</nav>
+<div id="lift" class="glass">
+  <button id="b-up" aria-label="Add a post">▲</button>
+  <div class="lv"><span id="lv">0</span><small>POSTS</small></div>
+  <button id="b-down" aria-label="Take a post off">▼</button>
+</div>
+<div id="tray" class="glass">
+  <button data-k="S15" aria-label="Short straight"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M13 12v12M27 12v12"/><path d="M13 14h14M13 18h14M13 22h14" stroke-width="1.4"/></g></svg><span>15 cm</span></button>
+  <button data-k="S25" aria-label="Straight"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M13 7v22M27 7v22"/><path d="M13 9h14M13 13h14M13 17h14M13 21h14M13 25h14" stroke-width="1.4"/></g></svg><span>25 cm</span></button>
+  <button data-k="S35" aria-label="Long straight"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M13 2v32M27 2v32"/><path d="M13 5h14M13 9h14M13 13h14M13 17h14M13 21h14M13 25h14M13 29h14" stroke-width="1.4"/></g></svg><span>35 cm</span></button>
+  <button data-k="C15" aria-label="Tight curve"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M6 33a24 24 0 0 1 24-24M14 33a16 16 0 0 1 16-16"/><path d="M8 25l7 2M14 16l5 5M23 11l2 7" stroke-width="1.4"/></g></svg><span>Tight</span></button>
+  <button data-k="C30" aria-label="Wide curve"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M4 32a46 46 0 0 1 32-14M8 34a40 40 0 0 1 28-10" /><path d="M14 26l3 5M26 21l2 5" stroke-width="1.4"/></g></svg><span>Wide</span></button>
+</div>
+<div id="hint" class="glass"></div>
+<div id="keys"><b>Space</b> start · <b>C</b> camera · <b>E</b> erase · <b>1</b>–<b>5</b> pieces · <b>↑</b><b>↓</b> posts · <b>⌫</b> last piece · drag: lay track · right-drag / wheel: look</div>
+
+<section id="sheet-save" class="sheet">
+  <h2>💾 Your tracks</h2>
+  <p class="lede">Saved on this phone. Name it and save, or pick one to load.</p>
+  <div class="savebar"><input id="save-name" maxlength="40" placeholder="Name this track" enterkeyhint="done"><button class="btn go" id="save-go">Save</button></div>
+  <div class="scroll" id="save-list"></div>
+  <div class="foot"><button class="btn" id="save-new">New empty track</button><button class="btn" id="save-close">Close</button></div>
+</section>
+<section id="sheet-show" class="sheet">
+  <h2>✨ Showcase</h2>
+  <p class="lede">Watch a track get built piece by piece, then the marble goes. (It replaces what's on the mat; save yours first.)</p>
+  <div class="scroll" id="show-list"></div>
+  <div class="foot"><button class="btn" id="show-close">Close</button></div>
+</section>
+<script src="marble-run.js?v=9d23e76"></script>
+</body>
+</html>
