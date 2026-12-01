@@ -24,6 +24,9 @@
   #panel label { display: grid; grid-template-columns: 90px 1fr 48px; align-items: center; gap: 8px; }
   #panel label b { text-align: right; }
   #panel .hint { font-size: 13px; color: #cfe0f2; }
+  #panel .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  #panel .row button { padding: 8px 10px; }
+  #panel button.on { background: #f5c242; color: #1d3557; }
   #stats { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 2vmin + 56px); transform: translateX(-50%); z-index: 5; padding: 4px 12px; border-radius: 10px; pointer-events: none;
     background: rgba(12,22,38,0.5); color: #fff; font: 700 15px system-ui; white-space: nowrap; }
   #stats:empty { display: none; }
@@ -78,7 +81,7 @@
 <div id="snowhud"></div>
 <div id="charge"><i></i></div>
 <div id="banner"></div>
-<div id="hint">Arrows / WASD run · Space throws (hold: harder) · R rolls a snowball (3 high: a snowman) · V 1st / 3rd person · Tab the next one</div>
-<script src="snowball.js?v=cd27cff"></script>
+<div id="hint">Arrows / WASD run · Space throws (hold: harder) · R rolls a snowball (3 high: a snowman) · V 1st / 3rd person · Tab the next one · Q slingshot · F catapult (🚩)</div>
+<script src="snowball.js?v=8bfb963"></script>
 </body>
 </html>
