@@ -121,6 +121,8 @@
   <button data-k="C15" aria-label="Tight curve"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M6 33a24 24 0 0 1 24-24M14 33a16 16 0 0 1 16-16"/><path d="M8 25l7 2M14 16l5 5M23 11l2 7" stroke-width="1.4"/></g></svg><span>Tight</span></button>
   <button data-k="C30" aria-label="Wide curve"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M4 32a46 46 0 0 1 32-14M8 34a40 40 0 0 1 28-10" /><path d="M14 26l3 5M26 21l2 5" stroke-width="1.4"/></g></svg><span>Wide</span></button>
   <button data-k="LOOP" aria-label="Loop"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M2 28h16a11 11 0 1 1 6 3h14"/><path d="M15 11l3 3M27 8l-1 4M31 22l-4-1" stroke-width="1.4"/></g></svg><span>Loop</span></button>
+  <button data-k="SPIRAL" aria-label="Spiral"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M20 3v30" stroke="#d9dcdf" stroke-width="2.6"/><path d="M8 6c8-3 24 0 24 2s-16 3-24 6M8 14c8-3 24 0 24 2s-16 3-24 6M8 22c8-3 24 0 24 2s-16 3-24 6"/></g></svg><span>Spiral</span></button>
+  <button data-k="BELL" aria-label="Bell"><svg viewBox="0 0 40 36"><g fill="none" stroke-width="2.2"><path d="M4 30h17M4 27h17" stroke="#9be84a" stroke-width="1.8"/><path d="M30 4v28M30 5h-6" stroke="#5b6f9e"/><path d="M24 7c-5 0-6 4-6 9s-2 7-3 8h18c-1-1-3-3-3-8s-1-9-6-9z" fill="#d9a441" stroke="#f0c86a" stroke-width="1.2"/></g></svg><span>Bell</span></button>
 </div>
 <div id="hint" class="glass"></div>
 <div id="keys"><b>Space</b> start · <b>C</b> camera · <b>E</b> erase · <b>1</b>–<b>5</b> pieces · <b>↑</b><b>↓</b> posts · <b>⌘Z</b> undo · <b>F</b> whole track · drag the glowing end: build · drag elsewhere: turn · right/shift-drag: slide · wheel: zoom</div>
@@ -130,7 +132,7 @@
   <p class="lede">Saved on this phone. Name it and save, or pick one to load.</p>
   <div class="savebar"><input id="save-name" maxlength="40" placeholder="Name this track" enterkeyhint="done"><button class="btn go" id="save-go">Save</button></div>
   <div class="scroll" id="save-list"></div>
-  <div class="foot"><button class="btn" id="save-new">New empty track</button><button class="btn" id="save-close">Close</button></div>
+  <div class="foot"><button class="btn" id="save-new">New empty track</button><button class="btn" id="save-table">New, on the table</button><button class="btn" id="save-close">Close</button></div>
 </section>
 <section id="sheet-show" class="sheet">
   <h2>✨ Showcase</h2>
@@ -138,6 +140,6 @@
   <div class="scroll" id="show-list"></div>
   <div class="foot"><button class="btn" id="show-close">Close</button></div>
 </section>
-<script src="marble-run.js?v=6737020"></script>
+<script src="marble-run.js?v=accd190"></script>
 </body>
 </html>
