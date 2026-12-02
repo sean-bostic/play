@@ -35,7 +35,13 @@
   #tray button span { font-size: 10.5px; color: var(--dim); white-space: nowrap; }
   #tray button.on { background: rgba(155, 232, 74, 0.22); border-color: var(--green); }
   #tray button.on span { color: var(--ink); }
-  body.erasing #tray, body.running #tray { opacity: 0.45; }
+  body.erasing #tray { opacity: 0.45; }
+
+  /* undo and "frame the whole track": top left, under the name, where a thumb finds them in either orientation */
+  #tools { position: fixed; left: calc(var(--sl) + 10px); top: calc(var(--st) + 52px); display: flex; flex-direction: column; gap: 8px; }
+  #tools button { width: 50px; height: 50px; border-radius: 14px; font-size: 22px; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; }
+  #tools button.off { opacity: 0.4; }
+  #tools button:active, #side button:active { transform: scale(0.94); }
 
   #lift { position: fixed; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 92px); display: flex; flex-direction: column; align-items: center; border-radius: 14px; padding: 4px; gap: 2px; }
   #lift button { width: 50px; height: 44px; font-size: 20px; border-radius: 10px; }
@@ -44,7 +50,7 @@
   #lift .lv small { display: block; font-size: 9.5px; font-weight: 500; color: var(--dim); letter-spacing: 0.04em; }
   body.erasing #lift { display: none; }
 
-  #hint { position: fixed; left: 50%; bottom: calc(var(--sb) + 96px); transform: translateX(-50%); padding: 8px 14px; border-radius: 12px; font-size: 13.5px; text-align: center; max-width: min(78vw, 420px); pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+  #hint { position: fixed; left: 50%; bottom: calc(var(--sb) + 96px); transform: translateX(-50%); padding: 8px 14px; border-radius: 12px; font-size: 13.5px; text-align: center; width: max-content; max-width: min(92vw, 420px); box-sizing: border-box; white-space: pre-line; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
   #hint.show { opacity: 1; }
 
   .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 72dvh; display: none; flex-direction: column; padding: 14px calc(var(--sr) + 16px) calc(var(--sb) + 14px) calc(var(--sl) + 16px); box-sizing: border-box; border-radius: 18px 18px 0 0; background: rgba(30, 26, 22, 0.94); border-top: 1px solid var(--line); z-index: 5; }
@@ -65,6 +71,7 @@
     #tray button { width: 58px; height: 52px; } #tray button svg { width: 34px; height: 28px; } #tray { bottom: calc(var(--sb) + 6px); padding: 4px; }
     #lift { bottom: auto; top: calc(var(--st) + 6px); right: calc(var(--sr) + 62px); flex-direction: row; } #lift button { width: 42px; height: 40px; }
     #hint { bottom: calc(var(--sb) + 72px); }
+    #tools { top: calc(var(--st) + 46px); gap: 5px; } #tools button { width: 44px; height: 44px; font-size: 19px; border-radius: 12px; }
     .sheet { left: auto; top: 0; width: min(50vw, 440px); max-height: none; border-radius: 0; border-top: 0; border-left: 1px solid var(--line); padding-top: calc(var(--st) + 12px); }
   }
   @media (pointer: fine) { #keys { display: block !important; } }
@@ -98,6 +105,10 @@
   <button id="b-show" class="glass" aria-label="Showcase">✨</button>
   <button id="b-glow" class="glass" aria-label="Lights off">🌙</button>
 </nav>
+<nav id="tools">
+  <button id="b-undo" class="glass off" aria-label="Undo">↩️</button>
+  <button id="b-fit" class="glass" aria-label="Show the whole track">🎯</button>
+</nav>
 <div id="lift" class="glass">
   <button id="b-up" aria-label="Add a post">▲</button>
   <div class="lv"><span id="lv">0</span><small>POSTS</small></div>
@@ -111,7 +122,7 @@
   <button data-k="C30" aria-label="Wide curve"><svg viewBox="0 0 40 36"><g stroke="#9be84a" stroke-width="2.2" fill="none"><path d="M4 32a46 46 0 0 1 32-14M8 34a40 40 0 0 1 28-10" /><path d="M14 26l3 5M26 21l2 5" stroke-width="1.4"/></g></svg><span>Wide</span></button>
 </div>
 <div id="hint" class="glass"></div>
-<div id="keys"><b>Space</b> start · <b>C</b> camera · <b>E</b> erase · <b>1</b>–<b>5</b> pieces · <b>↑</b><b>↓</b> posts · <b>⌫</b> last piece · drag: lay track · right-drag / wheel: look</div>
+<div id="keys"><b>Space</b> start · <b>C</b> camera · <b>E</b> erase · <b>1</b>–<b>5</b> pieces · <b>↑</b><b>↓</b> posts · <b>⌘Z</b> undo · <b>F</b> whole track · drag the glowing end: build · drag elsewhere: turn · right/shift-drag: slide · wheel: zoom</div>
 
 <section id="sheet-save" class="sheet">
   <h2>💾 Your tracks</h2>
@@ -126,6 +137,6 @@
   <div class="scroll" id="show-list"></div>
   <div class="foot"><button class="btn" id="show-close">Close</button></div>
 </section>
-<script src="marble-run.js?v=9d23e76"></script>
+<script src="marble-run.js?v=7c99f23"></script>
 </body>
 </html>
