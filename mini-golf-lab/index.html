@@ -56,7 +56,25 @@
   #pad::before, #pad::after { content: ''; position: absolute; background: rgba(0,0,0,0.12); }
   #pad::before { left: 50%; top: 8px; bottom: 8px; width: 1px; } #pad::after { top: 50%; left: 8px; right: 8px; height: 1px; }
   #dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px #fff; left: 50%; top: 50%; }
-  #shape span { font-size: 10.5px; color: var(--dim); white-space: nowrap; }
+  #shape span { font-size: 10.5px; color: var(--dim); text-align: center; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; }
+  #shape .ttl { font-size: 9px; letter-spacing: 0.08em; min-height: 0; }
+  #shape-btn { font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 9px; padding: 0 6px; min-height: 30px; width: 100%; }
+  #shape-btn b { color: var(--ink); }
+  body.range #b-read { display: none; }
+  #go { touch-action: none; }
+  #card .ro { display: grid; grid-template-columns: auto auto auto auto; gap: 1px 8px; margin: 4px 0 3px; font-size: 12px; }
+  #card .ro .rh { grid-column: 1 / -1; color: var(--yellow); font-weight: 700; }
+  #card .ro b { text-align: right; }
+  .menu { max-width: 420px !important; display: flex; flex-direction: column; gap: 10px; }
+  .menu h2 { font-size: 24px !important; } .menu p { margin-bottom: 2px !important; }
+  .mbtn { min-height: 56px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.08); font-weight: 700; font-size: 17px; padding: 6px 14px; text-align: left; }
+  .mbtn small, .seg small { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-top: 2px; }
+  .mbtn.go { background: rgba(143, 227, 107, 0.88); color: #10200b; border-color: #d9ffc6; } .mbtn.go small { color: #24401a; }
+  .mbtn:active, .seg button:active { filter: brightness(1.25); }
+  .mrow { display: flex; gap: 10px; } .mrow .mbtn { flex: 1; font-size: 15px; text-align: center; padding: 6px 8px; }
+  .mlabel { font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 -4px; }
+  .seg { display: flex; gap: 8px; } .seg button { flex: 1; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 17px; }
+  .seg button.on { background: rgba(246, 210, 58, 0.9); color: #231c00; border-color: #fff1a8; } .seg button.on small { color: #4a3d00; }
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
@@ -120,10 +138,9 @@
 <canvas id="view"></canvas>
 <div id="card" class="glass"><div class="h">Mini <i>Golf</i></div><div id="cardtext" class="k">Loading the basement…</div></div>
 <nav id="top">
+  <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
   <button id="b-read" class="glass" aria-label="Read the green">👁️<small>READ</small></button>
-  <button id="b-card" class="glass" aria-label="Scorecard">📋<small>CARD</small></button>
-  <button id="b-mute" class="glass" aria-label="Sound on or off">🔊<small>SOUND</small></button>
 </nav>
 <div id="bottom">
   <div id="club" class="glass">
@@ -135,18 +152,27 @@
     <div id="meter" class="glass"><div class="fill"></div><div class="over"></div><div class="win"></div><div class="zero"></div><div class="full"></div><div class="mark"></div><div class="set hidden"></div><div class="cursor"></div></div>
     <button id="go">SWING<small>tap: start · power · accuracy</small></button>
   </div>
-  <div id="shape" class="glass"><div id="pad"><div id="dot"></div></div><span id="shape-label">Straight</span></div>
+  <div id="shape" class="glass"><span class="ttl">HIT THE BALL</span><div id="pad" aria-label="Where the club meets the ball"><div id="dot"></div></div><span id="shape-label">Middle of the ball</span><button id="shape-btn">Shape: <b>straight</b></button></div>
 </div>
 <div id="hint" class="glass">Drag anywhere to aim</div>
 <div id="intro" class="glass hidden"></div>
 <div id="toast" class="glass"><b></b><span></span></div>
-<div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>S</b> high/low · <b>A</b><b>D</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card</div>
+<div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>Esc</b> menu</div>
 <section id="sheet-card" class="sheet"><div class="box">
   <h2 id="sc-title">Scorecard</h2><p id="sc-sub"></p>
   <table class="sc" id="sc-table"></table>
   <div class="row"><button class="btn" id="sc-new">New round</button><button class="btn go" id="sc-close">Back to it</button></div>
 </div></section>
+<section id="sheet-menu" class="sheet"><div class="box menu">
+  <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
+  <button class="mbtn go" id="m-play">⛳ Play the course</button>
+  <button class="mbtn" id="m-range">🎯 Driving range</button>
+  <div class="mlabel">Swing</div>
+  <div id="m-style" class="seg"><button data-s="meter">Meter<small>tap · tap · tap</small></button><button data-s="swipe">Swipe<small>pull down · flick up</small></button></div>
+  <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-sound">🔊 Sound: on</button></div>
+  <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
+</div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=bcd2cf7"></script>
+<script src="mini-golf.js?v=6a50f33"></script>
 </body>
 </html>
