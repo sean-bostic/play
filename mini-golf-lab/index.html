@@ -132,7 +132,10 @@
   #meter { height: 14px !important; } #go { height: 46px !important; font-size: 16px !important; border-radius: 14px; }
   #shape { position: fixed; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 150px); width: auto !important; padding: 0 !important; gap: 4px !important; background: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   #card > .h { display: none; } #cardtext { color: var(--ink); }
-  #pad { width: 50px !important; height: 50px !important; opacity: 0.92; } #dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
+  #pad { width: 66px !important; height: 66px !important; box-shadow: 0 0 0 3px rgba(10,14,8,0.75), 0 3px 10px rgba(0,0,0,0.55), inset 0 -4px 9px rgba(0,0,0,0.28) !important; } /* (bigger, a dark ring: "the shot shaper is cool but also kind of hard to see") */
+  #pad::before, #pad::after { background: rgba(0,0,0,0.3) !important; }
+  #dot { width: 16px !important; height: 16px !important; margin: -8px 0 0 -8px !important; box-shadow: 0 0 0 2.5px #fff, 0 0 0 4px rgba(0,0,0,0.5) !important; }
+  #shape-btn { font-size: 11px !important; min-height: 26px !important; color: var(--ink) !important; background: rgba(10,14,8,0.78) !important; }
   #shape-btn { min-height: 24px !important; font-size: 10px !important; padding: 0 6px !important; background: var(--panel); white-space: nowrap; }
   @media (orientation: landscape) and (max-height: 500px) { #shape { bottom: calc(var(--sb) + 76px); } }
   /* 🌙 the arc power meter (the user, 2026-12-02, with a picture of a curved, segmented meter round a golfer: "Could we make
@@ -203,6 +206,6 @@
   <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
 </div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=024ab73"></script>
+<script src="mini-golf.js?v=18cd6a8"></script>
 </body>
 </html>
