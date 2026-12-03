@@ -135,6 +135,16 @@
   #pad { width: 50px !important; height: 50px !important; opacity: 0.92; } #dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
   #shape-btn { min-height: 24px !important; font-size: 10px !important; padding: 0 6px !important; background: var(--panel); white-space: nowrap; }
   @media (orientation: landscape) and (max-height: 500px) { #shape { bottom: calc(var(--sb) + 76px); } }
+  /* 🌙 the arc power meter (the user, 2026-12-02, with a picture of a curved, segmented meter round a golfer: "Could we make
+     the power bar look like this somehow? Make it toggleable") */
+  #arc { display: none; position: fixed; left: calc(var(--sl) + 4px); bottom: calc(var(--sb) + 74px); width: 150px; height: 150px; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
+  body.arc #arc { display: block; } body.arc #meter { display: none; }
+  body.mapping #arc { display: none; }
+  #arc .seg { fill: rgba(16, 20, 14, 0.62); stroke: rgba(255,255,255,0.18); stroke-width: 0.6; }
+  #arc .seg.lit { stroke: rgba(255,255,255,0.55); }
+  #arc .win { fill: rgba(255,255,255,0.28); }
+  #arc .tick { stroke-linecap: round; }
+  @media (orientation: landscape) and (max-height: 500px) { #arc { width: 118px; height: 118px; bottom: calc(var(--sb) + 60px); } }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -171,6 +181,7 @@
   </div>
   <div id="shape" class="glass"><span class="ttl">HIT THE BALL</span><div id="pad" aria-label="Where the club meets the ball"><div id="dot"></div></div><span id="shape-label">Middle of the ball</span><button id="shape-btn">Shape: <b>straight</b></button></div>
 </div>
+<svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
 <div id="hint" class="glass">Drag anywhere to aim</div>
 <div id="intro" class="glass hidden"></div>
 <div id="toast" class="glass"><b></b><span></span></div>
@@ -186,10 +197,12 @@
   <button class="mbtn" id="m-range">🎯 Driving range</button>
   <div class="mlabel">Swing</div>
   <div id="m-style" class="seg"><button data-s="meter">Meter<small>tap · tap · tap</small></button><button data-s="swipe">Swipe<small>pull down · flick up</small></button></div>
+  <div class="mlabel">Power meter</div>
+  <div id="m-look" class="seg"><button data-l="bar">Bar<small>the original</small></button><button data-l="arc">Arc<small>curved segments</small></button></div>
   <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-sound">🔊 Sound: on</button></div>
   <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
 </div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=8172a21"></script>
+<script src="mini-golf.js?v=024ab73"></script>
 </body>
 </html>
