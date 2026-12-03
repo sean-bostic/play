@@ -118,6 +118,23 @@
     #intro { bottom: calc(var(--sb) + 190px); }
     #toast { top: 36%; }
   }
+  /* ✂️ minimal (the user, 2026-12-02: "I need a much more minimalistic UI. Cut out the info box ... minimum text or none at all.
+     Move the ball shot shaper ... up a bit and out of the way. The club select should also be tucked in the corner with just the club") */
+  #card { min-width: 0 !important; padding: 4px 10px !important; border-radius: 11px; font-size: 13px !important; max-width: none !important; }
+  #card .h { font-size: 13px !important; font-weight: 700; } #card .h i { color: var(--dim); font-weight: 600; }
+  #top button { width: 40px !important; height: 40px !important; font-size: 17px !important; border-radius: 12px; }
+  #top button small, #go small, #shape .ttl, #shape-label, #c-dist, #c-auto, #club br { display: none !important; }
+  #bottom { flex-wrap: nowrap !important; align-items: stretch; }
+  #club { order: 0 !important; flex: 0 0 auto !important; padding: 3px !important; gap: 0 !important; border-radius: 13px; justify-content: center !important; align-self: flex-end; }
+  #club button { width: 26px !important; height: 44px !important; font-size: 12px !important; color: var(--dim); }
+  #club .name { width: auto !important; min-width: 52px; flex: 0 0 auto !important; } #club .name b { font-size: 14px !important; white-space: nowrap; }
+  #swing { order: 1 !important; flex: 1 1 auto !important; gap: 5px !important; }
+  #meter { height: 14px !important; } #go { height: 46px !important; font-size: 16px !important; border-radius: 14px; }
+  #shape { position: fixed; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 150px); width: auto !important; padding: 0 !important; gap: 4px !important; background: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  #card > .h { display: none; } #cardtext { color: var(--ink); }
+  #pad { width: 50px !important; height: 50px !important; opacity: 0.92; } #dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
+  #shape-btn { min-height: 24px !important; font-size: 10px !important; padding: 0 6px !important; background: var(--panel); white-space: nowrap; }
+  @media (orientation: landscape) and (max-height: 500px) { #shape { bottom: calc(var(--sb) + 76px); } }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -173,6 +190,6 @@
   <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
 </div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=6a50f33"></script>
+<script src="mini-golf.js?v=d10236c"></script>
 </body>
 </html>
