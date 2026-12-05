@@ -78,6 +78,10 @@
   .mbtn small, .seg small { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-top: 2px; }
   .mbtn.go { background: rgba(143, 227, 107, 0.88); color: #10200b; border-color: #d9ffc6; } .mbtn.go small { color: #24401a; }
   .mbtn:active, .seg button:active { filter: brightness(1.25); }
+  .holes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .holes button { min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 15px; text-align: left; padding: 5px 10px; }
+  .holes button small { display: block; font-size: 11px; font-weight: 500; color: var(--dim); }
+  .holes button.on { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.22); }
   .mrow { display: flex; gap: 10px; } .mrow .mbtn { flex: 1; font-size: 15px; text-align: center; padding: 6px 8px; }
   .mlabel { font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 -4px; }
   .seg { display: flex; gap: 8px; } .seg button { flex: 1; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 17px; }
@@ -207,6 +211,8 @@
 <section id="sheet-menu" class="sheet"><div class="box menu">
   <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
   <button class="mbtn go" id="m-play">⛳ Play the course</button>
+  <div class="mlabel">Holes</div>
+  <div id="m-holes" class="holes"></div>
   <button class="mbtn" id="m-range">🎯 Driving range</button>
   <button class="mbtn" id="m-lesson">🎓 Perfect strikes<small>a short lesson: power, timing, the middle of the ball</small></button>
   <div class="mlabel">Swing</div>
@@ -217,6 +223,6 @@
   <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
 </div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=beebc2f"></script>
+<script src="mini-golf.js?v=4f72ee0"></script>
 </body>
 </html>
