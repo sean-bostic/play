@@ -61,6 +61,12 @@
   #shape-btn { font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 9px; padding: 0 6px; min-height: 30px; width: 100%; }
   #shape-btn b { color: var(--ink); }
   body.range #b-read { display: none; }
+  /* READ's key: the slope tint (on the green) and what the lines and dots are */
+  #topo-key { position: fixed; left: calc(var(--sl) + 10px); top: 42%; transform: translateY(-50%); padding: 5px 9px 6px; border-radius: 12px; font-size: 11px; line-height: 1.3; pointer-events: none; display: none; color: var(--ink); }
+  body.reading:not(.range) #topo-key { display: block; }
+  #topo-key .bar { width: 132px; height: 7px; border-radius: 4px; margin: 3px 0 1px; background: linear-gradient(90deg, rgba(38,191,217,.15) 0%, #26bfd9 20%, #4dd95a 40%, #ffe633 60%, #ff8c1a 80%, #f2261f 100%); }
+  #topo-key .n { display: flex; justify-content: space-between; width: 132px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  body.mapping #topo-key { display: none; }
   #go { touch-action: none; }
   #card .ro { display: grid; grid-template-columns: auto auto auto auto; gap: 1px 8px; margin: 4px 0 3px; font-size: 12px; }
   #card .ro .rh { grid-column: 1 / -1; color: var(--yellow); font-weight: 700; }
@@ -170,7 +176,7 @@
 <nav id="top">
   <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
-  <button id="b-read" class="glass" aria-label="Read the green">👁️<small>READ</small></button>
+  <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
 </nav>
 <div id="bottom">
   <div id="club" class="glass">
@@ -188,6 +194,7 @@
 <div id="hint" class="glass">Drag anywhere to aim</div>
 <div id="intro" class="glass hidden"></div>
 <div id="toast" class="glass"><b></b><span></span></div>
+<div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>a line every 2 cm up · dots roll downhill</div>
 <div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>Esc</b> menu</div>
 <section id="sheet-card" class="sheet"><div class="box">
   <h2 id="sc-title">Scorecard</h2><p id="sc-sub"></p>
@@ -206,6 +213,6 @@
   <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
 </div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=fc95c01"></script>
+<script src="mini-golf.js?v=6b92a71"></script>
 </body>
 </html>
