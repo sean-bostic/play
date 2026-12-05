@@ -42,6 +42,7 @@
   #meter { position: relative; height: 22px; border-radius: 11px; overflow: hidden; }
   #meter .fill { position: absolute; top: 0; bottom: 0; left: 0; background: linear-gradient(90deg, rgba(143,227,107,0.25), rgba(246,210,58,0.6)); }
   #meter .zero { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; }
+  #meter .band { position: absolute; top: 0; bottom: 0; background: rgba(255, 214, 64, 0.38); box-shadow: inset 0 0 0 1.5px #ffd640; }
   #meter .win { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.22); }
   #meter .full { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); }
   #meter .over { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(239,90,76,0.25); }
@@ -152,6 +153,7 @@
   #arc .seg { fill: rgba(16, 20, 14, 0.62); stroke: rgba(255,255,255,0.18); stroke-width: 0.6; }
   #arc .seg.lit { stroke: rgba(255,255,255,0.55); }
   #arc .win { fill: rgba(255,255,255,0.28); }
+  #arc .band { fill: rgba(255, 214, 64, 0.22); stroke: #ffd640; stroke-width: 1.6; }
   #arc .tick { stroke-linecap: round; }
   @media (orientation: landscape) and (max-height: 500px) { #arc { width: 118px; height: 118px; bottom: calc(var(--sb) + 60px); } }
 </style>
@@ -185,7 +187,7 @@
     <button id="c-next" aria-label="Shorter club">▶</button>
   </div>
   <div id="swing">
-    <div id="meter" class="glass"><div class="fill"></div><div class="over"></div><div class="win"></div><div class="zero"></div><div class="full"></div><div class="mark"></div><div class="set hidden"></div><div class="cursor"></div></div>
+    <div id="meter" class="glass"><div class="band"></div><div class="fill"></div><div class="over"></div><div class="win"></div><div class="zero"></div><div class="full"></div><div class="mark"></div><div class="set hidden"></div><div class="cursor"></div></div>
     <button id="go">SWING<small>tap: start · power · accuracy</small></button>
   </div>
   <div id="shape" class="glass"><span class="ttl">HIT THE BALL</span><div id="pad" aria-label="Where the club meets the ball"><div id="dot"></div></div><span id="shape-label">Middle of the ball</span><button id="shape-btn">Shape: <b>straight</b></button></div>
@@ -205,6 +207,7 @@
   <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
   <button class="mbtn go" id="m-play">⛳ Play the course</button>
   <button class="mbtn" id="m-range">🎯 Driving range</button>
+  <button class="mbtn" id="m-lesson">🎓 Perfect strikes<small>a short lesson: power, timing, the middle of the ball</small></button>
   <div class="mlabel">Swing</div>
   <div id="m-style" class="seg"><button data-s="meter">Meter<small>tap · tap · tap</small></button><button data-s="swipe">Swipe<small>pull down · flick up</small></button></div>
   <div class="mlabel">Power meter</div>
@@ -213,6 +216,6 @@
   <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
 </div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=6b92a71"></script>
+<script src="mini-golf.js?v=b24623d"></script>
 </body>
 </html>
