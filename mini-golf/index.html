@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f2a1c">
+<title>Mini Golf</title>
+<!-- Mini Golf (Dad Hour Studios, codename): a tiny golfer playing real golf in the basement. The physics is in src/core
+     (no page needed: npm test). The basement is Callsign's, imported live (src/level.js). -->
+<style>
+  :root { --panel: rgba(18, 26, 16, 0.62); --line: rgba(235, 255, 225, 0.2); --ink: #f6fbf2; --dim: #c2cfba; --green: #8fe36b; --yellow: #f6d23a; --red: #ef5a4c;
+          --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+          --sl: env(safe-area-inset-left); --sr: env(safe-area-inset-right); --st: env(safe-area-inset-top); --sb: env(safe-area-inset-bottom); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1f2a1c; color: var(--ink); font-family: var(--sans); }
+  canvas#view { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+  .glass { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .hidden { display: none !important; }
+
+  #card { position: fixed; left: calc(var(--sl) + 10px); top: calc(var(--st) + 10px); padding: 7px 11px; border-radius: 14px; font-size: 12.5px; line-height: 1.35; pointer-events: none; min-width: 150px; font-variant-numeric: tabular-nums; }
+  #card .h { font-size: 15px; font-weight: 700; } #card .h i { font-style: normal; color: var(--green); }
+  #card .k { color: var(--dim); } #card b { color: var(--ink); }
+  #card .score { color: var(--yellow); font-weight: 700; }
+
+  #top { position: fixed; right: calc(var(--sr) + 10px); top: calc(var(--st) + 10px); display: flex; gap: 7px; }
+  #top button { width: 46px; height: 46px; border-radius: 13px; font-size: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+  #top button small { font-size: 9px; color: var(--dim); margin-top: 2px; }
+  #top button.on { background: rgba(143, 227, 107, 0.35); border-color: var(--green); }
+  #top button.on small { color: var(--ink); }
+  body.mapping #bottom { display: none; }
+
+  #bottom { position: fixed; left: calc(var(--sl) + 10px); right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
+  #bottom > * { pointer-events: auto; }
+  #club { border-radius: 14px; padding: 6px; display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  #club button { width: 38px; height: 50px; border-radius: 10px; font-size: 18px; }
+  #club button:active { background: rgba(255,255,255,0.12); }
+  #club .name { width: 104px; text-align: center; line-height: 1.2; }
+  #club .name b { display: block; font-size: 14.5px; } #club .name span { font-size: 11.5px; color: var(--dim); } #club .name em { font-style: normal; font-size: 10px; color: var(--green); }
+  #swing { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  #meter { position: relative; height: 22px; border-radius: 11px; overflow: hidden; }
+  #meter .fill { position: absolute; top: 0; bottom: 0; left: 0; background: linear-gradient(90deg, rgba(143,227,107,0.25), rgba(246,210,58,0.6)); }
+  #meter .zero { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; }
+  #meter .win { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.22); }
+  #meter .full { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); }
+  #meter .over { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(239,90,76,0.25); }
+  #meter .mark { position: absolute; top: -2px; bottom: -2px; width: 3px; background: rgba(255,255,255,0.45); border-radius: 2px; }
+  #meter .set { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--yellow); }
+  #meter .cursor { position: absolute; top: -3px; bottom: -3px; width: 5px; margin-left: -2px; background: #fff; border-radius: 3px; box-shadow: 0 0 6px #fff; }
+  #go { height: 56px; border-radius: 16px; font-weight: 800; font-size: 19px; letter-spacing: 0.06em; background: rgba(143, 227, 107, 0.88); color: #10200b; border: 1px solid #d9ffc6; }
+  #go.up { background: rgba(246, 210, 58, 0.92); } #go.down { background: rgba(255, 255, 255, 0.92); } #go:disabled { opacity: 0.45; }
+  #go small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.75; }
+  #shape { flex: 0 0 auto; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 3px; border-radius: 14px; padding: 6px 4px 5px; touch-action: none; }
+  #pad { position: relative; width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffffff, #dfe3dc 60%, #b7bdb2); box-shadow: inset 0 -3px 8px rgba(0,0,0,0.25); touch-action: none; }
+  #pad::before, #pad::after { content: ''; position: absolute; background: rgba(0,0,0,0.12); }
+  #pad::before { left: 50%; top: 8px; bottom: 8px; width: 1px; } #pad::after { top: 50%; left: 8px; right: 8px; height: 1px; }
+  #dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px #fff; left: 50%; top: 50%; }
+  #shape span { font-size: 10.5px; color: var(--dim); text-align: center; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; }
+  #shape .ttl { font-size: 9px; letter-spacing: 0.08em; min-height: 0; }
+  #shape-btn { font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 9px; padding: 0 6px; min-height: 30px; width: 100%; }
+  #shape-btn b { color: var(--ink); }
+  body.range #b-read { display: none; }
+  #go { touch-action: none; }
+  #card .ro { display: grid; grid-template-columns: auto auto auto auto; gap: 1px 8px; margin: 4px 0 3px; font-size: 12px; }
+  #card .ro .rh { grid-column: 1 / -1; color: var(--yellow); font-weight: 700; }
+  #card .ro b { text-align: right; }
+  .menu { max-width: 420px !important; display: flex; flex-direction: column; gap: 10px; }
+  .menu h2 { font-size: 24px !important; } .menu p { margin-bottom: 2px !important; }
+  .mbtn { min-height: 56px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.08); font-weight: 700; font-size: 17px; padding: 6px 14px; text-align: left; }
+  .mbtn small, .seg small { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-top: 2px; }
+  .mbtn.go { background: rgba(143, 227, 107, 0.88); color: #10200b; border-color: #d9ffc6; } .mbtn.go small { color: #24401a; }
+  .mbtn:active, .seg button:active { filter: brightness(1.25); }
+  .mrow { display: flex; gap: 10px; } .mrow .mbtn { flex: 1; font-size: 15px; text-align: center; padding: 6px 8px; }
+  .mlabel { font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 -4px; }
+  .seg { display: flex; gap: 8px; } .seg button { flex: 1; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 17px; }
+  .seg button.on { background: rgba(246, 210, 58, 0.9); color: #231c00; border-color: #fff1a8; } .seg button.on small { color: #4a3d00; }
+  body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
+  body.putting #shape { opacity: 0.4; pointer-events: none; }
+
+  #toast { position: fixed; left: 50%; top: 17%; transform: translate(-50%, -50%); padding: 12px 22px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.3s; max-width: 86vw; }
+  #toast.show { opacity: 1; }
+  #toast b { display: block; font-size: 26px; } #toast span { font-size: 14px; color: var(--dim); }
+  #hint { position: fixed; left: 50%; top: calc(var(--st) + 64px); transform: translateX(-50%); padding: 6px 12px; border-radius: 11px; font-size: 12.5px; pointer-events: none; opacity: 0; transition: opacity 0.4s; white-space: nowrap; }
+  #hint.show { opacity: 1; }
+  #intro { position: fixed; left: 50%; bottom: calc(var(--sb) + 96px); transform: translateX(-50%); padding: 10px 18px; border-radius: 16px; text-align: center; max-width: min(88vw, 460px); box-sizing: border-box; pointer-events: none; }
+  #intro b { display: block; font-size: 20px; } #intro .p { color: var(--green); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; } #intro p { margin: 4px 0 0; font-size: 13px; color: var(--dim); } #intro small { display: block; margin-top: 5px; font-size: 11px; color: var(--dim); }
+
+  .sheet { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(8, 12, 6, 0.55); z-index: 5; padding: calc(var(--st) + 10px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px); box-sizing: border-box; }
+  .sheet.open { display: flex; }
+  .sheet .box { background: rgba(24, 32, 20, 0.96); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; max-width: 760px; width: 100%; max-height: 100%; overflow: auto; touch-action: pan-y; box-sizing: border-box; }
+  .sheet h2 { margin: 0 0 2px; font-size: 18px; } .sheet p { margin: 0 0 10px; color: var(--dim); font-size: 13px; }
+  table.sc { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+  table.sc th, table.sc td { border: 1px solid var(--line); padding: 5px 2px; text-align: center; min-width: 26px; }
+  table.sc th { color: var(--dim); font-weight: 600; } table.sc td.t { font-weight: 800; }
+  table.sc td.cur { outline: 2px solid var(--yellow); outline-offset: -2px; }
+  .u2 { color: #9ad8ff; } .u1 { color: #7ff09a; font-weight: 700; } .o1 { color: #ffd08a; } .o2 { color: #ff9a8a; }
+  .row { display: flex; gap: 8px; margin-top: 12px; } .row .btn { flex: 1; }
+  .btn { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); font-weight: 700; font-size: 14px; }
+  .btn.go { background: rgba(143, 227, 107, 0.88); color: #10200b; border-color: #d9ffc6; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--dim); background: #1f2a1c; z-index: 9; }
+  #keys { display: none; position: fixed; right: calc(var(--sr) + 12px); top: calc(var(--st) + 64px); font-size: 11px; color: var(--dim); text-shadow: 0 1px 2px #000; pointer-events: none; line-height: 1.7; text-align: right; }
+  #keys b { color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+  @media (pointer: fine) and (min-width: 1000px) { #keys { display: block; } }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    #card { font-size: 11.5px; padding: 5px 9px; } #card .h { font-size: 13.5px; }
+    #top button { width: 42px; height: 42px; font-size: 18px; }
+    #go { height: 48px; font-size: 17px; } #meter { height: 18px; }
+    #club button { height: 44px; } #pad { width: 64px; height: 64px; } #shape { width: 80px; }
+    #intro { bottom: calc(var(--sb) + 84px); padding: 7px 14px; } #intro b { font-size: 17px; }
+    #hint { top: calc(var(--st) + 8px); }
+  }
+  @media (orientation: portrait) {
+    #top { flex-direction: column; } #card { max-width: calc(100vw - 90px); box-sizing: border-box; }
+    #bottom { flex-wrap: wrap; } #swing { order: -1; flex: 1 1 100%; }
+    #club { flex: 1; justify-content: space-between; } #club .name { flex: 1; }
+    #intro { bottom: calc(var(--sb) + 190px); }
+    #toast { top: 36%; }
+  }
+  /* ✂️ minimal (the user, 2026-12-02: "I need a much more minimalistic UI. Cut out the info box ... minimum text or none at all.
+     Move the ball shot shaper ... up a bit and out of the way. The club select should also be tucked in the corner with just the club") */
+  #card { min-width: 0 !important; padding: 4px 10px !important; border-radius: 11px; font-size: 13px !important; max-width: none !important; }
+  #card .h { font-size: 13px !important; font-weight: 700; } #card .h i { color: var(--dim); font-weight: 600; }
+  #top button { width: 40px !important; height: 40px !important; font-size: 17px !important; border-radius: 12px; }
+  #top button small, #go small, #shape .ttl, #shape-label, #c-dist, #c-auto, #club br { display: none !important; }
+  #bottom { flex-wrap: nowrap !important; align-items: stretch; }
+  #club { order: 0 !important; flex: 0 0 auto !important; padding: 3px !important; gap: 0 !important; border-radius: 13px; justify-content: center !important; align-self: flex-end; }
+  #club button { width: 26px !important; height: 44px !important; font-size: 12px !important; color: var(--dim); }
+  #club .name { width: auto !important; min-width: 52px; flex: 0 0 auto !important; } #club .name b { font-size: 14px !important; white-space: nowrap; }
+  #swing { order: 1 !important; flex: 1 1 auto !important; gap: 5px !important; }
+  #meter { height: 14px !important; } #go { height: 46px !important; font-size: 16px !important; border-radius: 14px; }
+  #shape { position: fixed; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 150px); width: auto !important; padding: 0 !important; gap: 4px !important; background: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  #card > .h { display: none; } #cardtext { color: var(--ink); }
+  #pad { width: 66px !important; height: 66px !important; box-shadow: 0 0 0 3px rgba(10,14,8,0.75), 0 3px 10px rgba(0,0,0,0.55), inset 0 -4px 9px rgba(0,0,0,0.28) !important; } /* (bigger, a dark ring: "the shot shaper is cool but also kind of hard to see") */
+  #pad::before, #pad::after { background: rgba(0,0,0,0.3) !important; }
+  #dot { width: 16px !important; height: 16px !important; margin: -8px 0 0 -8px !important; box-shadow: 0 0 0 2.5px #fff, 0 0 0 4px rgba(0,0,0,0.5) !important; }
+  #shape-btn { font-size: 11px !important; min-height: 26px !important; color: var(--ink) !important; background: rgba(10,14,8,0.78) !important; }
+  #shape-btn { min-height: 24px !important; font-size: 10px !important; padding: 0 6px !important; background: var(--panel); white-space: nowrap; }
+  @media (orientation: landscape) and (max-height: 500px) { #shape { bottom: calc(var(--sb) + 76px); } }
+  /* 🌙 the arc power meter (the user, 2026-12-02, with a picture of a curved, segmented meter round a golfer: "Could we make
+     the power bar look like this somehow? Make it toggleable") */
+  #arc { display: none; position: fixed; left: calc(var(--sl) + 4px); bottom: calc(var(--sb) + 74px); width: 150px; height: 150px; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
+  body.arc #arc { display: block; } body.arc #meter { display: none; }
+  body.mapping #arc { display: none; }
+  #arc .seg { fill: rgba(16, 20, 14, 0.62); stroke: rgba(255,255,255,0.18); stroke-width: 0.6; }
+  #arc .seg.lit { stroke: rgba(255,255,255,0.55); }
+  #arc .win { fill: rgba(255,255,255,0.28); }
+  #arc .tick { stroke-linecap: round; }
+  @media (orientation: landscape) and (max-height: 500px) { #arc { width: 118px; height: 118px; bottom: calc(var(--sb) + 60px); } }
+</style>
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="card" class="glass"><div class="h">Mini <i>Golf</i></div><div id="cardtext" class="k">Loading the basement…</div></div>
+<nav id="top">
+  <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
+  <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
+  <button id="b-read" class="glass" aria-label="Read the green">👁️<small>READ</small></button>
+</nav>
+<div id="bottom">
+  <div id="club" class="glass">
+    <button id="c-prev" aria-label="Longer club">◀</button>
+    <div class="name"><b id="c-name">Driver</b><span id="c-dist">47 yd</span><br><em id="c-auto">AUTO</em></div>
+    <button id="c-next" aria-label="Shorter club">▶</button>
+  </div>
+  <div id="swing">
+    <div id="meter" class="glass"><div class="fill"></div><div class="over"></div><div class="win"></div><div class="zero"></div><div class="full"></div><div class="mark"></div><div class="set hidden"></div><div class="cursor"></div></div>
+    <button id="go">SWING<small>tap: start · power · accuracy</small></button>
+  </div>
+  <div id="shape" class="glass"><span class="ttl">HIT THE BALL</span><div id="pad" aria-label="Where the club meets the ball"><div id="dot"></div></div><span id="shape-label">Middle of the ball</span><button id="shape-btn">Shape: <b>straight</b></button></div>
+</div>
+<svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
+<div id="hint" class="glass">Drag anywhere to aim</div>
+<div id="intro" class="glass hidden"></div>
+<div id="toast" class="glass"><b></b><span></span></div>
+<div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>Esc</b> menu</div>
+<section id="sheet-card" class="sheet"><div class="box">
+  <h2 id="sc-title">Scorecard</h2><p id="sc-sub"></p>
+  <table class="sc" id="sc-table"></table>
+  <div class="row"><button class="btn" id="sc-new">New round</button><button class="btn go" id="sc-close">Back to it</button></div>
+</div></section>
+<section id="sheet-menu" class="sheet"><div class="box menu">
+  <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
+  <button class="mbtn go" id="m-play">⛳ Play the course</button>
+  <button class="mbtn" id="m-range">🎯 Driving range</button>
+  <div class="mlabel">Swing</div>
+  <div id="m-style" class="seg"><button data-s="meter">Meter<small>tap · tap · tap</small></button><button data-s="swipe">Swipe<small>pull down · flick up</small></button></div>
+  <div class="mlabel">Power meter</div>
+  <div id="m-look" class="seg"><button data-l="bar">Bar<small>the original</small></button><button data-l="arc">Arc<small>curved segments</small></button></div>
+  <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-sound">🔊 Sound: on</button></div>
+  <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
+</div></section>
+<div id="loading">Loading the basement…</div>
+<script src="mini-golf.js?v=fc95c01"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
+</body>
+</html>
