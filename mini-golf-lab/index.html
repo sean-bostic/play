@@ -91,6 +91,29 @@
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
+  /* 🎬 the theater: the small row beside Holes, its list, and a replay's words over the picture */
+  .mfolds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mfolds .fold { min-width: 0; padding: 6px 10px; } .mfolds .fold small { display: block; margin: 1px 0 0; }
+  .holes.one { grid-template-columns: 1fr !important; } .holes button.great { border-color: #fff1a8; background: rgba(246, 210, 58, 0.16); }
+  #b-replay.hidden { display: none !important; }
+  #theater { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 4; }
+  body.theater #theater { display: block; }
+  body.theater #bottom, body.theater #arc, body.theater #hint, body.theater #top, body.theater #card, body.theater #toast, body.theater #topo-key, body.theater #keys { opacity: 0 !important; pointer-events: none !important; }
+  #th-title { position: absolute; left: 0; right: 0; top: calc(var(--st) + 9%); text-align: center; font-weight: 900; font-size: clamp(34px, 11vw, 92px); line-height: 1; letter-spacing: 0.02em; color: #ffd84a; opacity: 0;
+              text-shadow: 0 3px 0 #5a3d00, 0 0 22px rgba(0, 0, 0, 0.75), 0 0 3px #000; font-style: italic; padding: 0 12px; }
+  #th-line { position: absolute; left: calc(var(--sl) + 10px); bottom: calc(var(--sb) + 10px); padding: 5px 10px; border-radius: 11px; font-size: 12.5px; max-width: calc(100vw - 150px); box-sizing: border-box; }
+  #th-skip { position: absolute; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); padding: 5px 10px; border-radius: 11px; font-size: 12.5px; color: var(--dim); }
+  #th-end { position: absolute; left: 50%; bottom: calc(var(--sb) + 14px); transform: translateX(-50%); width: min(440px, calc(100vw - 20px)); box-sizing: border-box; padding: 10px; border-radius: 16px; display: none; pointer-events: auto; background: rgba(18, 26, 16, 0.86); }
+  #th-end .row { margin-top: 0; } #th-end .btn { min-height: 48px; padding: 0 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; box-sizing: border-box; }
+  body.th-over #th-end, body.th-gif #th-end { display: block; } body.th-over #th-skip, body.th-over #th-line, body.th-gif #th-skip, body.th-gif #th-line, body.th-gif #th-title { display: none; }
+  #th-buttons.hidden { display: none; }
+  #th-work { display: flex; align-items: center; gap: 10px; font-size: 13.5px; } #th-work.hidden, #th-out.hidden { display: none; } #th-work .bar { flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+  #th-bar { display: block; height: 100%; width: 0; background: var(--green); } #th-work .btn { flex: 0 0 auto; padding: 0 14px; }
+  #th-out { display: flex; gap: 10px; align-items: center; } #th-out .side { flex: 1; min-width: 0; } #th-out p { margin: 0 0 8px; font-size: 12.5px; color: var(--dim); }
+  #th-img { width: 42%; max-width: 190px; border-radius: 8px; border: 1px solid var(--line); -webkit-touch-callout: default; } #th-out .row { flex-wrap: wrap; } #th-out .btn { flex: 1 1 96px; white-space: nowrap; font-size: 13.5px; }
+  /* while the GIF is made the picture is the GIF's shape (16:9), shown whole */
+  body.th-gif canvas#view { object-fit: contain; background: #000; }
+  @media (orientation: portrait) { #th-end { bottom: calc(var(--sb) + 26px); } #th-title { top: calc(var(--st) + 14%); } }
+
   #toast { position: fixed; left: 50%; top: 17%; transform: translate(-50%, -50%); padding: 12px 22px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.3s; max-width: 86vw; }
   #toast.show { opacity: 1; }
   #toast b { display: block; font-size: 26px; } #toast span { font-size: 14px; color: var(--dim); }
@@ -183,6 +206,7 @@
   <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
   <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
+  <button id="b-replay" class="glass hidden" aria-label="Replay the last shot">🎬<small>REPLAY</small></button>
 </nav>
 <div id="bottom">
   <div id="club" class="glass">
@@ -215,7 +239,10 @@
       <button class="mbtn" id="m-settings">⚙️ Settings<small>swing · golfer · sound · a lesson</small></button>
       <button class="mbtn" id="m-multi">👥 Multiplayer<small>coming soon</small></button>
     </div>
-    <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
+    <div class="mfolds">
+      <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
+      <button class="mbtn fold" id="m-theater-row">🎬 Theater<small>replays</small></button>
+    </div>
     <div id="m-holes" class="holes hidden"></div>
     <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
   </div>
@@ -234,8 +261,25 @@
     <div id="mp-soon" class="soon">Coming soon: play a round with family online.</div>
     <div id="mp-live" class="hidden"></div>
   </div>
+  <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
+  <div class="pane hidden" data-pane="theater">
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>🎬 Theater</h2></div>
+    <div id="th-none" class="soon">No replays yet. Your last shot and every great one (a hole in one, an eagle, a chip-in, a long putt) are kept here.</div>
+    <div id="th-list" class="holes one"></div>
+  </div>
 </div></section>
+<!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
+<div id="theater">
+  <div id="th-title"></div>
+  <div id="th-line" class="glass"></div>
+  <div id="th-skip" class="glass">tap to skip</div>
+  <div id="th-end" class="glass">
+    <div id="th-buttons" class="row"><button class="btn" id="th-again">↻ Again</button><button class="btn" id="th-gif">💾 Save GIF</button><button class="btn go" id="th-done">Done</button></div>
+    <div id="th-work" class="hidden"><span id="th-msg">Making the GIF…</span><div class="bar"><i id="th-bar"></i></div><button class="btn" id="th-cancel">Cancel</button></div>
+    <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
+  </div>
+</div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=e2928ff"></script>
+<script src="mini-golf.js?v=c52220d"></script>
 </body>
 </html>
