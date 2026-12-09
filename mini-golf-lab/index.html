@@ -137,6 +137,15 @@
   /* while the GIF is made the picture is the GIF's shape (16:9), shown whole */
   body.th-gif canvas#view { object-fit: contain; background: #000; }
   @media (orientation: portrait) { #th-end { bottom: calc(var(--sb) + 26px); } #th-title { top: calc(var(--st) + 24vh); } }
+  /* 🎥 2026-12-09: the tracer on or off, the whole overlay hidden (a tap on the picture or the faint 👁 in the corner brings it back) */
+  #th-look { position: absolute; right: calc(var(--sr) + 10px); top: calc(var(--st) + 10px); display: flex; gap: 2px; padding: 0 2px; border-radius: 14px; pointer-events: auto; }
+  #th-nav:not(.hidden) ~ #th-look { top: calc(var(--st) + 62px); }
+  #th-look button { min-width: 46px; height: 44px; padding: 0 9px; border-radius: 10px; font-size: 13px; font-weight: 700; white-space: nowrap; } #th-look button:active { background: rgba(255, 255, 255, 0.15); }
+  #th-look button.off { opacity: 0.55; text-decoration: line-through; }
+  body.th-gif #th-look, body.th-edit #th-look { display: none; }
+  #th-show { position: absolute; right: calc(var(--sr) + 4px); bottom: calc(var(--sb) + 4px); width: 48px; height: 48px; border-radius: 24px; display: none; pointer-events: auto; opacity: 0.22; font-size: 18px; }
+  body.th-clean #th-show { display: block; }
+  body.th-clean #th-title, body.th-clean #th-line, body.th-clean #th-skip, body.th-clean #th-ctl, body.th-clean #th-nav, body.th-clean #th-look, body.th-clean #th-end { display: none !important; }
 
   #toast { position: fixed; left: 50%; top: 17%; transform: translate(-50%, -50%); padding: 12px 22px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.3s; max-width: 86vw; }
   #toast.show { opacity: 1; }
@@ -333,6 +342,8 @@
   <div id="th-skip" class="glass">tap to skip</div>
   <div id="th-ctl" class="glass"><button id="th-pp" aria-label="Stop and go">⏸</button><input type="range" id="th-scrub" min="0" max="1000" step="1" value="0" aria-label="Drag through the replay"><button id="th-spd" aria-label="How fast it plays">1×</button><button id="th-cam" aria-label="Which camera">🎥 Auto</button></div>
   <div id="th-nav" class="glass hidden"><button id="th-prev" aria-label="The shot before">◀</button><span id="th-count"></span><button id="th-next" aria-label="The next shot">▶</button></div>
+  <div id="th-look" class="glass"><button id="th-tr" aria-label="The shot tracer on or off">〰 Tracer</button><button id="th-hide" aria-label="Hide everything over the picture">👁 Hide</button></div>
+  <button id="th-show" aria-label="Show the controls again">👁</button>
   <div id="th-end" class="glass">
     <div id="th-buttons" class="row"><button class="btn" id="th-again">↻ Again</button><button class="btn" id="th-gif">💾 Save GIF</button><button class="btn go" id="th-done">Done</button></div>
     <div id="th-edit" class="hidden">
@@ -348,6 +359,6 @@
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=f6f1c5f"></script>
+<script src="mini-golf.js?v=a219930"></script>
 </body>
 </html>
