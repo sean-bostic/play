@@ -96,8 +96,8 @@
   #toast b { display: block; font-size: 26px; } #toast span { font-size: 14px; color: var(--dim); }
   #hint { position: fixed; left: 50%; top: calc(var(--st) + 64px); transform: translateX(-50%); padding: 6px 12px; border-radius: 11px; font-size: 12.5px; pointer-events: none; opacity: 0; transition: opacity 0.4s; white-space: nowrap; }
   #hint.show { opacity: 1; }
-  #intro { position: fixed; left: 50%; bottom: calc(var(--sb) + 96px); transform: translateX(-50%); padding: 10px 18px; border-radius: 16px; text-align: center; max-width: min(88vw, 460px); box-sizing: border-box; pointer-events: none; }
-  #intro b { display: block; font-size: 20px; } #intro .p { color: var(--green); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; } #intro p { margin: 4px 0 0; font-size: 13px; color: var(--dim); } #intro small { display: block; margin-top: 5px; font-size: 11px; color: var(--dim); }
+  /* a new hole's fly-through: the controls step aside until it's over (a tap anywhere skips it) */
+  #bottom, #arc { transition: opacity 0.35s; } body.intro #bottom, body.intro #arc, body.intro #hint { opacity: 0; pointer-events: none; }
 
   .sheet { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(8, 12, 6, 0.55); z-index: 5; padding: calc(var(--st) + 10px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px); box-sizing: border-box; }
   .sheet.open { display: flex; }
@@ -121,14 +121,12 @@
     #top button { width: 42px; height: 42px; font-size: 18px; }
     #go { height: 48px; font-size: 17px; }
     #club button { height: 44px; } #pad { width: 64px; height: 64px; } #shape { width: 80px; }
-    #intro { bottom: calc(var(--sb) + 84px); padding: 7px 14px; } #intro b { font-size: 17px; }
     #hint { top: calc(var(--st) + 8px); }
   }
   @media (orientation: portrait) {
     #top { flex-direction: column; } #card { max-width: calc(100vw - 90px); box-sizing: border-box; }
     #bottom { flex-wrap: wrap; } #swing { order: -1; flex: 1 1 100%; }
     #club { flex: 1; justify-content: space-between; } #club .name { flex: 1; }
-    #intro { bottom: calc(var(--sb) + 190px); }
     #toast { top: 36%; }
   }
   /* ✂️ minimal (the user, 2026-12-02: "I need a much more minimalistic UI. Cut out the info box ... minimum text or none at all.
@@ -199,7 +197,6 @@
 </div>
 <svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
 <div id="hint" class="glass">Drag anywhere to aim</div>
-<div id="intro" class="glass hidden"></div>
 <div id="toast" class="glass"><b></b><span></span></div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>a line every 2 cm up · dots roll downhill</div>
 <div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>Esc</b> menu</div>
@@ -239,6 +236,6 @@
   </div>
 </div></section>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=cbfa03d"></script>
+<script src="mini-golf.js?v=170624b"></script>
 </body>
 </html>
