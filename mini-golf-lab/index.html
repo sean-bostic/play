@@ -99,13 +99,37 @@
   body.theater #theater { display: block; }
   body.theater #bottom, body.theater #arc, body.theater #hint, body.theater #top, body.theater #card, body.theater #toast, body.theater #topo-key, body.theater #keys { opacity: 0 !important; pointer-events: none !important; }
   #th-title { position: absolute; left: calc(var(--sl) + 4.5vw); top: calc(var(--st) + 33vh); transform-origin: 0 50%; transform: rotate(-15deg); white-space: nowrap; font-weight: 900; font-size: clamp(26px, 15vmin, 84px); line-height: 1; letter-spacing: 0.01em; color: #ffd84a; opacity: 0; border-bottom: 0.09em solid #ffd84a; margin-top: -0.6em; /* a stamp in the top left corner, on a slant: core/theater.js TITLE */
-              text-shadow: 0 3px 0 #5a3d00, 0 0 22px rgba(0, 0, 0, 0.75), 0 0 3px #000; font-style: italic; padding: 0 0.12em 0.04em 0; }
+              text-shadow: 0 3px 0 #5a3d00, 0 0 26px rgba(0, 0, 0, 0.9), 0 0 4px #000, 0 0 2px #000; -webkit-text-stroke: 0.035em #2a1a00; paint-order: stroke fill; font-style: italic; padding: 0 0.12em 0.04em 0; }
   #th-line { position: absolute; left: calc(var(--sl) + 10px); bottom: calc(var(--sb) + 10px); padding: 5px 10px; border-radius: 11px; font-size: 12.5px; max-width: calc(100vw - 150px); box-sizing: border-box; }
   #th-skip { position: absolute; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); padding: 5px 10px; border-radius: 11px; font-size: 12.5px; color: var(--dim); }
   #th-end { position: absolute; left: 50%; bottom: calc(var(--sb) + 14px); transform: translateX(-50%); width: min(440px, calc(100vw - 20px)); box-sizing: border-box; padding: 10px; border-radius: 16px; display: none; pointer-events: auto; background: rgba(18, 26, 16, 0.86); }
   #th-end .row { margin-top: 0; } #th-end .btn { min-height: 48px; padding: 0 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; box-sizing: border-box; }
-  body.th-over #th-end, body.th-gif #th-end { display: block; } body.th-over #th-skip, body.th-over #th-line, body.th-gif #th-skip, body.th-gif #th-line, body.th-gif #th-title { display: none; }
+  body.th-over #th-end, body.th-gif #th-end { display: block; } body.th-gif #th-skip, body.th-gif #th-line, body.th-gif #th-title { display: none; }
   #th-buttons.hidden { display: none; }
+  /* the reel: every shot on a card, flicked through with a thumb */
+  .thbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 20px; font-size: 12.5px; color: var(--dim); } .thbar .mbtn { min-height: 44px; font-size: 15px; padding: 4px 16px; } .thbar .mbtn.hidden { display: none; }
+  #th-list.reel { display: flex; flex-direction: column; gap: 8px; max-height: min(56vh, 520px); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-right: 2px; }
+  .thcard { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; min-height: 60px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); padding: 6px 10px; text-align: left; }
+  .thcard svg { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 9px; background: rgba(70, 140, 60, 0.45); } .thcard polyline { fill: none; stroke: #ffe066; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .thcard circle { fill: #fff; } .thcard circle.pin { fill: none; stroke: #ff6a5a; stroke-width: 1.4; }
+  .thcard span { flex: 1; min-width: 0; } .thcard b { display: block; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .thcard small { display: block; font-size: 11px; font-weight: 500; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thcard i { font-style: normal; color: var(--green); font-size: 14px; } .thcard.great { border-color: #fff1a8; background: rgba(246, 210, 58, 0.16); }
+  /* ◀ 3 / 17 ▶ while a replay is on */
+  #th-nav { position: absolute; right: calc(var(--sr) + 10px); top: calc(var(--st) + 10px); display: flex; align-items: center; gap: 2px; border-radius: 14px; pointer-events: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+  #th-nav.hidden, body.th-gif #th-nav, body.th-edit #th-nav { display: none; } #th-nav button { width: 46px; height: 44px; font-size: 17px; } #th-nav button:disabled { opacity: 0.3; } #th-count { min-width: 52px; text-align: center; }
+  /* ⏸ the timeline, ½× and 🎥 along the bottom of a replay */
+  #th-ctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 10px); width: min(560px, calc(100vw - 20px)); box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 14px; pointer-events: auto; }
+  #th-ctl button { flex: 0 0 auto; min-width: 46px; height: 44px; padding: 0 8px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; } #th-ctl button:active { background: rgba(255, 255, 255, 0.15); }
+  #th-scrub { flex: 1 1 60px; min-width: 40px; height: 34px; margin: 0; touch-action: none; accent-color: #8fe36b; }
+  body.th-over #th-ctl { bottom: calc(var(--sb) + 92px); } body.th-gif #th-ctl, body.th-edit #th-ctl, body.th-panel #th-ctl { display: none; }
+  #th-line { bottom: auto !important; top: calc(var(--st) + 10px); max-width: calc(100vw - 190px) !important; } #th-skip { display: none; bottom: auto !important; top: calc(var(--st) + 44px); right: auto !important; left: calc(var(--sl) + 10px); }
+  body.th-auto #th-skip { display: block; } body.th-over #th-skip, body.th-gif #th-skip, body.th-edit #th-skip { display: none !important; }
+  @media (orientation: portrait) { body.th-over #th-ctl { bottom: calc(var(--sb) + 104px); } }
+  /* the GIF's editor: sliders over the film */
+  body.th-edit #th-end { display: block; } body.th-edit #th-skip, body.th-edit #th-line { display: none; }
+  #th-edit.hidden { display: none; } #th-edit .sl { display: grid; grid-template-columns: 44px 1fr 52px; align-items: center; gap: 8px; font-size: 12.5px; min-height: 38px; color: var(--dim); } #th-edit .sl b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+  #th-edit input[type=range] { width: 100%; height: 34px; margin: 0; touch-action: none; accent-color: #8fe36b; } #th-edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #th-edit .two .sl { grid-template-columns: 40px 1fr 54px; }
+  #th-span { margin: 2px 0 8px; font-size: 12.5px; color: var(--ink); text-align: center; }
+  @media (orientation: landscape) and (max-height: 500px) { #th-edit .sl { min-height: 32px; } #th-edit input[type=range] { height: 28px; } #th-list.reel { max-height: 50vh; } }
   #th-work { display: flex; align-items: center; gap: 10px; font-size: 13.5px; } #th-work.hidden, #th-out.hidden { display: none; } #th-work .bar { flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
   #th-bar { display: block; height: 100%; width: 0; background: var(--green); } #th-work .btn { flex: 0 0 auto; padding: 0 14px; }
   #th-out { display: flex; gap: 10px; align-items: center; } #th-out .side { flex: 1; min-width: 0; } #th-out p { margin: 0 0 8px; font-size: 12.5px; color: var(--dim); }
@@ -297,8 +321,9 @@
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>🎬 Theater</h2></div>
-    <div id="th-none" class="soon">No replays yet. Your last shot and every great one (a hole in one, an eagle, a chip-in, a long putt) are kept here.</div>
-    <div id="th-list" class="holes one"></div>
+    <div class="thbar"><span id="th-howmany"></span><button class="mbtn hidden" id="th-all">▶ Play all</button></div>
+    <div id="th-none" class="soon">No replays yet. Every shot you hit is kept here to watch again; the great ones (a hole in one, an eagle, a chip-in, a long putt) get a ⭐ and are kept longest.</div>
+    <div id="th-list" class="reel"></div>
   </div>
 </div></section>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
@@ -306,13 +331,23 @@
   <div id="th-title"></div>
   <div id="th-line" class="glass"></div>
   <div id="th-skip" class="glass">tap to skip</div>
+  <div id="th-ctl" class="glass"><button id="th-pp" aria-label="Stop and go">⏸</button><input type="range" id="th-scrub" min="0" max="1000" step="1" value="0" aria-label="Drag through the replay"><button id="th-spd" aria-label="How fast it plays">1×</button><button id="th-cam" aria-label="Which camera">🎥 Auto</button></div>
+  <div id="th-nav" class="glass hidden"><button id="th-prev" aria-label="The shot before">◀</button><span id="th-count"></span><button id="th-next" aria-label="The next shot">▶</button></div>
   <div id="th-end" class="glass">
     <div id="th-buttons" class="row"><button class="btn" id="th-again">↻ Again</button><button class="btn" id="th-gif">💾 Save GIF</button><button class="btn go" id="th-done">Done</button></div>
+    <div id="th-edit" class="hidden">
+      <label class="sl"><span>Start</span><input type="range" id="th-s0" min="0" max="1000" step="1" value="0" aria-label="Where the GIF starts"><b id="th-v0"></b></label>
+      <label class="sl"><span>End</span><input type="range" id="th-s1" min="0" max="1000" step="1" value="1000" aria-label="Where the GIF ends"><b id="th-v1"></b></label>
+      <div class="two"><label class="sl"><span>Speed</span><input type="range" id="th-speed" min="0" max="4" step="1" value="3" aria-label="How fast it plays"><b id="th-vs"></b></label>
+        <label class="sl"><span>Size</span><input type="range" id="th-sz" min="0" max="2" step="1" value="1" aria-label="How big the GIF is"><b id="th-vz"></b></label></div>
+      <p id="th-span"></p>
+      <div class="row"><button class="btn" id="th-play">▶ Preview</button><button class="btn go" id="th-make">💾 Make GIF</button><button class="btn" id="th-edit-back">Back</button></div>
+    </div>
     <div id="th-work" class="hidden"><span id="th-msg">Making the GIF…</span><div class="bar"><i id="th-bar"></i></div><button class="btn" id="th-cancel">Cancel</button></div>
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=e3e36a5"></script>
+<script src="mini-golf.js?v=685433c"></script>
 </body>
 </html>
