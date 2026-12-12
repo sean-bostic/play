@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Play</title>
+<title>Dad Hour Studios: Play</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 30%, #ffb347 0%, #e63946 85%) fixed; font-family: system-ui, -apple-system, sans-serif;
          display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 32px 16px 48px; box-sizing: border-box;
          -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -17,10 +18,26 @@
   a span { display: block; font-size: 56px; line-height: 1.2; }
   nav.dad a { background: #d9e6f2; }
   @media (max-width: 380px) { a { width: 140px; } nav { gap: 12px; } }
+  header { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 560px; text-align: center; min-height: calc(100vh - 80px); justify-content: center; }
+  header img { width: min(78vw, 340px); height: auto; filter: drop-shadow(0 10px 18px rgba(29,53,87,0.45)); }
+  header .lead { margin: 0; font-size: 20px; font-weight: 800; color: #fff3b0; text-shadow: 0 2px 0 #1d3557; }
+  .why { background: rgba(29,53,87,0.82); color: #fff3b0; border-radius: 22px; padding: 18px 20px; box-shadow: 0 8px 20px rgba(29,53,87,0.35); text-align: left; }
+  .why h3 { margin: 0 0 6px; font-size: 19px; }
+  .why p { margin: 0; font-size: 16px; line-height: 1.5; -webkit-user-select: text; user-select: text; }
+  .go { display: inline-block; width: auto; padding: 14px 26px; font-size: 18px; border-radius: 999px; }
 </style>
 </head>
 <body>
-<h1>Let's play!</h1>
+<header>
+  <img src="logo.webp" alt="Dad Hour Studios" width="340" height="340">
+  <p class="lead">Below is a collection of games I've built during my Dad Hours.</p>
+  <div class="why">
+    <h3>What's a Dad Hour?</h3>
+    <p>It's the one hour of my day that's all focus: no kids to wrangle, just me and the work. I love my kids, and being a great dad comes first. Dad Hour is my final frontier, where I chase my goals and dreams with the same dedication I bring to being their father.</p>
+  </div>
+  <a class="go" href="#games">See the games ↓</a>
+</header>
+<h1 id="games">Let's play!</h1>
 <h2>Kids' Games</h2>
 <nav>
   <a href="vehicles/"><span>🚜</span>Vehicles</a>
