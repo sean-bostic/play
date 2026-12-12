@@ -94,7 +94,6 @@
   /* 🎬 the theater: the small row beside Holes, its list, and a replay's words over the picture */
   .mfolds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mfolds .fold { min-width: 0; padding: 6px 10px; } .mfolds .fold small { display: block; margin: 1px 0 0; }
   .holes.one { grid-template-columns: 1fr !important; } .holes button.great { border-color: #fff1a8; background: rgba(246, 210, 58, 0.16); }
-  #b-replay.hidden { display: none !important; }
   #theater { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 4; }
   body.theater #theater { display: block; }
   body.theater #bottom, body.theater #arc, body.theater #hint, body.theater #top, body.theater #card, body.theater #toast, body.theater #topo-key, body.theater #keys { opacity: 0 !important; pointer-events: none !important; }
@@ -220,7 +219,7 @@
   @media (orientation: landscape) and (max-height: 500px) { #club #c-pic { width: 48px !important; height: 48px !important; } #arc { bottom: calc(var(--sb) + 68px) !important; } }
   @media (max-width: 350px) { #club #c-pic { width: 50px !important; height: 50px !important; } #club button { width: 22px !important; } }
   .bag { max-width: 560px !important; } .bag h2 { margin-bottom: 10px !important; }
-  #bag-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  #bag-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   #bag-grid button { display: flex; flex-direction: column; align-items: center; padding: 4px 2px 6px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); min-width: 0; }
   #bag-grid button.on { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.22); }
   #bag-grid .spr { width: 100%; max-width: 84px; aspect-ratio: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
@@ -242,6 +241,18 @@
   #arc .band { fill: rgba(255, 214, 64, 0.22); stroke: #ffd640; stroke-width: 1.6; }
   #arc .tick { stroke-linecap: round; }
   @media (orientation: landscape) and (max-height: 500px) { #arc { width: 118px; height: 118px; bottom: calc(var(--sb) + 60px); } }
+  /* 🧼 no grey boxes behind the HUD (the user, 2026-12-12: "Can we eliminate the gray background on things in the hud,
+     trying to clean up the look of it"): the hole chip, the buttons, the club chip, the shape button, the hint, the toast
+     and READ's key stand straight on the picture; a dark outline and shadow round their words and icons keep them
+     readable over the bright basement. The menu, the sheets, the theater's panels and the mini map keep theirs. */
+  #card, #top button, #club, #hint, #toast, #topo-key, #shape-btn { background: none !important; border-color: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  #card, #top button, #club, #hint, #toast, #topo-key, #shape-btn { text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6); }
+  #card .h i, #club .name span, #club .name b, #toast span, #topo-key .n { color: var(--ink) !important; } /* (the dim grey words, white now: no box behind them) */
+  #top button, #club button, #c-pic { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.55)); }
+  #top button.on { background: rgba(143, 227, 107, 0.22) !important; border-color: var(--green) !important; } /* (MAP or READ on: still lit) */
+  #shape-btn { border-color: rgba(255, 255, 255, 0.6) !important; } /* (a thin white edge: it is still a button) */
+  #club #c-pic { background: none !important; }
+  #toast b { font-size: 28px; }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -266,7 +277,6 @@
   <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
   <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
-  <button id="b-replay" class="glass hidden" aria-label="Replay the last shot">🎬<small>REPLAY</small></button>
 </nav>
 <div id="bottom">
   <div id="club" class="glass">
@@ -319,6 +329,7 @@
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
     <button class="mbtn" id="m-sound">🔊 Sound: on</button>
+    <button class="mbtn" id="m-tap">👆 Double-tap the ball: on<small>the aim and the strike back to the caddie's</small></button>
     <button class="mbtn" id="m-lesson">🎓 Perfect strikes<small>a short lesson: power, timing, the middle of the ball</small></button>
   </div>
   <!-- 👥 multiplayer: only the note for now. Rooms and invites go in #mp-live (MULTIPLAYER.ready in src/core/menu.js shows it) -->
@@ -359,6 +370,6 @@
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=17477de"></script>
+<script src="mini-golf.js?v=6218d32"></script>
 </body>
 </html>
