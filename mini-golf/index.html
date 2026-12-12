@@ -39,16 +39,6 @@
   #club .name { width: 104px; text-align: center; line-height: 1.2; }
   #club .name b { display: block; font-size: 14.5px; } #club .name span { font-size: 11.5px; color: var(--dim); } #club .name em { font-style: normal; font-size: 10px; color: var(--green); }
   #swing { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
-  #meter { position: relative; height: 22px; border-radius: 11px; overflow: hidden; }
-  #meter .fill { position: absolute; top: 0; bottom: 0; left: 0; background: linear-gradient(90deg, rgba(143,227,107,0.25), rgba(246,210,58,0.6)); }
-  #meter .zero { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; }
-  #meter .band { position: absolute; top: 0; bottom: 0; background: rgba(255, 214, 64, 0.38); box-shadow: inset 0 0 0 1.5px #ffd640; }
-  #meter .win { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.22); }
-  #meter .full { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); }
-  #meter .over { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(239,90,76,0.25); }
-  #meter .mark { position: absolute; top: -2px; bottom: -2px; width: 3px; background: rgba(255,255,255,0.45); border-radius: 2px; }
-  #meter .set { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--yellow); }
-  #meter .cursor { position: absolute; top: -3px; bottom: -3px; width: 5px; margin-left: -2px; background: #fff; border-radius: 3px; box-shadow: 0 0 6px #fff; }
   #go { height: 56px; border-radius: 16px; font-weight: 800; font-size: 19px; letter-spacing: 0.06em; background: rgba(143, 227, 107, 0.88); color: #10200b; border: 1px solid #d9ffc6; }
   #go.up { background: rgba(246, 210, 58, 0.92); } #go.down { background: rgba(255, 255, 255, 0.92); } #go:disabled { opacity: 0.45; }
   #go small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.75; }
@@ -72,7 +62,19 @@
   #card .ro { display: grid; grid-template-columns: auto auto auto auto; gap: 1px 8px; margin: 4px 0 3px; font-size: 12px; }
   #card .ro .rh { grid-column: 1 / -1; color: var(--yellow); font-weight: 700; }
   #card .ro b { text-align: right; }
-  .menu { max-width: 420px !important; display: flex; flex-direction: column; gap: 10px; }
+  .menu { max-width: 420px !important; overflow-x: hidden !important; }
+  .menu .pane, .mbig { display: flex; flex-direction: column; gap: 10px; } .menu .pane.hidden { display: none; }
+  .mbig .mbtn { min-height: 64px; font-size: 19px; }
+  .mbtn.fold { min-height: 48px; font-size: 16px; background: rgba(255,255,255,0.04); } .mbtn.fold span { display: inline-block; width: 1em; color: var(--green); }
+  .mbtn.fold small { display: inline; margin-left: 8px; }
+  .mhead { display: flex; align-items: center; gap: 12px; } .mhead .m-back { flex: 0 0 auto; min-height: 48px; font-size: 16px; padding: 6px 16px; } .mhead h2 { margin: 0 !important; }
+  .soon { border: 1px dashed var(--line); border-radius: 14px; padding: 22px 16px; text-align: center; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.4; background: rgba(255,255,255,0.04); }
+  /* a phone on its side: the four buttons two by two, so the menu fits without scrolling; the holes three across */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .menu { max-width: 640px !important; } .menu .pane, .mbig { gap: 8px; }
+    .mbig { display: grid; grid-template-columns: 1fr 1fr; } .mbig .mbtn { min-height: 56px; font-size: 17px; }
+    .holes { grid-template-columns: 1fr 1fr 1fr !important; }
+  }
   .menu h2 { font-size: 24px !important; } .menu p { margin-bottom: 2px !important; }
   .mbtn { min-height: 56px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.08); font-weight: 700; font-size: 17px; padding: 6px 14px; text-align: left; }
   .mbtn small, .seg small { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-top: 2px; }
@@ -82,20 +84,76 @@
   .holes button { min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 15px; text-align: left; padding: 5px 10px; }
   .holes button small { display: block; font-size: 11px; font-weight: 500; color: var(--dim); }
   .holes button.on { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.22); }
-  .mrow { display: flex; gap: 10px; } .mrow .mbtn { flex: 1; font-size: 15px; text-align: center; padding: 6px 8px; }
+  .mrow { display: flex; gap: 10px; } .mrow .mbtn { flex: 1 1 0; min-width: 0; min-height: 48px; font-size: 14px; text-align: center; padding: 6px 4px; }
   .mlabel { font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 -4px; }
   .seg { display: flex; gap: 8px; } .seg button { flex: 1; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 17px; }
   .seg button.on { background: rgba(246, 210, 58, 0.9); color: #231c00; border-color: #fff1a8; } .seg button.on small { color: #4a3d00; }
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
+  /* 🎬 the theater: the small row beside Holes, its list, and a replay's words over the picture */
+  .mfolds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mfolds .fold { min-width: 0; padding: 6px 10px; } .mfolds .fold small { display: block; margin: 1px 0 0; }
+  .holes.one { grid-template-columns: 1fr !important; } .holes button.great { border-color: #fff1a8; background: rgba(246, 210, 58, 0.16); }
+  #b-replay.hidden { display: none !important; }
+  #theater { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 4; }
+  body.theater #theater { display: block; }
+  body.theater #bottom, body.theater #arc, body.theater #hint, body.theater #top, body.theater #card, body.theater #toast, body.theater #topo-key, body.theater #keys { opacity: 0 !important; pointer-events: none !important; }
+  #th-title { position: absolute; left: calc(var(--sl) + 4.5vw); top: calc(var(--st) + 33vh); transform-origin: 0 50%; transform: rotate(-15deg); white-space: nowrap; font-weight: 900; font-size: clamp(26px, 15vmin, 84px); line-height: 1; letter-spacing: 0.01em; color: #ffd84a; opacity: 0; border-bottom: 0.09em solid #ffd84a; margin-top: -0.6em; /* a stamp in the top left corner, on a slant: core/theater.js TITLE */
+              text-shadow: 0 3px 0 #5a3d00, 0 0 26px rgba(0, 0, 0, 0.9), 0 0 4px #000, 0 0 2px #000; -webkit-text-stroke: 0.035em #2a1a00; paint-order: stroke fill; font-style: italic; padding: 0 0.12em 0.04em 0; }
+  #th-line { position: absolute; left: calc(var(--sl) + 10px); bottom: calc(var(--sb) + 10px); padding: 5px 10px; border-radius: 11px; font-size: 12.5px; max-width: calc(100vw - 150px); box-sizing: border-box; }
+  #th-skip { position: absolute; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); padding: 5px 10px; border-radius: 11px; font-size: 12.5px; color: var(--dim); }
+  #th-end { position: absolute; left: 50%; bottom: calc(var(--sb) + 14px); transform: translateX(-50%); width: min(440px, calc(100vw - 20px)); box-sizing: border-box; padding: 10px; border-radius: 16px; display: none; pointer-events: auto; background: rgba(18, 26, 16, 0.86); }
+  #th-end .row { margin-top: 0; } #th-end .btn { min-height: 48px; padding: 0 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; box-sizing: border-box; }
+  body.th-over #th-end, body.th-gif #th-end { display: block; } body.th-gif #th-skip, body.th-gif #th-line, body.th-gif #th-title { display: none; }
+  #th-buttons.hidden { display: none; }
+  /* the reel: every shot on a card, flicked through with a thumb */
+  .thbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 20px; font-size: 12.5px; color: var(--dim); } .thbar .mbtn { min-height: 44px; font-size: 15px; padding: 4px 16px; } .thbar .mbtn.hidden { display: none; }
+  #th-list.reel { display: flex; flex-direction: column; gap: 8px; max-height: min(56vh, 520px); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-right: 2px; }
+  .thcard { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; min-height: 60px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); padding: 6px 10px; text-align: left; }
+  .thcard svg { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 9px; background: rgba(70, 140, 60, 0.45); } .thcard polyline { fill: none; stroke: #ffe066; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .thcard circle { fill: #fff; } .thcard circle.pin { fill: none; stroke: #ff6a5a; stroke-width: 1.4; }
+  .thcard span { flex: 1; min-width: 0; } .thcard b { display: block; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .thcard small { display: block; font-size: 11px; font-weight: 500; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thcard i { font-style: normal; color: var(--green); font-size: 14px; } .thcard.great { border-color: #fff1a8; background: rgba(246, 210, 58, 0.16); }
+  /* ◀ 3 / 17 ▶ while a replay is on */
+  #th-nav { position: absolute; right: calc(var(--sr) + 10px); top: calc(var(--st) + 10px); display: flex; align-items: center; gap: 2px; border-radius: 14px; pointer-events: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+  #th-nav.hidden, body.th-gif #th-nav, body.th-edit #th-nav { display: none; } #th-nav button { width: 46px; height: 44px; font-size: 17px; } #th-nav button:disabled { opacity: 0.3; } #th-count { min-width: 52px; text-align: center; }
+  /* ⏸ the timeline, ½× and 🎥 along the bottom of a replay */
+  #th-ctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 10px); width: min(560px, calc(100vw - 20px)); box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 14px; pointer-events: auto; }
+  #th-ctl button { flex: 0 0 auto; min-width: 46px; height: 44px; padding: 0 8px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; } #th-ctl button:active { background: rgba(255, 255, 255, 0.15); }
+  #th-scrub { flex: 1 1 60px; min-width: 40px; height: 34px; margin: 0; touch-action: none; accent-color: #8fe36b; }
+  body.th-over #th-ctl { bottom: calc(var(--sb) + 92px); } body.th-gif #th-ctl, body.th-edit #th-ctl, body.th-panel #th-ctl { display: none; }
+  #th-line { bottom: auto !important; top: calc(var(--st) + 10px); max-width: calc(100vw - 190px) !important; } #th-skip { display: none; bottom: auto !important; top: calc(var(--st) + 44px); right: auto !important; left: calc(var(--sl) + 10px); }
+  body.th-auto #th-skip { display: block; } body.th-over #th-skip, body.th-gif #th-skip, body.th-edit #th-skip { display: none !important; }
+  @media (orientation: portrait) { body.th-over #th-ctl { bottom: calc(var(--sb) + 104px); } }
+  /* the GIF's editor: sliders over the film */
+  body.th-edit #th-end { display: block; } body.th-edit #th-skip, body.th-edit #th-line { display: none; }
+  #th-edit.hidden { display: none; } #th-edit .sl { display: grid; grid-template-columns: 44px 1fr 52px; align-items: center; gap: 8px; font-size: 12.5px; min-height: 38px; color: var(--dim); } #th-edit .sl b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+  #th-edit input[type=range] { width: 100%; height: 34px; margin: 0; touch-action: none; accent-color: #8fe36b; } #th-edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #th-edit .two .sl { grid-template-columns: 40px 1fr 54px; }
+  #th-span { margin: 2px 0 8px; font-size: 12.5px; color: var(--ink); text-align: center; }
+  @media (orientation: landscape) and (max-height: 500px) { #th-edit .sl { min-height: 32px; } #th-edit input[type=range] { height: 28px; } #th-list.reel { max-height: 50vh; } }
+  #th-work { display: flex; align-items: center; gap: 10px; font-size: 13.5px; } #th-work.hidden, #th-out.hidden { display: none; } #th-work .bar { flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+  #th-bar { display: block; height: 100%; width: 0; background: var(--green); } #th-work .btn { flex: 0 0 auto; padding: 0 14px; }
+  #th-out { display: flex; gap: 10px; align-items: center; } #th-out .side { flex: 1; min-width: 0; } #th-out p { margin: 0 0 8px; font-size: 12.5px; color: var(--dim); }
+  #th-img { width: 42%; max-width: 190px; border-radius: 8px; border: 1px solid var(--line); -webkit-touch-callout: default; } #th-out .row { flex-wrap: wrap; } #th-out .btn { flex: 1 1 96px; white-space: nowrap; font-size: 13.5px; }
+  /* while the GIF is made the picture is the GIF's shape (16:9), shown whole */
+  body.th-gif canvas#view { object-fit: contain; background: #000; }
+  @media (orientation: portrait) { #th-end { bottom: calc(var(--sb) + 26px); } #th-title { top: calc(var(--st) + 24vh); } }
+  /* 🎥 2026-12-09: the tracer on or off, the whole overlay hidden (a tap on the picture or the faint 👁 in the corner brings it back) */
+  #th-look { position: absolute; right: calc(var(--sr) + 10px); top: calc(var(--st) + 10px); display: flex; gap: 2px; padding: 0 2px; border-radius: 14px; pointer-events: auto; }
+  #th-nav:not(.hidden) ~ #th-look { top: calc(var(--st) + 62px); }
+  #th-look button { min-width: 46px; height: 44px; padding: 0 9px; border-radius: 10px; font-size: 13px; font-weight: 700; white-space: nowrap; } #th-look button:active { background: rgba(255, 255, 255, 0.15); }
+  #th-look button.off { opacity: 0.55; text-decoration: line-through; }
+  body.th-gif #th-look, body.th-edit #th-look { display: none; }
+  #th-show { position: absolute; right: calc(var(--sr) + 4px); bottom: calc(var(--sb) + 4px); width: 48px; height: 48px; border-radius: 24px; display: none; pointer-events: auto; opacity: 0.22; font-size: 18px; }
+  body.th-clean #th-show { display: block; }
+  body.th-clean #th-title, body.th-clean #th-line, body.th-clean #th-skip, body.th-clean #th-ctl, body.th-clean #th-nav, body.th-clean #th-look, body.th-clean #th-end { display: none !important; }
+
   #toast { position: fixed; left: 50%; top: 17%; transform: translate(-50%, -50%); padding: 12px 22px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.3s; max-width: 86vw; }
   #toast.show { opacity: 1; }
   #toast b { display: block; font-size: 26px; } #toast span { font-size: 14px; color: var(--dim); }
   #hint { position: fixed; left: 50%; top: calc(var(--st) + 64px); transform: translateX(-50%); padding: 6px 12px; border-radius: 11px; font-size: 12.5px; pointer-events: none; opacity: 0; transition: opacity 0.4s; white-space: nowrap; }
   #hint.show { opacity: 1; }
-  #intro { position: fixed; left: 50%; bottom: calc(var(--sb) + 96px); transform: translateX(-50%); padding: 10px 18px; border-radius: 16px; text-align: center; max-width: min(88vw, 460px); box-sizing: border-box; pointer-events: none; }
-  #intro b { display: block; font-size: 20px; } #intro .p { color: var(--green); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; } #intro p { margin: 4px 0 0; font-size: 13px; color: var(--dim); } #intro small { display: block; margin-top: 5px; font-size: 11px; color: var(--dim); }
+  /* a new hole's fly-through: the controls step aside until it's over (a tap anywhere skips it) */
+  #bottom, #arc { transition: opacity 0.35s; } body.intro #bottom, body.intro #arc, body.intro #hint { opacity: 0; pointer-events: none; }
 
   .sheet { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(8, 12, 6, 0.55); z-index: 5; padding: calc(var(--st) + 10px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px); box-sizing: border-box; }
   .sheet.open { display: flex; }
@@ -117,16 +175,14 @@
   @media (orientation: landscape) and (max-height: 500px) {
     #card { font-size: 11.5px; padding: 5px 9px; } #card .h { font-size: 13.5px; }
     #top button { width: 42px; height: 42px; font-size: 18px; }
-    #go { height: 48px; font-size: 17px; } #meter { height: 18px; }
+    #go { height: 48px; font-size: 17px; }
     #club button { height: 44px; } #pad { width: 64px; height: 64px; } #shape { width: 80px; }
-    #intro { bottom: calc(var(--sb) + 84px); padding: 7px 14px; } #intro b { font-size: 17px; }
     #hint { top: calc(var(--st) + 8px); }
   }
   @media (orientation: portrait) {
     #top { flex-direction: column; } #card { max-width: calc(100vw - 90px); box-sizing: border-box; }
     #bottom { flex-wrap: wrap; } #swing { order: -1; flex: 1 1 100%; }
     #club { flex: 1; justify-content: space-between; } #club .name { flex: 1; }
-    #intro { bottom: calc(var(--sb) + 190px); }
     #toast { top: 36%; }
   }
   /* ✂️ minimal (the user, 2026-12-02: "I need a much more minimalistic UI. Cut out the info box ... minimum text or none at all.
@@ -141,7 +197,7 @@
   #club button { width: 26px !important; height: 44px !important; font-size: 12px !important; color: var(--dim); }
   #club .name { width: auto !important; min-width: 52px; flex: 0 0 auto !important; } #club .name b { font-size: 14px !important; white-space: nowrap; }
   #swing { order: 1 !important; flex: 1 1 auto !important; gap: 5px !important; }
-  #meter { height: 14px !important; } #go { height: 46px !important; font-size: 16px !important; border-radius: 14px; }
+  #go { height: 46px !important; font-size: 16px !important; border-radius: 14px; }
   #shape { position: fixed; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 150px); width: auto !important; padding: 0 !important; gap: 4px !important; background: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   #card > .h { display: none; } #cardtext { color: var(--ink); }
   #pad { width: 66px !important; height: 66px !important; box-shadow: 0 0 0 3px rgba(10,14,8,0.75), 0 3px 10px rgba(0,0,0,0.55), inset 0 -4px 9px rgba(0,0,0,0.28) !important; } /* (bigger, a dark ring: "the shot shaper is cool but also kind of hard to see") */
@@ -150,10 +206,35 @@
   #shape-btn { font-size: 11px !important; min-height: 26px !important; color: var(--ink) !important; background: rgba(10,14,8,0.78) !important; }
   #shape-btn { min-height: 24px !important; font-size: 10px !important; padding: 0 6px !important; background: var(--panel); white-space: nowrap; }
   @media (orientation: landscape) and (max-height: 500px) { #shape { bottom: calc(var(--sb) + 76px); } }
+  /* 🏌️ the club's picture in the chip, its number stamped on the head (the user, 2026-12-08: "I also want sprites of the clubs
+     with their number really bad"): one sheet (--clubs, set by src/view/club-chip.js), a quick slide when the club changes.
+     The name and the yards stay, smaller, beside it. A tap on the picture opens the bag. */
+  .spr { display: block; background-image: var(--clubs); background-size: var(--clubs-size, 500% 200%); background-repeat: no-repeat; }
+  #club #c-pic { position: relative; width: 56px !important; height: 56px !important; flex: 0 0 auto; overflow: hidden; border-radius: 10px; touch-action: none; margin: 0 1px;
+    background: radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04) 72%); }
+  #c-spr { position: absolute; inset: 0; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.55)); pointer-events: none; }
+  #c-spr.in-r { animation: c-in-r 0.18s ease-out; } #c-spr.in-l { animation: c-in-l 0.18s ease-out; }
+  @keyframes c-in-r { from { transform: translateX(75%); opacity: 0; } } @keyframes c-in-l { from { transform: translateX(-75%); opacity: 0; } }
+  #club .name { min-width: 46px !important; padding: 0 3px; text-align: left !important; } #club .name b { font-size: 12.5px !important; } #c-dist { font-size: 10px !important; }
+  #arc { bottom: calc(var(--sb) + 80px) !important; }
+  @media (orientation: landscape) and (max-height: 500px) { #club #c-pic { width: 48px !important; height: 48px !important; } #arc { bottom: calc(var(--sb) + 68px) !important; } }
+  @media (max-width: 350px) { #club #c-pic { width: 50px !important; height: 50px !important; } #club button { width: 22px !important; } }
+  .bag { max-width: 560px !important; } .bag h2 { margin-bottom: 10px !important; }
+  #bag-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  #bag-grid button { display: flex; flex-direction: column; align-items: center; padding: 4px 2px 6px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); min-width: 0; }
+  #bag-grid button.on { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.22); }
+  #bag-grid .spr { width: 100%; max-width: 84px; aspect-ratio: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+  #bag-grid b { font-size: 12px; white-space: nowrap; } #bag-grid small { font-size: 10px; color: var(--dim); white-space: nowrap; }
+  body.theater #sheet-bag, body.intro #sheet-bag { display: none; }
+  /* 🗺️ the mini map: the hole from above, small, under the hole chip (the user, 2026-12-08: "a minimal mini map in the top
+     left"). Its size is set by src/view/minimap.js (core/minimap.js MINI): tall on a tall screen, wide on a wide one. */
+  canvas#minimap { position: fixed; left: calc(var(--sl) + 10px); top: calc(var(--st) + 43px); border-radius: 12px; background: rgba(18, 26, 16, 0.5); border: 1px solid var(--line); opacity: 0.92; touch-action: manipulation; cursor: pointer; }
+  canvas#minimap.right { left: auto; right: calc(var(--sr) + 58px); top: calc(var(--st) + 10px); } /* (the golfer is standing top left: it goes beside the buttons) */
+  @media (orientation: landscape) { canvas#minimap.right { right: calc(var(--sr) + 10px); top: calc(var(--st) + 58px); } }
+  body.mapping canvas#minimap, body.intro canvas#minimap, body.theater canvas#minimap, body.range canvas#minimap { display: none; }
   /* 🌙 the arc power meter (the user, 2026-12-02, with a picture of a curved, segmented meter round a golfer: "Could we make
      the power bar look like this somehow? Make it toggleable") */
-  #arc { display: none; position: fixed; left: calc(var(--sl) + 4px); bottom: calc(var(--sb) + 74px); width: 150px; height: 150px; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
-  body.arc #arc { display: block; } body.arc #meter { display: none; }
+  #arc { display: block; position: fixed; left: calc(var(--sl) + 4px); bottom: calc(var(--sb) + 74px); width: 150px; height: 150px; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
   body.mapping #arc { display: none; }
   #arc .seg { fill: rgba(16, 20, 14, 0.62); stroke: rgba(255,255,255,0.18); stroke-width: 0.6; }
   #arc .seg.lit { stroke: rgba(255,255,255,0.55); }
@@ -180,26 +261,27 @@
 <body>
 <canvas id="view"></canvas>
 <div id="card" class="glass"><div class="h">Mini <i>Golf</i></div><div id="cardtext" class="k">Loading the basement…</div></div>
+<canvas id="minimap" class="hidden" role="button" aria-label="Mini map of the hole. Tap for the big map"></canvas>
 <nav id="top">
   <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
   <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
+  <button id="b-replay" class="glass hidden" aria-label="Replay the last shot">🎬<small>REPLAY</small></button>
 </nav>
 <div id="bottom">
   <div id="club" class="glass">
     <button id="c-prev" aria-label="Longer club">◀</button>
+    <button id="c-pic" aria-label="The club. Tap for the bag"><i id="c-spr" class="spr"></i></button>
     <div class="name"><b id="c-name">Driver</b><span id="c-dist">47 yd</span><br><em id="c-auto">AUTO</em></div>
     <button id="c-next" aria-label="Shorter club">▶</button>
   </div>
   <div id="swing">
-    <div id="meter" class="glass"><div class="band"></div><div class="fill"></div><div class="over"></div><div class="win"></div><div class="zero"></div><div class="full"></div><div class="mark"></div><div class="set hidden"></div><div class="cursor"></div></div>
     <button id="go">SWING<small>tap: start · power · accuracy</small></button>
   </div>
   <div id="shape" class="glass"><span class="ttl">HIT THE BALL</span><div id="pad" aria-label="Where the club meets the ball"><div id="dot"></div></div><span id="shape-label">Middle of the ball</span><button id="shape-btn">Shape: <b>straight</b></button></div>
 </div>
 <svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
 <div id="hint" class="glass">Drag anywhere to aim</div>
-<div id="intro" class="glass hidden"></div>
 <div id="toast" class="glass"><b></b><span></span></div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>a line every 2 cm up · dots roll downhill</div>
 <div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>Esc</b> menu</div>
@@ -208,24 +290,76 @@
   <table class="sc" id="sc-table"></table>
   <div class="row"><button class="btn" id="sc-new">New round</button><button class="btn go" id="sc-close">Back to it</button></div>
 </div></section>
-<section id="sheet-menu" class="sheet"><div class="box menu">
-  <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
-  <button class="mbtn go" id="m-play">⛳ Play the course</button>
-  <div class="mlabel">Holes</div>
-  <div id="m-holes" class="holes"></div>
-  <button class="mbtn" id="m-range">🎯 Driving range</button>
-  <button class="mbtn" id="m-lesson">🎓 Perfect strikes<small>a short lesson: power, timing, the middle of the ball</small></button>
-  <div class="mlabel">Swing</div>
-  <div id="m-style" class="seg"><button data-s="meter">Meter<small>tap · tap · tap</small></button><button data-s="swipe">Swipe<small>pull down · flick up</small></button></div>
-  <div class="mlabel">Power meter</div>
-  <div id="m-look" class="seg"><button data-l="bar">Bar<small>the original</small></button><button data-l="arc">Arc<small>curved segments</small></button></div>
-  <div class="mlabel">Golfer</div>
-  <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button><button data-g="sprite">Sprite<small>rendered pictures · a try-out</small></button></div>
-  <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-sound">🔊 Sound: on</button></div>
-  <div class="mrow"><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
+<!-- 🏌️ the bag: every club's picture (a tap on the club chip's picture opens it; src/view/club-chip.js) -->
+<section id="sheet-bag" class="sheet"><div class="box bag">
+  <h2>🏌️ The bag</h2>
+  <div id="bag-grid"></div>
 </div></section>
+<section id="sheet-menu" class="sheet"><div class="box menu">
+  <!-- the front: four big buttons, the holes behind a row that opens (src/core/menu.js has the menu's shape) -->
+  <div class="pane" data-pane="home">
+    <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
+    <div class="mbig">
+      <button class="mbtn go" id="m-play">⛳ Play a round</button>
+      <button class="mbtn" id="m-range">🏌️ Driving range</button>
+      <button class="mbtn" id="m-settings">⚙️ Settings<small>swing · golfer · sound · a lesson</small></button>
+      <button class="mbtn" id="m-multi">👥 Multiplayer<small>coming soon</small></button>
+    </div>
+    <div class="mfolds">
+      <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
+      <button class="mbtn fold" id="m-theater-row">🎬 Theater<small>replays</small></button>
+    </div>
+    <div id="m-holes" class="holes hidden"></div>
+    <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
+  </div>
+  <div class="pane hidden" data-pane="settings">
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
+    <div class="mlabel">Swing</div>
+    <div id="m-style" class="seg"><button data-s="meter">Taps<small>tap · tap · tap</small></button><button data-s="swipe">Swipe<small>pull down · flick up</small></button></div>
+    <div class="mlabel">Golfer</div>
+    <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
+    <button class="mbtn" id="m-sound">🔊 Sound: on</button>
+    <button class="mbtn" id="m-lesson">🎓 Perfect strikes<small>a short lesson: power, timing, the middle of the ball</small></button>
+  </div>
+  <!-- 👥 multiplayer: only the note for now. Rooms and invites go in #mp-live (MULTIPLAYER.ready in src/core/menu.js shows it) -->
+  <div class="pane hidden" data-pane="multi">
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>👥 Multiplayer</h2></div>
+    <div id="mp-soon" class="soon">Coming soon: play a round with family online.</div>
+    <div id="mp-live" class="hidden"></div>
+  </div>
+  <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
+  <div class="pane hidden" data-pane="theater">
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>🎬 Theater</h2></div>
+    <div class="thbar"><span id="th-howmany"></span><button class="mbtn hidden" id="th-all">▶ Play all</button></div>
+    <div id="th-none" class="soon">No replays yet. Every shot you hit is kept here to watch again; the great ones (a hole in one, an eagle, a chip-in, a long putt) get a ⭐ and are kept longest.</div>
+    <div id="th-list" class="reel"></div>
+  </div>
+</div></section>
+<!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
+<div id="theater">
+  <div id="th-title"></div>
+  <div id="th-line" class="glass"></div>
+  <div id="th-skip" class="glass">tap to skip</div>
+  <div id="th-ctl" class="glass"><button id="th-pp" aria-label="Stop and go">⏸</button><input type="range" id="th-scrub" min="0" max="1000" step="1" value="0" aria-label="Drag through the replay"><button id="th-spd" aria-label="How fast it plays">1×</button><button id="th-cam" aria-label="Which camera">🎥 Auto</button></div>
+  <div id="th-nav" class="glass hidden"><button id="th-prev" aria-label="The shot before">◀</button><span id="th-count"></span><button id="th-next" aria-label="The next shot">▶</button></div>
+  <div id="th-look" class="glass"><button id="th-tr" aria-label="The shot tracer on or off">〰 Tracer</button><button id="th-hide" aria-label="Hide everything over the picture">👁 Hide</button></div>
+  <button id="th-show" aria-label="Show the controls again">👁</button>
+  <div id="th-end" class="glass">
+    <div id="th-buttons" class="row"><button class="btn" id="th-again">↻ Again</button><button class="btn" id="th-gif">💾 Save GIF</button><button class="btn go" id="th-done">Done</button></div>
+    <div id="th-edit" class="hidden">
+      <label class="sl"><span>Start</span><input type="range" id="th-s0" min="0" max="1000" step="1" value="0" aria-label="Where the GIF starts"><b id="th-v0"></b></label>
+      <label class="sl"><span>End</span><input type="range" id="th-s1" min="0" max="1000" step="1" value="1000" aria-label="Where the GIF ends"><b id="th-v1"></b></label>
+      <div class="two"><label class="sl"><span>Speed</span><input type="range" id="th-speed" min="0" max="4" step="1" value="3" aria-label="How fast it plays"><b id="th-vs"></b></label>
+        <label class="sl"><span>Size</span><input type="range" id="th-sz" min="0" max="2" step="1" value="1" aria-label="How big the GIF is"><b id="th-vz"></b></label></div>
+      <p id="th-span"></p>
+      <div class="row"><button class="btn" id="th-play">▶ Preview</button><button class="btn go" id="th-make">💾 Make GIF</button><button class="btn" id="th-edit-back">Back</button></div>
+    </div>
+    <div id="th-work" class="hidden"><span id="th-msg">Making the GIF…</span><div class="bar"><i id="th-bar"></i></div><button class="btn" id="th-cancel">Cancel</button></div>
+    <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
+  </div>
+</div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=f54a392"></script>
+<script src="mini-golf.js?v=17477de"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
