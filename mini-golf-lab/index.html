@@ -264,6 +264,29 @@
   /* 🍺 the round's beers, under the card (core/cart.js: a tap on the beverage cart, or K) */
   #sc-beer { margin: 8px 0 0; text-align: center; font-size: 15px; font-weight: 700; color: #f5c451; }
   #sc-beer.hidden { display: none; }
+  /* 🏆 the leaderboard: the logo (the user's own, from game/sean/logo.js: not in git) or a flag, ranked rows, Invite */
+  .lb-head { text-align: center; margin: 2px 0 4px; }
+  #lb-logo { display: block; width: clamp(84px, 30vw, 150px); height: auto; margin: 0 auto 2px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
+  #lb-logo.hidden, .lb-flag.hidden { display: none; }
+  .lb-flag { font-size: 44px; line-height: 1.1; }
+  #lb-title { font-size: 26px !important; margin: 0 !important; letter-spacing: 0.5px; }
+  #lb-sub { margin: 2px 0 0 !important; }
+  .lb-rows { display: flex; flex-direction: column; gap: 4px; touch-action: pan-y; }
+  .lb-row { display: grid; grid-template-columns: 2.1em 1fr auto auto; align-items: center; gap: 2px 10px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid transparent; font-variant-numeric: tabular-nums; }
+  .lb-row .rk { font-weight: 800; font-size: 18px; color: var(--dim); text-align: center; } .lb-row:nth-child(1) .rk { color: #f5c451; }
+  .lb-row .nm { font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-row .sc { font-weight: 800; font-size: 18px; text-align: right; } .lb-row .tot { color: var(--dim); font-size: 13px; text-align: right; min-width: 2.4em; }
+  .lb-row .meta { grid-column: 2 / -1; font-size: 11.5px; color: var(--dim); margin-top: -2px; }
+  .lb-row.me { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.2); }
+  .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
+  .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
+  .lb-note { text-align: center; min-height: 1em; margin: 8px 0 0 !important; }
+  #sc-lb { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; } #sc-lb.hidden { display: none; }
+  #sc-rank { text-align: center; font-size: 20px; color: #f5c451; }
+  .sheet .box.name { max-width: 420px; background: #18201a; }
+  #nm-input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 20px; font-weight: 700; padding: 0 14px; -webkit-user-select: text; user-select: text; }
+  .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
+  #sheet-name { z-index: 7; }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -311,6 +334,8 @@
   <h2 id="sc-title">Scorecard</h2><p id="sc-sub"></p>
   <table class="sc" id="sc-table"></table>
   <p id="sc-beer" class="hidden" title="Bought off the beverage cart this round"></p>
+  <!-- 🏆 at the end of a round: where you stand on the leaderboard, and its top rows -->
+  <div id="sc-lb" class="hidden"><b id="sc-rank"></b><div id="sc-rows" class="lb-rows small"></div><button class="btn" id="sc-board">🏆 Leaderboard</button></div>
   <div class="row"><button class="btn" id="sc-new">New round</button><button class="btn go" id="sc-close">Back to it</button></div>
 </div></section>
 <!-- 🏌️ the bag: every club's picture (a tap on the club chip's picture opens it; src/view/club-chip.js) -->
@@ -325,8 +350,9 @@
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a round</button>
       <button class="mbtn" id="m-range">🏌️ Driving range</button>
-      <button class="mbtn" id="m-settings">⚙️ Settings<small>swing · golfer · sound · a lesson</small></button>
-      <button class="mbtn" id="m-multi">👥 Multiplayer<small>coming soon</small></button>
+      <button class="mbtn" id="m-board">🏆 Leaderboard<small>everyone's best round · invite friends</small></button>
+      <button class="mbtn" id="m-settings">⚙️ Settings<small>swing · golfer · name · sound · a lesson</small></button>
+      <button class="mbtn" id="m-multi">👥 Multiplayer<small>head-to-head · coming soon</small></button>
     </div>
     <div class="mfolds">
       <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
@@ -341,6 +367,7 @@
     <div id="m-style" class="seg"><button data-s="meter">Taps<small>tap · tap · tap</small></button><button data-s="swipe">Swipe<small>pull down · flick up</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
+    <button class="mbtn" id="m-name">🏆 Name on the leaderboard<small>not set yet</small></button>
     <button class="mbtn" id="m-sound">🔊 Sound: on</button>
     <button class="mbtn" id="m-scenery">🌳 Scenery: Full<small>every tree, bush and flower</small></button>
     <button class="mbtn" id="m-tap">👆 Double-tap the ball: on<small>the aim and the strike back to the caddie's</small></button>
@@ -349,8 +376,16 @@
   <!-- 👥 multiplayer: only the note for now. Rooms and invites go in #mp-live (MULTIPLAYER.ready in src/core/menu.js shows it) -->
   <div class="pane hidden" data-pane="multi">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>👥 Multiplayer</h2></div>
-    <div id="mp-soon" class="soon">Coming soon: play a round with family online.</div>
+    <div id="mp-soon" class="soon">Coming soon: head-to-head, a round played together online at the same time.</div>
     <div id="mp-live" class="hidden"></div>
+  </div>
+  <!-- 🏆 the leaderboard (src/core/leaderboard.js): everyone's best round on your board, ranked; Invite sends its link -->
+  <div class="pane hidden" data-pane="board">
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button></div>
+    <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
+    <div id="lb-rows" class="lb-rows"></div>
+    <p id="lb-note" class="lb-note"></p>
+    <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -359,6 +394,14 @@
     <div id="th-none" class="soon">No replays yet. Every shot you hit is kept here to watch again; the great ones (a hole in one, an eagle, a chip-in, a long putt) get a ⭐ and are kept longest.</div>
     <div id="th-list" class="reel"></div>
   </div>
+</div></section>
+<!-- 🏆 your name on the leaderboard: asked the first time, changed in Settings -->
+<section id="sheet-name" class="sheet"><div class="box name">
+  <h2>🏆 What's your name on the leaderboard?</h2>
+  <p id="nm-sub">It's how your friends see your scores. You can change it later in Settings.</p>
+  <input id="nm-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name on the leaderboard">
+  <p id="nm-err" class="nm-err"></p>
+  <div class="row"><button class="btn" id="nm-skip">Not now</button><button class="btn go" id="nm-ok">Save</button></div>
 </div></section>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
 <div id="theater">
@@ -384,6 +427,6 @@
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=512f1da"></script>
+<script src="mini-golf.js?v=9567e52"></script>
 </body>
 </html>
