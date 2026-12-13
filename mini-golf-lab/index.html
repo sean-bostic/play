@@ -286,6 +286,23 @@
   #nm-input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 20px; font-weight: 700; padding: 0 14px; -webkit-user-select: text; user-select: text; }
   .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
   #sheet-name { z-index: 7; }
+  /* 👋 the first time (src/core/onboard.js): the welcome (the name sheet with what the game is), a finger showing the swipe on
+     the first tee, "Tap to skip" on the fly-through, the one-time tips over a sheet too, the advanced controls held back
+     for a newcomer's first hole */
+  #nm-ask { display: none; margin: 10px 0 6px; font-size: 16px; font-weight: 700; color: var(--ink); }
+  #sheet-name.welcome #nm-ask { display: block; } #sheet-name.welcome #nm-title { font-size: 21px; line-height: 1.25; } #sheet-name.welcome #nm-sub { color: var(--yellow); font-weight: 600; margin-top: 8px; }
+  #sheet-name.welcome .box { display: flex; flex-direction: column; } #sheet-name.welcome #nm-sub { order: 4; margin: 10px 0 0; } #sheet-name.welcome #nm-err { order: 5; } #sheet-name.welcome .row { order: 6; }
+  #sheet-name.welcome #nm-title { order: 1; } #sheet-name.welcome #nm-ask { order: 2; } #sheet-name.welcome #nm-input { order: 3; }
+  #finger { position: fixed; left: 50%; top: 34%; z-index: 3; font-size: 52px; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6)); animation: swipe-demo 2.4s ease-in-out infinite; }
+  @keyframes swipe-demo { 0% { transform: translate(-50%, 0); opacity: 0; } 10% { opacity: 0.95; } 55% { transform: translate(-50%, 22vh); opacity: 0.95; } 68% { transform: translate(-50%, 22vh); } 76% { transform: translate(-50%, 2vh); opacity: 0.9; } 88%, 100% { transform: translate(-50%, 0); opacity: 0; } }
+  body.intro #finger, body.lesson #finger, body.busy #finger, body.mapping #finger { display: none; }
+  #skipi { position: fixed; left: 50%; bottom: calc(var(--sb) + 22px); transform: translateX(-50%); font-size: 13px; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity 0.4s; text-shadow: 0 0 2px #000, 0 1px 3px rgba(0,0,0,0.9); }
+  body.intro #skipi { opacity: 0.85; } body.theater #skipi, body:has(.sheet.open) #skipi { display: none; }
+  #hint { z-index: 8; }
+  #menu-sub.joined { color: var(--yellow) !important; font-weight: 700; }
+  body.novice #shape, body.novice #b-read { display: none; }
+  #loading > div { text-align: center; line-height: 1.5; } #loading i { display: block; font-style: normal; font-size: 44px; animation: ld-bob 1.2s ease-in-out infinite; }
+  #loading small { display: block; font-size: 12.5px; opacity: 0.75; margin-top: 4px; } @keyframes ld-bob { 50% { transform: translateY(-8px); } }
   /* 👥 head-to-head (src/online.js, src/core/h2h.js): the lobby in Menu, Multiplayer; the live strip; the wait; the ghosts' names */
   .mp-what { font-size: 13.5px; color: var(--dim); line-height: 1.4; margin: 0 !important; }
   .mp-join { display: flex; gap: 8px; } .mp-join .btn { flex: 0 0 auto; min-width: 92px; margin: 0; }
@@ -392,6 +409,9 @@
 </div>
 <svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
 <div id="hint" class="glass">Drag anywhere to aim</div>
+<!-- 👋 the first time (src/core/onboard.js): a finger showing the swipe until the first swing; the fly-through's "tap to skip" -->
+<div id="finger" class="hidden" aria-hidden="true">👆</div>
+<div id="skipi" aria-hidden="true">Tap to skip</div>
 <div id="toast" class="glass"><b></b><span></span></div>
 <!-- 👥 head-to-head: the live strip (everyone's strokes on this hole and the round to par) and the wait for the others -->
 <div id="h2h" class="hidden" aria-live="polite"></div>
@@ -481,7 +501,8 @@
 </div></section>
 <!-- 🏆 your name on the leaderboard: asked the first time, changed in Settings -->
 <section id="sheet-name" class="sheet"><div class="box name">
-  <h2>🏆 What's your name on the leaderboard?</h2>
+  <h2 id="nm-title">🏆 What's your name on the leaderboard?</h2>
+  <label id="nm-ask" for="nm-input"></label>
   <p id="nm-sub">It's how your friends see your scores. You can change it later in Settings.</p>
   <input id="nm-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name on the leaderboard">
   <p id="nm-err" class="nm-err"></p>
@@ -510,7 +531,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=b436bf6"></script>
+<div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
+<script src="mini-golf.js?v=25ef039"></script>
 </body>
 </html>
