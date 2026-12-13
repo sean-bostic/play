@@ -344,6 +344,11 @@
   *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
   canvas { touch-action: none; }
+  /* 🔍 no zoom, ever (the user, 2026-12-13: "if someone accidentally double taps it zooms in and is nearly impossible to fix
+     except a refresh"): manipulation on every element (iOS doesn't always honour it from html/body alone; the none and
+     pan-y rules above and in the page are more specific and win), and type boxes at 16 px so focusing one doesn't zoom. */
+  * { touch-action: manipulation; }
+  input, textarea, select { font-size: 16px; }
 </style>
 <script id="touch-feel-js">
   (() => {
@@ -351,6 +356,15 @@
     for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
     for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
     addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    // 🔍 a quick second tap is not a zoom: cancel it (a pointer-based double tap the game reads still arrives; buttons keep their quick clicks, e.g. the club arrows; type boxes left alone)
+    let lastEnd = 0;
+    addEventListener('touchend', (e) => { const now = e.timeStamp; if (now - lastEnd < 350 && e.touches.length === 0 && !typing(e) && !e.target.closest?.('button, a, label, select, [role=button]')) e.preventDefault(); lastEnd = now; }, { passive: false });
+    addEventListener('dblclick', (e) => { if (!typing(e)) e.preventDefault(); }, { passive: false });
+    // 🔍 and if it zoomed anyway (an old iPhone, an accessibility zoom), snap back: rewriting the viewport tag resets the scale
+    const vv = window.visualViewport, meta = document.querySelector('meta[name=viewport]');
+    if (vv && meta) { const base = meta.content; let busy = false;
+      vv.addEventListener('resize', () => { if (busy || vv.scale <= 1.01 || document.activeElement?.matches?.('input, textarea')) return; busy = true;
+        meta.content = base + ', minimum-scale=1'; requestAnimationFrame(() => { meta.content = base; busy = false; }); }); }
   })();
 </script>
 </head>
@@ -497,6 +511,6 @@
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=6991c9d"></script>
+<script src="mini-golf.js?v=b436bf6"></script>
 </body>
 </html>
