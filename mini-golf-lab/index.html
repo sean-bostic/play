@@ -287,6 +287,29 @@
   #nm-input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 20px; font-weight: 700; padding: 0 14px; -webkit-user-select: text; user-select: text; }
   .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
   #sheet-name { z-index: 7; }
+  /* 👥 head-to-head (src/online.js, src/core/h2h.js): the lobby in Menu, Multiplayer; the live strip; the wait; the ghosts' names */
+  .mp-what { font-size: 13.5px; color: var(--dim); line-height: 1.4; margin: 0 !important; }
+  .mp-join { display: flex; gap: 8px; } .mp-join .btn { flex: 0 0 auto; min-width: 92px; margin: 0; }
+  #mp-code { flex: 1; min-width: 0; box-sizing: border-box; min-height: 54px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; padding: 0 14px; -webkit-user-select: text; user-select: text; }
+  .mp-codebox { text-align: center; padding: 6px 0 2px; } .mp-codebox small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
+  #mp-codetext { display: block; font-size: 46px; font-weight: 900; letter-spacing: 0.22em; color: #f5c451; line-height: 1.1; }
+  #mp-players .lb-row { grid-template-columns: 14px 1fr auto; } #mp-players .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #10200b; }
+  #mp-room .mbtn:disabled { opacity: 0.45; } #mp-room.hidden, #mp-start.hidden { display: none; }
+  #h2h { position: fixed; right: calc(var(--sr) + 10px); top: calc(var(--st) + 64px); min-width: 150px; font-size: 13px; line-height: 1.35; pointer-events: none; font-variant-numeric: tabular-nums; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6); }
+  #h2h .hd { font-size: 11px; color: var(--yellow); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: right; }
+  #h2h .r { display: grid; grid-template-columns: 10px 1fr 2.4em 2.2em; align-items: center; gap: 0 7px; }
+  #h2h .r i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.2px #10200b; }
+  #h2h .r b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 9em; } #h2h .r.you b { color: var(--green); }
+  #h2h .r span { text-align: right; } #h2h .r em { font-style: normal; text-align: right; color: var(--yellow); font-weight: 700; }
+  #h2h .r.holed span { color: var(--green); font-weight: 700; } #h2h .r.left { opacity: 0.5; } #h2h .st { font-size: 11px; color: #ffb3a8; text-align: right; }
+  body.mini-right #h2h { right: auto; left: calc(var(--sl) + 10px); top: calc(var(--st) + 52px); }
+  @media (orientation: portrait) { #h2h { right: calc(var(--sr) + 64px); top: calc(var(--st) + 10px); min-width: 0; } #h2h .r b { max-width: 6.5em; } body.mini-right #h2h { right: auto; left: calc(var(--sl) + 10px); top: calc(var(--st) + 40px); } } /* (a phone upright: the buttons are a column down the right; the strip goes beside them) */
+  body.theater #h2h, body.intro #h2h-wait, body.theater #h2h-wait, body.theater .gtag { display: none !important; }
+  #h2h-wait { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 22px); width: min(420px, calc(100vw - 20px)); box-sizing: border-box; padding: 12px 14px; border-radius: 16px; text-align: center; background: rgba(18, 26, 16, 0.78); border: 1px solid var(--line); }
+  #h2h-wait b { display: block; font-size: 18px; } #h2h-wait span { display: block; font-size: 12.5px; color: var(--dim); margin-top: 3px; }
+  body.waiting #bottom, body.waiting #arc { display: none; }
+  .gtag { position: fixed; left: 0; top: 0; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; white-space: nowrap; pointer-events: none; color: #fff; background: rgba(10, 14, 8, 0.6); border: 1.5px solid var(--c); z-index: 2; }
+  .gtag.hidden { display: none; }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -328,6 +351,9 @@
 <svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
 <div id="hint" class="glass">Drag anywhere to aim</div>
 <div id="toast" class="glass"><b></b><span></span></div>
+<!-- 👥 head-to-head: the live strip (everyone's strokes on this hole and the round to par) and the wait for the others -->
+<div id="h2h" class="hidden" aria-live="polite"></div>
+<div id="h2h-wait" class="hidden"><b id="h2h-wait-t"></b><span id="h2h-wait-s"></span></div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>a line every 2 cm up · dots roll downhill</div>
 <div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>K</b> 🍺 · <b>Esc</b> menu</div>
 <section id="sheet-card" class="sheet"><div class="box">
@@ -352,7 +378,7 @@
       <button class="mbtn" id="m-range">🏌️ Driving range</button>
       <button class="mbtn" id="m-board">🏆 Leaderboard<small>everyone's best round · invite friends</small></button>
       <button class="mbtn" id="m-settings">⚙️ Settings<small>swing · golfer · name · sound · a lesson</small></button>
-      <button class="mbtn" id="m-multi">👥 Multiplayer<small>head-to-head · coming soon</small></button>
+      <button class="mbtn" id="m-multi">👥 Multiplayer<small>head-to-head · a round with a friend, live</small></button>
     </div>
     <div class="mfolds">
       <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
@@ -373,11 +399,26 @@
     <button class="mbtn" id="m-tap">👆 Double-tap the ball: on<small>the aim and the strike back to the caddie's</small></button>
     <button class="mbtn" id="m-lesson">🎓 Perfect strikes<small>a short lesson: power, timing, the middle of the ball</small></button>
   </div>
-  <!-- 👥 multiplayer: only the note for now. Rooms and invites go in #mp-live (MULTIPLAYER.ready in src/core/menu.js shows it) -->
+  <!-- 👥 multiplayer: head-to-head (src/online.js, src/core/h2h.js; docs/ONLINE.md). Host a match (a room code, Invite) or join one -->
   <div class="pane hidden" data-pane="multi">
-    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>👥 Multiplayer</h2></div>
-    <div id="mp-soon" class="soon">Coming soon: head-to-head, a round played together online at the same time.</div>
-    <div id="mp-live" class="hidden"></div>
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>👥 Head-to-head</h2></div>
+    <div id="mp-soon" class="soon hidden"></div>
+    <div id="mp-live">
+      <p class="mp-what">The same nine holes at the same time, each on your own phone. You see each other's ball fly; the next tee waits until everyone has holed out.</p>
+      <div id="mp-start" class="mbig">
+        <button class="mbtn go" id="mp-host">🏁 Host a match<small>get a room code to send a friend</small></button>
+        <div class="mlabel">Join a friend's match</div>
+        <div class="mp-join"><input id="mp-code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="Room code"><button class="btn go" id="mp-join">Join</button></div>
+      </div>
+      <div id="mp-room" class="mbig hidden">
+        <div class="mp-codebox"><small id="mp-codelabel">Room code</small><b id="mp-codetext"></b></div>
+        <button class="mbtn" id="mp-invite">📨 Invite<small>send the link to a friend</small></button>
+        <div id="mp-players" class="lb-rows small"></div>
+        <button class="mbtn go" id="mp-go">▶ Start the match</button>
+        <button class="mbtn" id="mp-leave">🚪 Leave</button>
+      </div>
+      <p id="mp-status" class="lb-note"></p>
+    </div>
   </div>
   <!-- 🏆 the leaderboard (src/core/leaderboard.js): everyone's best round on your board, ranked; Invite sends its link -->
   <div class="pane hidden" data-pane="board">
@@ -427,6 +468,6 @@
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=9567e52"></script>
+<script src="mini-golf.js?v=fc04f27"></script>
 </body>
 </html>
