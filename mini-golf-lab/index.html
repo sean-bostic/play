@@ -261,6 +261,9 @@
   #b-mull:active svg { transform: scale(0.92); }
   body.mapping #b-mull, body.intro #b-mull, body.range #b-mull, body.theater #b-mull { display: none; }
   .sc sup.mul { color: #ff6a5c; font-size: 9px; font-weight: 800; margin-left: 1px; }
+  /* 🍺 the round's beers, under the card (core/cart.js: a tap on the beverage cart, or K) */
+  #sc-beer { margin: 8px 0 0; text-align: center; font-size: 15px; font-weight: 700; color: #f5c451; }
+  #sc-beer.hidden { display: none; }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -303,10 +306,11 @@
 <div id="hint" class="glass">Drag anywhere to aim</div>
 <div id="toast" class="glass"><b></b><span></span></div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>a line every 2 cm up · dots roll downhill</div>
-<div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>Esc</b> menu</div>
+<div id="keys"><b>Space</b> swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>K</b> 🍺 · <b>Esc</b> menu</div>
 <section id="sheet-card" class="sheet"><div class="box">
   <h2 id="sc-title">Scorecard</h2><p id="sc-sub"></p>
   <table class="sc" id="sc-table"></table>
+  <p id="sc-beer" class="hidden" title="Bought off the beverage cart this round"></p>
   <div class="row"><button class="btn" id="sc-new">New round</button><button class="btn go" id="sc-close">Back to it</button></div>
 </div></section>
 <!-- 🏌️ the bag: every club's picture (a tap on the club chip's picture opens it; src/view/club-chip.js) -->
@@ -380,6 +384,6 @@
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=6c824b0"></script>
+<script src="mini-golf.js?v=512f1da"></script>
 </body>
 </html>
