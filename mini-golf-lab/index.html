@@ -309,6 +309,35 @@
   body.waiting #bottom, body.waiting #arc { display: none; }
   .gtag { position: fixed; left: 0; top: 0; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; white-space: nowrap; pointer-events: none; color: #fff; background: rgba(10, 14, 8, 0.6); border: 1.5px solid var(--c); z-index: 2; }
   .gtag.hidden { display: none; }
+  /* 📺 the live leaderboard after a hole (src/view/ticker.js): a TV broadcast graphic, solid like the real ones (the HUD's
+     no-grey-boxes rule is for the controls; this is a TV graphic). Top left in the mini map's place (it steps aside),
+     slides in from the left, away after about four seconds; a tap sends it off. Red under par, as on a real board. */
+  #lbtv { position: fixed; left: calc(var(--sl) + 10px); top: calc(var(--st) + 40px); width: min(250px, calc(100vw - 96px)); z-index: 3; pointer-events: auto; cursor: pointer;
+          font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", var(--sans); font-stretch: condensed; font-variant-numeric: tabular-nums; color: #10200b;
+          transform: translateX(calc(-100% - 20px - var(--sl))); opacity: 0; transition: transform 0.45s cubic-bezier(.2,.8,.2,1), opacity 0.45s; box-shadow: 0 6px 18px rgba(0,0,0,0.5); border-radius: 3px; overflow: hidden; }
+  #lbtv.on { transform: none; opacity: 1; }
+  #lbtv .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 9px 4px; background: linear-gradient(180deg, #0f5a33, #0a4326); color: #fff; border-bottom: 3px solid #f2c200; }
+  #lbtv .hd b { font-size: 16px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  #lbtv .hd .ho { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #f2c200; }
+  #lbtv .sub { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 9px; background: #0a3a21; color: #e9f3e4; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  #lbtv .lab { padding: 0 6px; border-radius: 2px; background: #fff; color: #10200b; font-weight: 800; } #lbtv .lab.under { background: #c8102e; color: #fff; } #lbtv .lab.over { background: #1d1d1d; color: #fff; }
+  #lbtv .you-sc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #lbtv .rows { background: #f7f5ec; }
+  #lbtv .r { display: grid; grid-template-columns: 2.4em 1fr 2.4em 3.9em; align-items: center; gap: 0 6px; padding: 2px 9px 2px 0; min-height: 22px; font-size: 15px; font-weight: 700; border-top: 1px solid #d9d5c4; }
+  #lbtv .r:first-child { border-top: 0; }
+  #lbtv .r .p { align-self: stretch; display: flex; align-items: center; justify-content: center; background: #0f5a33; color: #fff; font-weight: 800; font-size: 14px; margin: -2px 0; }
+  #lbtv .r .n { text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.02em; }
+  #lbtv .r .s { text-align: right; font-weight: 800; } #lbtv .s.under { color: #c8102e; } #lbtv .s.over, #lbtv .s.even { color: #111; }
+  #lbtv .r .t { text-align: right; font-size: 12px; color: #4a5a44; white-space: nowrap; }
+  #lbtv .r.you { background: #ffd83d; } #lbtv .r.you .p { background: #c8102e; } #lbtv .r.you .t { color: #10200b; font-weight: 800; }
+  #lbtv .mv { font-style: normal; font-size: 11px; font-weight: 800; margin-left: 5px; } #lbtv .mv.up { color: #0a7a2f; } #lbtv .mv.down { color: #c8102e; }
+  #lbtv .gap { height: 5px; background: repeating-linear-gradient(90deg, #cfcab6 0 4px, transparent 4px 8px); border-top: 1px solid #d9d5c4; }
+  #lbtv .ft { padding: 2px 9px 3px; background: #0a3a21; color: #b9cdb1; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; }
+  body.lbtv canvas#minimap { visibility: hidden; }
+  body.mini-right #lbtv { left: auto; right: calc(var(--sr) + 58px); top: calc(var(--st) + 10px); transform: translateX(calc(100% + 80px + var(--sr))); } body.mini-right #lbtv.on { transform: none; }
+  @media (orientation: landscape) { body.mini-right #lbtv { right: calc(var(--sr) + 10px); top: calc(var(--st) + 58px); } }
+  @media (orientation: landscape) and (max-height: 500px) { #lbtv { width: 228px; } #lbtv .r { min-height: 19px; font-size: 13.5px; } #lbtv .hd b { font-size: 14px; } }
+  body.theater #lbtv, body.intro #lbtv { display: none; }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -352,6 +381,8 @@
 <div id="toast" class="glass"><b></b><span></span></div>
 <!-- 👥 head-to-head: the live strip (everyone's strokes on this hole and the round to par) and the wait for the others -->
 <div id="h2h" class="hidden" aria-live="polite"></div>
+<!-- 📺 the live leaderboard after a hole, as on TV (src/view/ticker.js) -->
+<div id="lbtv" class="hidden" role="status" aria-live="polite"></div>
 <div id="h2h-wait" class="hidden"><b id="h2h-wait-t"></b><span id="h2h-wait-s"></span></div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>a line every 2 cm up · dots roll downhill</div>
 <div id="keys"><b>Space</b> hold, let go: swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>K</b> 🍺 · <b>Esc</b> menu</div>
@@ -391,6 +422,7 @@
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the leaderboard<small>not set yet</small></button>
+    <button class="mbtn" id="m-lbtv">📺 Live leaderboard: on<small>where you stand after each hole, as on TV</small></button>
     <button class="mbtn" id="m-sound">🔊 Sound: on</button>
     <button class="mbtn" id="m-scenery">🌳 Scenery: Full<small>every tree, bush and flower</small></button>
     <button class="mbtn" id="m-tap">👆 Double-tap the ball: on<small>the aim and the strike back to the caddie's</small></button>
@@ -465,6 +497,6 @@
   </div>
 </div>
 <div id="loading">Loading the basement…</div>
-<script src="mini-golf.js?v=e77a77c"></script>
+<script src="mini-golf.js?v=6991c9d"></script>
 </body>
 </html>
