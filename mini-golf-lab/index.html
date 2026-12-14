@@ -281,14 +281,18 @@
   .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
   .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
   .lb-note { text-align: center; min-height: 1em; margin: 8px 0 0 !important; }
-  /* 🏠 the round's scorecard with the clubhouse behind it (core/clubhouse.js): the shade lifted off the house, the card
-     moved aside: to the right of a wide screen, to the bottom of one narrower than 23:20 (endFrame frames the house in the space left) */
-  .sheet.end { background: linear-gradient(90deg, rgba(8, 12, 6, 0) 0%, rgba(8, 12, 6, 0.08) 42%, rgba(8, 12, 6, 0.55) 100%); justify-content: flex-end; }
-  .sheet.end .box { max-width: min(560px, 54vw); background: rgba(24, 32, 20, 0.92); }
+  /* 🏠 the round's scorecard with the clubhouse behind it (core/clubhouse.js): the card is the hero (the user, 2026-12-14: "The
+     scorecard should take up the prime screen real estate"), big, on the right 60 % of a wide screen, under the top 28 % of
+     one narrower than 23:20; the clubhouse a quiet backdrop in what is left, the room dimmed a little (endFrame frames it) */
+  .sheet.end { background: linear-gradient(90deg, rgba(8, 12, 6, 0.18) 0%, rgba(8, 12, 6, 0.26) 36%, rgba(8, 12, 6, 0.62) 100%); justify-content: flex-end; padding-right: calc(var(--sr) + max(14px, 3vw)); }
+  .sheet.end .box { max-width: min(1040px, 58vw); padding: clamp(14px, 2.6vh, 26px) clamp(16px, 2.2vw, 30px); background: rgba(20, 28, 18, 0.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45); border-color: rgba(233, 207, 130, 0.28); }
+  .sheet.end h2 { font-size: clamp(19px, min(3.4vh, 6vw), 36px); } .sheet.end p { font-size: clamp(13px, 2vh, 19px); }
+  .sheet.end table.sc { font-size: clamp(13px, min(2.3vh, 4vw), 24px); } .sheet.end table.sc th, .sheet.end table.sc td { padding: clamp(4px, 1.1vh, 13px) 2px; }
+  .sheet.end .btn { min-height: clamp(44px, 6.4vh, 68px); font-size: clamp(14px, 2vh, 20px); } .sheet.end #sc-rows { font-size: clamp(13px, 1.9vh, 18px); }
   body:has(#sheet-card.end.open) :is(#bottom, #arc, #hint, #top, #card, #minimap, #topo-key, #keys, #finger, #lbtv, #toast) { opacity: 0 !important; pointer-events: none !important; } /* (the HUD off the picture meanwhile) */
   @media (max-aspect-ratio: 23/20) {
-    .sheet.end { background: linear-gradient(180deg, rgba(8, 12, 6, 0) 0%, rgba(8, 12, 6, 0.08) 34%, rgba(8, 12, 6, 0.6) 100%); justify-content: center; align-items: flex-end; }
-    .sheet.end .box { max-width: 760px; max-height: 63%; }
+    .sheet.end { background: linear-gradient(180deg, rgba(8, 12, 6, 0.12) 0%, rgba(8, 12, 6, 0.24) 26%, rgba(8, 12, 6, 0.62) 100%); justify-content: center; align-items: center; padding-top: calc(var(--st) + 28vh); padding-right: calc(var(--sr) + 10px); }
+    .sheet.end .box { max-width: 760px; max-height: 100%; }
   }
   #sc-lb { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; } #sc-lb.hidden { display: none; }
   #sc-rank { text-align: center; font-size: 20px; color: #f5c451; }
@@ -546,6 +550,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=f03a22f"></script>
+<script src="mini-golf.js?v=3704cfb"></script>
 </body>
 </html>
