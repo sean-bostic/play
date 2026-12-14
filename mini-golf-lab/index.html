@@ -317,6 +317,19 @@
   #nm-input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 20px; font-weight: 700; padding: 0 14px; -webkit-user-select: text; user-select: text; }
   .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
   #sheet-name { z-index: 7; }
+  /* 🔢 the board's code (Copy, Send), Join a friend's board, and the new-board question */
+  .lb-code { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); }
+  .lb-code.hidden { display: none; }
+  .lb-codeline { text-align: center; } .lb-codeline small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
+  #lb-codetext { display: block; font-size: 38px; font-weight: 900; letter-spacing: 0.2em; color: #f5c451; line-height: 1.1; font-variant-numeric: tabular-nums; -webkit-user-select: text; user-select: text; }
+  .lb-codebtns { display: flex; gap: 8px; flex: 1 1 220px; max-width: 340px; } .lb-codebtns .btn { flex: 1; min-height: 48px; font-size: 16px; }
+  .lb-tip { flex-basis: 100%; text-align: center; margin: 0 !important; font-size: 12.5px !important; color: var(--dim); }
+  .codein { flex: 1; min-width: 0; box-sizing: border-box; min-height: 54px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 22px !important; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 0 14px; -webkit-user-select: text; user-select: text; }
+  .codein::placeholder { color: var(--dim); opacity: 0.6; }
+  .lb-confirm { border: 1px solid var(--yellow); border-radius: 14px; padding: 10px 12px; background: rgba(245, 196, 81, 0.1); }
+  .lb-confirm.hidden { display: none; } .lb-confirm p { margin: 0 !important; color: var(--ink) !important; font-size: 15px !important; font-weight: 700; } .lb-confirm .row { margin-top: 8px; }
+  #sheet-board { z-index: 6; } #sheet-board h2 { font-size: 19px; line-height: 1.3; margin-bottom: 6px; } #sheet-board .mlabel { margin: 6px 0 6px; } #sheet-board .btn { min-height: 50px; font-size: 16px; }
+  .btn:disabled { opacity: 0.55; }
   /* 👋 the first time (src/core/onboard.js): the welcome (the name sheet with what the game is), a finger showing the swipe on
      the first tee, "Tap to skip" on the fly-through, the one-time tips over a sheet too, the advanced controls held back
      for a newcomer's first hole */
@@ -523,9 +536,16 @@
   <div class="pane hidden" data-pane="board">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button></div>
     <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
+    <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board code</small><b id="lb-codetext"></b></div>
+      <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
+      <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
     <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
+    <div class="mlabel">Join a friend's board</div>
+    <div class="mp-join"><input id="lb-codein" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="lb-join">Join</button></div>
+    <div id="lb-confirm" class="lb-confirm hidden"><p id="lb-confirm-q"></p><div class="row"><button class="btn" id="lb-cancel">Cancel</button><button class="btn go" id="lb-switch">Switch</button></div></div>
+    <p id="lb-joinerr" class="nm-err"></p>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -543,6 +563,15 @@
   <input id="nm-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name on the leaderboard">
   <p id="nm-err" class="nm-err"></p>
   <div class="row"><button class="btn" id="nm-skip">Not now</button><button class="btn go" id="nm-ok">Save</button></div>
+</div></section>
+<!-- 🏆 no board yet and no home board (the lab page): asked, never made unasked -->
+<section id="sheet-board" class="sheet"><div class="box name">
+  <h2 id="nb-title">🏆 Start a new leaderboard, or join a friend's with a code?</h2>
+  <p id="nb-sub"></p>
+  <div class="mlabel">Join with a code</div>
+  <div class="mp-join"><input id="nb-code" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="nb-join">Join</button></div>
+  <p id="nb-err" class="nm-err"></p>
+  <div class="row"><button class="btn" id="nb-later">Not now</button><button class="btn" id="nb-new">✨ Start a new one</button></div>
 </div></section>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
 <div id="theater">
@@ -568,6 +597,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=bd929d8"></script>
+<script src="mini-golf.js?v=a8a0556"></script>
 </body>
 </html>
