@@ -254,11 +254,20 @@
   #shape-btn { border-color: rgba(255, 255, 255, 0.6) !important; } /* (a thin white edge: it is still a button) */
   #club #c-pic { background: none !important; }
   #toast b { font-size: 28px; }
-  /* 🏌️ the mulligan: a golf ball with a red +1, with the other buttons, after a shot (core/mulligan.js mullShown) */
+  /* 🏌️ the mulligan: a golf ball with the other buttons, all round (core/mulligan.js mullState): ♻ on it when one can be
+     taken (one a round, free), the ♻ faint while it's in the bank with nothing to take back yet, greyed with 🔒 once used */
   #b-mull { position: relative; }
-  #b-mull svg { width: 30px; height: 30px; display: block; }
-  #b-mull .plus { position: absolute; right: -3px; top: -2px; min-width: 15px; padding: 1px 3px; border-radius: 8px; background: #e2261b; color: #fff; font-size: 10.5px; font-weight: 800; line-height: 1.15; text-shadow: none; box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(0, 0, 0, 0.6); }
-  #b-mull:active svg { transform: scale(0.92); }
+  #b-mull svg.ball { width: 30px; height: 30px; display: block; transition: opacity 0.2s, filter 0.2s; }
+  #b-mull .badge { position: absolute; right: -4px; top: -3px; width: 17px; height: 17px; border-radius: 50%; display: none; box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(0, 0, 0, 0.6); }
+  #b-mull .badge svg { width: 17px; height: 17px; display: block; }
+  #b-mull .recy { background: #2f9e44; } #b-mull .lock { background: #4a4f55; }
+  #b-mull[data-s="eligible"] .recy, #b-mull[data-s="banked"] .recy, #b-mull[data-s="used"] .lock { display: block; }
+  #b-mull[data-s="eligible"]:active svg.ball { transform: scale(0.92); }
+  #b-mull[data-s="banked"], #b-mull[data-s="used"] { cursor: default; }
+  #b-mull[data-s="banked"] svg.ball, #b-mull[data-s="banked"] .recy { opacity: 0.5; }
+  #b-mull[data-s="banked"] .recy { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6); }
+  #b-mull[data-s="used"] svg.ball { filter: grayscale(1) brightness(0.62); opacity: 0.7; }
+  #b-mull[data-s="banked"] small, #b-mull[data-s="used"] small { opacity: 0.6; }
   body.mapping #b-mull, body.intro #b-mull, body.range #b-mull, body.theater #b-mull { display: none; }
   .sc sup.mul { color: #ff6a5c; font-size: 9px; font-weight: 800; margin-left: 1px; }
   /* 🍺 the round's beers, under the card (core/cart.js: a tap on the beverage cart, or K) */
@@ -407,7 +416,7 @@
   <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
   <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
-  <button id="b-mull" class="glass hidden" aria-label="Mulligan: hit that shot again from the same spot, plus one stroke" title="Mulligan (B)"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="mg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.65" stop-color="#eef0ec"/><stop offset="1" stop-color="#b9beb5"/></radialGradient></defs><circle cx="16" cy="16" r="11" fill="url(#mg)" stroke="#20251d" stroke-width="1.1"/><g fill="#a9afa4"><circle cx="12" cy="11" r="1.15"/><circle cx="16.5" cy="9.6" r="1.15"/><circle cx="21" cy="12" r="1.15"/><circle cx="10.4" cy="15.6" r="1.15"/><circle cx="14.6" cy="14.4" r="1.15"/><circle cx="19" cy="16.2" r="1.15"/><circle cx="23" cy="17" r="1"/><circle cx="12.4" cy="19.8" r="1.15"/><circle cx="16.8" cy="19.6" r="1.15"/><circle cx="20.6" cy="21" r="1.05"/><circle cx="14.8" cy="23.6" r="1"/></g></svg><b class="plus">+1</b><small>MULL</small></button>
+  <button id="b-mull" class="glass hidden" data-s="banked" aria-disabled="true" aria-label="Mulligan: one free do-over this round, ready once you have hit a shot on this hole" title="Mulligan: one free do-over this round, ready once you have hit a shot on this hole"><svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="mg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.65" stop-color="#eef0ec"/><stop offset="1" stop-color="#b9beb5"/></radialGradient></defs><circle cx="16" cy="16" r="11" fill="url(#mg)" stroke="#20251d" stroke-width="1.1"/><g fill="#a9afa4"><circle cx="12" cy="11" r="1.15"/><circle cx="16.5" cy="9.6" r="1.15"/><circle cx="21" cy="12" r="1.15"/><circle cx="10.4" cy="15.6" r="1.15"/><circle cx="14.6" cy="14.4" r="1.15"/><circle cx="19" cy="16.2" r="1.15"/><circle cx="23" cy="17" r="1"/><circle cx="12.4" cy="19.8" r="1.15"/><circle cx="16.8" cy="19.6" r="1.15"/><circle cx="20.6" cy="21" r="1.05"/><circle cx="14.8" cy="23.6" r="1"/></g></svg><b class="badge recy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.06 3.73A4.4 4.4 0 0 1 12.40 8.15M11.17 11.06A4.4 4.4 0 0 1 5.67 11.73M3.77 9.21A4.4 4.4 0 0 1 5.93 4.12" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M12.31 10.75L14.30 8.22L10.50 8.09ZM3.46 10.35L4.66 13.34L6.68 10.12ZM8.23 2.89L5.04 2.44L6.83 5.79Z" fill="#fff"/></svg></b><b class="badge lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 7.4V5.9a2.4 2.4 0 0 1 4.8 0v1.5" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="4.2" y="7.2" width="7.6" height="5.6" rx="1.2" fill="#fff"/><circle cx="8" cy="9.6" r="0.85" fill="#4a4f55"/><rect x="7.55" y="9.9" width="0.9" height="1.6" rx="0.3" fill="#4a4f55"/></svg></b><small>MULL</small></button>
 </nav>
 <div id="bottom">
   <div id="club" class="glass">
@@ -550,6 +559,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=3704cfb"></script>
+<script src="mini-golf.js?v=983e361"></script>
 </body>
 </html>
