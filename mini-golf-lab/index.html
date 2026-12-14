@@ -91,6 +91,7 @@
   .seg button.on { background: rgba(246, 210, 58, 0.9); color: #231c00; border-color: #fff1a8; } .seg button.on small { color: #4a3d00; }
   .seg.course { margin: 2px 0 10px; } .seg.course button { min-height: 50px; font-size: 15px; } /* ⛳ the course picker on the menu's front: shorter than the big buttons under it */
   .seg .exp { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: #ff8a3d; color: #2a1200; font-size: 9.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; } .seg button.on .exp { background: #2a1200; color: #ffb27a; } /* 🧪 the Living Room is experimental (the user, 2026-12-14) */
+  .exp-tag { display: inline-block; vertical-align: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 7px; background: #ff8a3d; color: #2a1200; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; } #sheet-exp p { line-height: 1.45; } #sheet-exp .dim { color: var(--dim); font-size: 14px; }
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
@@ -574,6 +575,13 @@
   <p id="nb-err" class="nm-err"></p>
   <div class="row"><button class="btn" id="nb-later">Not now</button><button class="btn" id="nb-new">✨ Start a new one</button></div>
 </div></section>
+<!-- 🧪 before the Living Room (the user, 2026-12-14: "a modal that comes up when going to play that to acknowledge there is no leaderboard setup") -->
+<section id="sheet-exp" class="sheet"><div class="box name">
+  <h2>🛋️ Living Room <span class="exp-tag">Experimental</span></h2>
+  <p>This course is still being built. <b>Scores here don't go on the leaderboard</b> yet, so your rounds won't count on your board.</p>
+  <p class="dim">Your Basement round is kept where you left it.</p>
+  <div class="row"><button class="btn" id="exp-back">Back to Basement</button><button class="btn go" id="exp-go">Got it, play</button></div>
+</div></section>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
 <div id="theater">
   <div id="th-title"></div>
@@ -598,6 +606,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=bfe763b"></script>
+<script src="mini-golf.js?v=9a6578f"></script>
 </body>
 </html>
