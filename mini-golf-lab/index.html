@@ -90,6 +90,7 @@
   .seg { display: flex; gap: 8px; } .seg button { flex: 1; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 17px; }
   .seg button.on { background: rgba(246, 210, 58, 0.9); color: #231c00; border-color: #fff1a8; } .seg button.on small { color: #4a3d00; }
   .seg.course { margin: 2px 0 10px; } .seg.course button { min-height: 50px; font-size: 15px; } /* ⛳ the course picker on the menu's front: shorter than the big buttons under it */
+  .seg .exp { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: #ff8a3d; color: #2a1200; font-size: 9.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; } .seg button.on .exp { background: #2a1200; color: #ffb27a; } /* 🧪 the Living Room is experimental (the user, 2026-12-14) */
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
@@ -483,7 +484,7 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room<small>nine new holes</small></button></div>
+    <div class="seg course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: still being tuned, and its scores aren't on the leaderboard yet">Experimental</span><small>nine new holes · not on the leaderboard yet</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a round</button>
       <button class="mbtn" id="m-range">🏌️ Driving range</button>
@@ -501,7 +502,7 @@
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room<small>nine new holes</small></button></div>
+    <div class="seg pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: still being tuned, and its scores aren't on the leaderboard yet">Experimental</span><small>nine new holes · not on the leaderboard yet</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the leaderboard<small>not set yet</small></button>
@@ -597,6 +598,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=a8a0556"></script>
+<script src="mini-golf.js?v=bfe763b"></script>
 </body>
 </html>
