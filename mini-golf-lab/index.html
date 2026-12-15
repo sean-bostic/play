@@ -356,6 +356,15 @@
   .lb-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
   .lb-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .lb-tabs .ic { font-size: 17px; }
   .lb-tabs button.on { background: rgba(143, 227, 107, 0.22); border-color: #d9ffc6; }
+  /* 🖼️ the tabs as picture cards, like the course cards (the user, 2026-12-15: "I want the course images on the leaderboard where can select the different courses leaderboard") */
+  .lb-tabs button { position: relative; isolation: isolate; justify-content: flex-end; min-height: 74px; aspect-ratio: 16 / 10; max-height: 104px; padding: 0 4px 7px; border-radius: 14px; border-color: rgba(255, 255, 255, 0.16); background: #10160e; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+  .lb-tabs button img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6) brightness(0.55); transition: filter 0.2s ease; }
+  .lb-tabs button .duo { position: absolute; inset: 0; z-index: -2; display: flex; } .lb-tabs button .duo img { position: static; flex: 1 1 0; min-width: 0; }
+  .lb-tabs button::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 9, 4, 0.9) 0%, rgba(10, 9, 4, 0.5) 38%, rgba(10, 9, 4, 0) 70%); }
+  .lb-tabs .cn { font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, serif; font-weight: 700; font-size: 12px; line-height: 1.08; letter-spacing: 0.06em; text-transform: uppercase; white-space: normal; text-align: center; max-width: 100%;
+    background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #f1cf6b; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); }
+  .lb-tabs button.on { background: #10160e; border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b, 0 0 16px rgba(241, 207, 107, 0.45); } .lb-tabs button.on img { filter: none; }
+  @media (min-width: 420px) { .lb-tabs .cn { font-size: 14px; } }
   .lb-grid { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-variant-numeric: tabular-nums; }
   .lb-grid th { font-size: 12px; color: var(--dim); font-weight: 700; text-align: center; padding: 0 6px 2px; white-space: nowrap; } .lb-grid th.nm { text-align: left; }
   .lb-grid td { background: rgba(255,255,255,0.05); padding: 8px 6px; text-align: center; font-weight: 800; font-size: 17px; } .lb-grid td:first-child { border-radius: 12px 0 0 12px; } .lb-grid td:last-child { border-radius: 0 12px 12px 0; }
@@ -477,6 +486,20 @@
   @media (orientation: landscape) { body.mini-right #lbtv { right: calc(var(--sr) + 10px); top: calc(var(--st) + 58px); } }
   @media (orientation: landscape) and (max-height: 500px) { #lbtv { width: 228px; } #lbtv .r { min-height: 19px; font-size: 13.5px; } #lbtv .hd b { font-size: 14px; } }
   body.theater #lbtv, body.intro #lbtv { display: none; }
+</style>
+<style id="spin-css">
+  /* 🌀 the spin arrows (src/view/spin-arrows.js, core/spin.js; the user, 2026-12-15: "a thin down arrow on the left side of
+     the ball ... We should light up the arrow so it's clear what spin we have on the ball"): ↑ low spin over ↓ backspin,
+     thin white arrows on the ball's left, the lit one gold and glowing. Wedges only (hidden otherwise). */
+  #spin { position: absolute; right: calc(100% + 3px); top: 0; height: 66px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  #spin[hidden] { display: none; }
+  #spin button { width: 26px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; display: grid; place-items: center; touch-action: manipulation; cursor: pointer; }
+  #spin svg { width: 20px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)); transition: stroke 0.15s, filter 0.15s; }
+  #spin button.lit { background: rgba(246, 210, 58, 0.18); border-color: rgba(246, 210, 58, 0.75); box-shadow: 0 0 10px rgba(246, 210, 58, 0.55); }
+  #spin button.lit svg { stroke: var(--yellow); stroke-width: 2.2; filter: drop-shadow(0 0 3px rgba(246, 210, 58, 0.95)) drop-shadow(0 0 1px #000); }
+  #spin-word { position: absolute; right: calc(100% + 3px); top: 70px; font-size: 11px; font-weight: 800; color: var(--yellow); letter-spacing: 0.02em; white-space: nowrap; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0, 0, 0, 0.9); pointer-events: none; display: none; }
+  #spin-word.on { display: block; }
+  @media (orientation: landscape) and (max-height: 500px) { #spin { height: 66px; } }
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -708,6 +731,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=68137ad"></script>
+<script src="mini-golf.js?v=08b191e"></script>
 </body>
 </html>
