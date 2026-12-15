@@ -7,6 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1f2a1c">
 <title>Mini Golf</title>
+<!-- 🏌️ the browser tab's icon and the Home Screen's, from the user's golf logo (2026-12-15: "Can you make it with my golf
+     logo?"): made by tools/sean/icons.mjs into sean/, which is not in git; without it there is no icon and nothing else changes -->
+<link rel="icon" type="image/png" sizes="32x32" href="sean/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="sean/icon-192.png">
+<link rel="apple-touch-icon" href="sean/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Mini Golf">
 <!-- ⏳ the loading screen (the user, 2026-12-14: "Loading between the levels is brutal ... no indication that there is loading.
      Can we add loading spinners"): the first thing on the page, shown from the first paint with the course's icon and
      name (the inline script after it reads ?course= or the saved course), until the first frame is drawn (main.js
@@ -732,6 +738,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=988deb0"></script>
+<script src="mini-golf.js?v=2a26571"></script>
 </body>
 </html>
