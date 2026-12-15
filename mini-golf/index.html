@@ -7,6 +7,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1f2a1c">
 <title>Mini Golf</title>
+<!-- ⏳ the loading screen (the user, 2026-12-14: "Loading between the levels is brutal ... no indication that there is loading.
+     Can we add loading spinners"): the first thing on the page, shown from the first paint with the course's icon and
+     name (the inline script after it reads ?course= or the saved course), until the first frame is drawn (main.js
+     loadingDone); shown again the moment another course is picked, before the page is opened on it (main.js setCourse).
+     A spinning ring in CSS only (one transform on the compositor: light on a phone). -->
+<style id="loading-css">
+  #loading { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
+             background: radial-gradient(ellipse at 50% 42%, #2c3a27 0%, #1f2a1c 62%); color: #c2cfba; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+             transition: opacity 0.35s ease; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #loading.gone { opacity: 0; pointer-events: none; } #loading.off { display: none; }
+  #loading .ld { text-align: center; line-height: 1.45; max-width: 320px; }
+  #loading .ld-ring { position: relative; width: 88px; height: 88px; margin: 0 auto 16px; }
+  #loading .ld-ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 4px solid rgba(143, 227, 107, 0.16); border-top-color: #8fe36b; border-right-color: #8fe36b; animation: ld-spin 0.85s linear infinite; will-change: transform; }
+  #loading .ld-ring i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 40px; line-height: 1; }
+  #loading b { display: block; font-size: 19px; font-weight: 700; color: #f6fbf2; letter-spacing: 0.01em; }
+  #loading small { display: block; font-size: 13px; opacity: 0.8; margin-top: 4px; }
+  @keyframes ld-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #loading .ld-ring::before { animation-duration: 2.4s; } }
+</style>
 <!-- Mini Golf (Dad Hour Studios, codename): a tiny golfer playing real golf in the basement. The physics is in src/core
      (no page needed: npm test). The basement is Callsign's, imported live (src/level.js). -->
 <style>
@@ -69,6 +88,7 @@
   .mbtn.fold { min-height: 48px; font-size: 16px; background: rgba(255,255,255,0.04); } .mbtn.fold span { display: inline-block; width: 1em; color: var(--green); }
   .mbtn.fold small { display: inline; margin-left: 8px; }
   .mhead { display: flex; align-items: center; gap: 12px; } .mhead .m-back { flex: 0 0 auto; min-height: 48px; font-size: 16px; padding: 6px 16px; } .mhead h2 { margin: 0 !important; }
+  .mhead .lb-topinv { margin-left: auto; flex: 0 0 auto; min-height: 48px; font-size: 16px; padding: 6px 16px; } /* (📨 a second Invite, top right, beside ‹ Back: the user, 2026-12-14) */
   .soon { border: 1px dashed var(--line); border-radius: 14px; padding: 22px 16px; text-align: center; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.4; background: rgba(255,255,255,0.04); }
   /* a phone on its side: the four buttons two by two, so the menu fits without scrolling; the holes three across */
   @media (orientation: landscape) and (max-height: 500px) {
@@ -171,7 +191,6 @@
   .row { display: flex; gap: 8px; margin-top: 12px; } .row .btn { flex: 1; }
   .btn { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); font-weight: 700; font-size: 14px; }
   .btn.go { background: rgba(143, 227, 107, 0.88); color: #10200b; border-color: #d9ffc6; }
-  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--dim); background: #1f2a1c; z-index: 9; }
   #keys { display: none; position: fixed; right: calc(var(--sr) + 12px); top: calc(var(--st) + 64px); font-size: 11px; color: var(--dim); text-shadow: 0 1px 2px #000; pointer-events: none; line-height: 1.7; text-align: right; }
   #keys b { color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
   @media (pointer: fine) and (min-width: 1000px) { #keys { display: block; } }
@@ -220,6 +239,13 @@
   #club .name { min-width: 46px !important; padding: 0 3px; text-align: left !important; } #club .name b { font-size: 12.5px !important; } #c-dist { font-size: 10px !important; }
   #arc { bottom: calc(var(--sb) + 80px) !important; }
   @media (orientation: landscape) and (max-height: 500px) { #club #c-pic { width: 48px !important; height: 48px !important; } #arc { bottom: calc(var(--sb) + 68px) !important; } }
+  /* 🎯 the club under the shot shaper, bottom right; the power meter down so its foot is level with the club's (the user, 2026-12-14:
+     "move the club selection just under the shot shaper ... scoot the power meter down a bit just so the bottom of the power meter and the club selector is the same") */
+  #club { position: fixed !important; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); }
+  #shape { right: calc(var(--sr) + 10px) !important; bottom: calc(var(--sb) + var(--clubh, 62px) + 18px) !important; }
+  #arc { bottom: calc(var(--sb) + var(--arcfoot, 10px)) !important; }
+  @media (orientation: landscape) and (max-height: 500px) { #shape { bottom: calc(var(--sb) + var(--clubh, 54px) + 14px) !important; } }
+  @media (orientation: portrait) { #bottom { bottom: calc(var(--sb) + 168px) !important; } } /* (an upright phone: the swing's words sit over the meter and the club, not on them) */
   @media (max-width: 350px) { #club #c-pic { width: 50px !important; height: 50px !important; } #club button { width: 22px !important; } }
   .bag { max-width: 560px !important; } .bag h2 { margin-bottom: 10px !important; }
   #bag-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -299,6 +325,16 @@
   .lb-row.me { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.2); }
   .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
   .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
+  /* ⛳ a tab a course, then All courses; the All courses scorecard */
+  .lb-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
+  .lb-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .lb-tabs .ic { font-size: 17px; }
+  .lb-tabs button.on { background: rgba(143, 227, 107, 0.22); border-color: #d9ffc6; }
+  .lb-grid { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-variant-numeric: tabular-nums; }
+  .lb-grid th { font-size: 12px; color: var(--dim); font-weight: 700; text-align: center; padding: 0 6px 2px; white-space: nowrap; } .lb-grid th.nm { text-align: left; }
+  .lb-grid td { background: rgba(255,255,255,0.05); padding: 8px 6px; text-align: center; font-weight: 800; font-size: 17px; } .lb-grid td:first-child { border-radius: 12px 0 0 12px; } .lb-grid td:last-child { border-radius: 0 12px 12px 0; }
+  .lb-grid td.nm { text-align: left; font-size: 15px; font-weight: 700; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 10px; }
+  .lb-grid td.u { color: #ff8a7a; } .lb-grid td.e { color: var(--ink); } .lb-grid td.o { color: #9fc4ff; } .lb-grid td.none { color: var(--dim); font-weight: 400; }
+  .lb-grid tr.me td { background: rgba(143, 227, 107, 0.2); }
   .lb-note { text-align: center; min-height: 1em; margin: 8px 0 0 !important; }
   /* 🏠 the round's scorecard with the clubhouse behind it (core/clubhouse.js): the card is the hero (the user, 2026-12-14: "The
      scorecard should take up the prime screen real estate"), big, on the right 60 % of a wide screen, under the top 28 % of
@@ -320,7 +356,7 @@
   .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
   #sheet-name { z-index: 7; }
   /* 🔢 the board's code (Copy, Send), Join a friend's board, and the new-board question */
-  .lb-code { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); }
+  .lb-code { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); }
   .lb-code.hidden { display: none; }
   .lb-codeline { text-align: center; } .lb-codeline small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
   #lb-codetext { display: block; font-size: 38px; font-weight: 900; letter-spacing: 0.2em; color: #f5c451; line-height: 1.1; font-variant-numeric: tabular-nums; -webkit-user-select: text; user-select: text; }
@@ -347,8 +383,6 @@
   #hint { z-index: 8; }
   #menu-sub.joined { color: var(--yellow) !important; font-weight: 700; }
   body.novice #shape, body.novice #b-read { display: none; }
-  #loading > div { text-align: center; line-height: 1.5; } #loading i { display: block; font-style: normal; font-size: 44px; animation: ld-bob 1.2s ease-in-out infinite; }
-  #loading small { display: block; font-size: 12.5px; opacity: 0.75; margin-top: 4px; } @keyframes ld-bob { 50% { transform: translateY(-8px); } }
   /* 👥 head-to-head (src/online.js, src/core/h2h.js): the lobby in Menu, Multiplayer; the live strip; the wait; the ghosts' names */
   .mp-what { font-size: 13.5px; color: var(--dim); line-height: 1.4; margin: 0 !important; }
   .mp-join { display: flex; gap: 8px; } .mp-join .btn { flex: 0 0 auto; min-width: 92px; margin: 0; }
@@ -432,6 +466,26 @@
 </script>
 </head>
 <body>
+<div id="loading" role="status" aria-live="polite"><div class="ld"><div class="ld-ring"><i id="ld-icon" aria-hidden="true">🏠</i></div><b id="ld-name">Loading the Basement…</b><small id="ld-sub">A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
+<script id="loading-js">
+  // ⏳ which course is coming, before the game's script is even fetched (core/which.js pickCourse, in small: the address's
+  // ?course=, else the saved course, else the Basement; a match invite is the Basement). The lab's web page keeps its
+  // saves under 'lab:' (src/lab.js), so it looks there. test/loading.test.mjs keeps the icons and names the same as COURSES.
+  (() => {
+    const C = { basement: ['🏠', 'Basement'], living: ['🛋️', 'Living Room'] }, A = { livingroom: 'living', 'living-room': 'living', living_room: 'living' };
+    const id = (v) => { v = String(v || '').toLowerCase(); return C[v] ? v : A[v] || null; };
+    let c = null, go = false;
+    try {
+      const q = new URLSearchParams(location.search); go = q.has('go');
+      if (!q.get('join')) c = id(q.get('course'));
+      if (!c && !q.get('join')) c = id(localStorage.getItem((/\/[^/]+-lab\//.test(location.pathname) ? 'lab:' : '') + 'mini-golf:course'));
+    } catch (e) { /* storage blocked: the Basement */ }
+    const [icon, name] = C[c] || C.basement;
+    document.getElementById('ld-icon').textContent = icon;
+    document.getElementById('ld-name').textContent = `Loading the ${name}…`;
+    if (go) document.getElementById('ld-sub').textContent = 'Straight to the tee';
+  })();
+</script>
 <canvas id="view"></canvas>
 <div id="card" class="glass"><div class="h">Mini <i>Golf</i></div><div id="cardtext" class="k">Loading the basement…</div></div>
 <canvas id="minimap" class="hidden" role="button" aria-label="Mini map of the hole. Tap for the big map"></canvas>
@@ -485,7 +539,7 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: still being tuned, and its scores aren't on the leaderboard yet">Experimental</span><small>nine new holes · not on the leaderboard yet</small></button></div>
+    <div class="seg course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><small>nine new holes · own leaderboard</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a round</button>
       <button class="mbtn" id="m-range">🏌️ Driving range</button>
@@ -503,7 +557,7 @@
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: still being tuned, and its scores aren't on the leaderboard yet">Experimental</span><small>nine new holes · not on the leaderboard yet</small></button></div>
+    <div class="seg pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><small>nine new holes · own leaderboard</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the leaderboard<small>not set yet</small></button>
@@ -536,18 +590,19 @@
   </div>
   <!-- 🏆 the leaderboard (src/core/leaderboard.js): everyone's best round on your board, ranked; Invite sends its link -->
   <div class="pane hidden" data-pane="board">
-    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button></div>
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><button class="btn go lb-topinv" id="lb-invite-top" aria-label="Invite a friend to this board">📨 Invite</button></div>
     <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
-    <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board code</small><b id="lb-codetext"></b></div>
-      <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
-      <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
+    <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
-    <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
     <div class="mlabel">Join a friend's board</div>
     <div class="mp-join"><input id="lb-codein" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="lb-join">Join</button></div>
     <div id="lb-confirm" class="lb-confirm hidden"><p id="lb-confirm-q"></p><div class="row"><button class="btn" id="lb-cancel">Cancel</button><button class="btn go" id="lb-switch">Switch</button></div></div>
     <p id="lb-joinerr" class="nm-err"></p>
+    <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
+    <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board code</small><b id="lb-codetext"></b></div>
+      <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
+      <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -575,10 +630,10 @@
   <p id="nb-err" class="nm-err"></p>
   <div class="row"><button class="btn" id="nb-later">Not now</button><button class="btn" id="nb-new">✨ Start a new one</button></div>
 </div></section>
-<!-- 🧪 before the Living Room (the user, 2026-12-14: "a modal that comes up when going to play that to acknowledge there is no leaderboard setup") -->
+<!-- 🧪 before the Living Room (the user, 2026-12-14: "a modal that comes up when going to play that to acknowledge there is no leaderboard setup"; ⛳ since branch lrboard it has a board of its own) -->
 <section id="sheet-exp" class="sheet"><div class="box name">
   <h2>🛋️ Living Room <span class="exp-tag">Experimental</span></h2>
-  <p>This course is still being built. <b>Scores here don't go on the leaderboard</b> yet, so your rounds won't count on your board.</p>
+  <p>This course is new and may still change. <b>Your scores count on the Living Room board</b>, beside the Basement's, under the same board code.</p>
   <p class="dim">Your Basement round is kept where you left it.</p>
   <div class="row"><button class="btn" id="exp-back">Back to Basement</button><button class="btn go" id="exp-go">Got it, play</button></div>
 </div></section>
@@ -605,8 +660,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=523cbf7"></script>
+<script src="mini-golf.js?v=8861e1c"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
