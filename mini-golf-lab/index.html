@@ -306,6 +306,16 @@
   .lb-row.me { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.2); }
   .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
   .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
+  /* ⛳ a tab a course, then All courses; the All courses scorecard */
+  .lb-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
+  .lb-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .lb-tabs .ic { font-size: 17px; }
+  .lb-tabs button.on { background: rgba(143, 227, 107, 0.22); border-color: #d9ffc6; }
+  .lb-grid { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-variant-numeric: tabular-nums; }
+  .lb-grid th { font-size: 12px; color: var(--dim); font-weight: 700; text-align: center; padding: 0 6px 2px; white-space: nowrap; } .lb-grid th.nm { text-align: left; }
+  .lb-grid td { background: rgba(255,255,255,0.05); padding: 8px 6px; text-align: center; font-weight: 800; font-size: 17px; } .lb-grid td:first-child { border-radius: 12px 0 0 12px; } .lb-grid td:last-child { border-radius: 0 12px 12px 0; }
+  .lb-grid td.nm { text-align: left; font-size: 15px; font-weight: 700; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 10px; }
+  .lb-grid td.u { color: #ff8a7a; } .lb-grid td.e { color: var(--ink); } .lb-grid td.o { color: #9fc4ff; } .lb-grid td.none { color: var(--dim); font-weight: 400; }
+  .lb-grid tr.me td { background: rgba(143, 227, 107, 0.2); }
   .lb-note { text-align: center; min-height: 1em; margin: 8px 0 0 !important; }
   /* 🏠 the round's scorecard with the clubhouse behind it (core/clubhouse.js): the card is the hero (the user, 2026-12-14: "The
      scorecard should take up the prime screen real estate"), big, on the right 60 % of a wide screen, under the top 28 % of
@@ -492,7 +502,7 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: still being tuned, and its scores aren't on the leaderboard yet">Experimental</span><small>nine new holes · not on the leaderboard yet</small></button></div>
+    <div class="seg course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><small>nine new holes · own leaderboard</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a round</button>
       <button class="mbtn" id="m-range">🏌️ Driving range</button>
@@ -510,7 +520,7 @@
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: still being tuned, and its scores aren't on the leaderboard yet">Experimental</span><small>nine new holes · not on the leaderboard yet</small></button></div>
+    <div class="seg pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><small>nine new holes · own leaderboard</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the leaderboard<small>not set yet</small></button>
@@ -548,6 +558,7 @@
     <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board code</small><b id="lb-codetext"></b></div>
       <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
       <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
+    <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
     <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
@@ -582,10 +593,10 @@
   <p id="nb-err" class="nm-err"></p>
   <div class="row"><button class="btn" id="nb-later">Not now</button><button class="btn" id="nb-new">✨ Start a new one</button></div>
 </div></section>
-<!-- 🧪 before the Living Room (the user, 2026-12-14: "a modal that comes up when going to play that to acknowledge there is no leaderboard setup") -->
+<!-- 🧪 before the Living Room (the user, 2026-12-14: "a modal that comes up when going to play that to acknowledge there is no leaderboard setup"; ⛳ since branch lrboard it has a board of its own) -->
 <section id="sheet-exp" class="sheet"><div class="box name">
   <h2>🛋️ Living Room <span class="exp-tag">Experimental</span></h2>
-  <p>This course is still being built. <b>Scores here don't go on the leaderboard</b> yet, so your rounds won't count on your board.</p>
+  <p>This course is new and may still change. <b>Your scores count on the Living Room board</b>, beside the Basement's, under the same board code.</p>
   <p class="dim">Your Basement round is kept where you left it.</p>
   <div class="row"><button class="btn" id="exp-back">Back to Basement</button><button class="btn go" id="exp-go">Got it, play</button></div>
 </div></section>
@@ -613,6 +624,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=712e5b8"></script>
+<script src="mini-golf.js?v=d5450d0"></script>
 </body>
 </html>
