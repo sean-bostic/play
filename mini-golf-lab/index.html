@@ -357,10 +357,10 @@
   .lb-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .lb-tabs .ic { font-size: 17px; }
   .lb-tabs button.on { background: rgba(143, 227, 107, 0.22); border-color: #d9ffc6; }
   /* 🖼️ the tabs as picture cards, like the course cards (the user, 2026-12-15: "I want the course images on the leaderboard where can select the different courses leaderboard") */
-  .lb-tabs button { position: relative; isolation: isolate; justify-content: flex-end; min-height: 74px; aspect-ratio: 16 / 10; max-height: 104px; padding: 0 4px 7px; border-radius: 14px; border-color: rgba(255, 255, 255, 0.16); background: #10160e; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+  .lb-tabs button { position: relative; isolation: isolate; justify-content: center; min-height: 52px; height: 52px; padding: 0 4px; border-radius: 14px; border-color: rgba(255, 255, 255, 0.16); background: #10160e; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
   .lb-tabs button img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6) brightness(0.55); transition: filter 0.2s ease; }
   .lb-tabs button .duo { position: absolute; inset: 0; z-index: -2; display: flex; } .lb-tabs button .duo img { position: static; flex: 1 1 0; min-width: 0; }
-  .lb-tabs button::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 9, 4, 0.9) 0%, rgba(10, 9, 4, 0.5) 38%, rgba(10, 9, 4, 0) 70%); }
+  .lb-tabs button::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(10, 9, 4, 0.45); }
   .lb-tabs .cn { font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, serif; font-weight: 700; font-size: 12px; line-height: 1.08; letter-spacing: 0.06em; text-transform: uppercase; white-space: normal; text-align: center; max-width: 100%;
     background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #f1cf6b; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); }
   .lb-tabs button.on { background: #10160e; border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b, 0 0 16px rgba(241, 207, 107, 0.45); } .lb-tabs button.on img { filter: none; }
@@ -731,6 +731,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=08b191e"></script>
+<script src="mini-golf.js?v=c22e989"></script>
 </body>
 </html>
