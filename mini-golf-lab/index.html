@@ -220,6 +220,13 @@
   #club .name { min-width: 46px !important; padding: 0 3px; text-align: left !important; } #club .name b { font-size: 12.5px !important; } #c-dist { font-size: 10px !important; }
   #arc { bottom: calc(var(--sb) + 80px) !important; }
   @media (orientation: landscape) and (max-height: 500px) { #club #c-pic { width: 48px !important; height: 48px !important; } #arc { bottom: calc(var(--sb) + 68px) !important; } }
+  /* 🎯 the club under the shot shaper, bottom right; the power meter down so its foot is level with the club's (the user, 2026-12-14:
+     "move the club selection just under the shot shaper ... scoot the power meter down a bit just so the bottom of the power meter and the club selector is the same") */
+  #club { position: fixed !important; right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); }
+  #shape { right: calc(var(--sr) + 10px) !important; bottom: calc(var(--sb) + var(--clubh, 62px) + 18px) !important; }
+  #arc { bottom: calc(var(--sb) + var(--arcfoot, 10px)) !important; }
+  @media (orientation: landscape) and (max-height: 500px) { #shape { bottom: calc(var(--sb) + var(--clubh, 54px) + 14px) !important; } }
+  @media (orientation: portrait) { #bottom { bottom: calc(var(--sb) + 168px) !important; } } /* (an upright phone: the swing's words sit over the meter and the club, not on them) */
   @media (max-width: 350px) { #club #c-pic { width: 50px !important; height: 50px !important; } #club button { width: 22px !important; } }
   .bag { max-width: 560px !important; } .bag h2 { margin-bottom: 10px !important; }
   #bag-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -606,6 +613,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=523cbf7"></script>
+<script src="mini-golf.js?v=712e5b8"></script>
 </body>
 </html>
