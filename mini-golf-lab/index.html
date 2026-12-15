@@ -13,6 +13,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="sean/icon-192.png">
 <link rel="apple-touch-icon" href="sean/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Mini Golf">
+<!-- 🔗 what a texted link shows (2026-12-15): the title, a line, and the logo picture (sean/share.jpg, made by
+     tools/sean/icons.mjs). A link preview needs the picture's full address: tools/build-web.mjs writes it in for the page
+     it builds (the real one or the lab's), and takes the picture's line out when sean/ isn't on the page. -->
+<meta property="og:title" content="Sean's 9 Hole Challenge">
+<meta property="og:url" content="https://sean-bostic.github.io/play/mini-golf-lab/">
+<meta property="og:description" content="A tiny golfer, real golf. Play 9 holes and get on the leaderboard.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sean-bostic.github.io/play/mini-golf-lab/sean/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <!-- ⏳ the loading screen (the user, 2026-12-14: "Loading between the levels is brutal ... no indication that there is loading.
      Can we add loading spinners"): the first thing on the page, shown from the first paint with the course's icon and
      name (the inline script after it reads ?course= or the saved course), until the first frame is drawn (main.js
@@ -738,6 +747,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=2a26571"></script>
+<script src="mini-golf.js?v=c84c63a"></script>
 </body>
 </html>
