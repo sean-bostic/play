@@ -26,6 +26,12 @@
   #loading b { display: block; font-size: 19px; font-weight: 700; color: #f6fbf2; letter-spacing: 0.01em; }
   #loading small { display: block; font-size: 13px; opacity: 0.8; margin-top: 4px; }
   @keyframes ld-spin { to { transform: rotate(360deg); } }
+  /* 🏌️ the user's logo in the ring, spinning like a coin (the user, 2026-12-15: "use my logo and spin it with the cool green around it") */
+  #loading .ld-ring.logo { width: 132px; height: 132px; perspective: 600px; }
+  #loading .ld-ring.logo::before { border-width: 5px; box-shadow: 0 0 22px rgba(143, 227, 107, 0.35); }
+  #loading .ld-ring.logo i img { width: 74%; height: auto; max-height: 86%; object-fit: contain; animation: ld-coin 1.6s ease-in-out infinite; will-change: transform; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+  @keyframes ld-coin { 0% { transform: rotateY(0deg); } 50% { transform: rotateY(90deg); } 50.01% { transform: rotateY(-90deg); } 100% { transform: rotateY(0deg); } } /* (its face always out: never shown mirrored) */
+  @media (prefers-reduced-motion: reduce) { #loading .ld-ring.logo i img { animation-duration: 6s; } }
   @media (prefers-reduced-motion: reduce) { #loading .ld-ring::before { animation-duration: 2.4s; } }
 </style>
 <!-- Mini Golf (Dad Hour Studios, codename): a tiny golfer playing real golf in the basement. The physics is in src/core
@@ -520,6 +526,9 @@
     document.getElementById('ld-icon').textContent = icon;
     document.getElementById('ld-name').textContent = `Loading the ${name}…`;
     if (go) document.getElementById('ld-sub').textContent = 'Straight to the tee';
+    // 🏌️ the user's logo in the ring when this build has it (sean/logo.js, not in git); the course's icon until then, or without it
+    const put = () => { const L = globalThis.__SEAN_LOGO, ic = document.getElementById('ld-icon'); if (!L || !L.src || !ic) return; const im = document.createElement('img'); im.alt = ''; im.src = L.src; ic.textContent = ''; ic.appendChild(im); ic.closest('.ld-ring').classList.add('logo'); };
+    try { if (globalThis.__SEAN_LOGO) put(); else { const sc = document.createElement('script'); sc.src = 'sean/logo.js'; sc.async = true; sc.onload = put; sc.onerror = () => {}; document.head.appendChild(sc); } } catch (e) { /* no logo: the icon stays */ }
     // 🖼️ the course's picture behind it, dim and blurred, faded in once it's here (never waited for)
     const bg = document.getElementById('ld-bg');
     if (bg && typeof Image === 'function') { const src = `courses/${c || 'basement'}.webp`, im = new Image(); im.onload = () => { bg.style.backgroundImage = `url(${src})`; bg.classList.add('on'); }; im.src = src; }
@@ -699,6 +708,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=7ec2213"></script>
+<script src="mini-golf.js?v=68137ad"></script>
 </body>
 </html>
