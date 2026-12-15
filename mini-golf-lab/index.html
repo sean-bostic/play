@@ -88,6 +88,7 @@
   .mbtn.fold { min-height: 48px; font-size: 16px; background: rgba(255,255,255,0.04); } .mbtn.fold span { display: inline-block; width: 1em; color: var(--green); }
   .mbtn.fold small { display: inline; margin-left: 8px; }
   .mhead { display: flex; align-items: center; gap: 12px; } .mhead .m-back { flex: 0 0 auto; min-height: 48px; font-size: 16px; padding: 6px 16px; } .mhead h2 { margin: 0 !important; }
+  .mhead .lb-topinv { margin-left: auto; flex: 0 0 auto; min-height: 48px; font-size: 16px; padding: 6px 16px; } /* (📨 a second Invite, top right, beside ‹ Back: the user, 2026-12-14) */
   .soon { border: 1px dashed var(--line); border-radius: 14px; padding: 22px 16px; text-align: center; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.4; background: rgba(255,255,255,0.04); }
   /* a phone on its side: the four buttons two by two, so the menu fits without scrolling; the holes three across */
   @media (orientation: landscape) and (max-height: 500px) {
@@ -589,7 +590,7 @@
   </div>
   <!-- 🏆 the leaderboard (src/core/leaderboard.js): everyone's best round on your board, ranked; Invite sends its link -->
   <div class="pane hidden" data-pane="board">
-    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button></div>
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><button class="btn go lb-topinv" id="lb-invite-top" aria-label="Invite a friend to this board">📨 Invite</button></div>
     <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
     <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
@@ -659,6 +660,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=ed7633a"></script>
+<script src="mini-golf.js?v=8861e1c"></script>
 </body>
 </html>
