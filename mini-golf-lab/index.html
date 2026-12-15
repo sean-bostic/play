@@ -337,7 +337,7 @@
   .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
   #sheet-name { z-index: 7; }
   /* 🔢 the board's code (Copy, Send), Join a friend's board, and the new-board question */
-  .lb-code { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); }
+  .lb-code { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); }
   .lb-code.hidden { display: none; }
   .lb-codeline { text-align: center; } .lb-codeline small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
   #lb-codetext { display: block; font-size: 38px; font-weight: 900; letter-spacing: 0.2em; color: #f5c451; line-height: 1.1; font-variant-numeric: tabular-nums; -webkit-user-select: text; user-select: text; }
@@ -555,17 +555,17 @@
   <div class="pane hidden" data-pane="board">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button></div>
     <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
-    <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board code</small><b id="lb-codetext"></b></div>
-      <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
-      <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
     <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
-    <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
     <div class="mlabel">Join a friend's board</div>
     <div class="mp-join"><input id="lb-codein" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="lb-join">Join</button></div>
     <div id="lb-confirm" class="lb-confirm hidden"><p id="lb-confirm-q"></p><div class="row"><button class="btn" id="lb-cancel">Cancel</button><button class="btn go" id="lb-switch">Switch</button></div></div>
     <p id="lb-joinerr" class="nm-err"></p>
+    <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
+    <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board code</small><b id="lb-codetext"></b></div>
+      <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
+      <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -624,6 +624,6 @@
   </div>
 </div>
 <div id="loading"><div><i aria-hidden="true">⛳</i>Loading the basement…<small>A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
-<script src="mini-golf.js?v=d5450d0"></script>
+<script src="mini-golf.js?v=02239d3"></script>
 </body>
 </html>
