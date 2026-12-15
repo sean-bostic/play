@@ -17,7 +17,9 @@
              background: radial-gradient(ellipse at 50% 42%, #2c3a27 0%, #1f2a1c 62%); color: #c2cfba; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
              transition: opacity 0.35s ease; touch-action: none; -webkit-user-select: none; user-select: none; }
   #loading.gone { opacity: 0; pointer-events: none; } #loading.off { display: none; }
-  #loading .ld { text-align: center; line-height: 1.45; max-width: 320px; }
+  #loading .ld { position: relative; text-align: center; line-height: 1.45; max-width: 320px; }
+  #loading .ld-bg { position: absolute; inset: -24px; background: center / cover no-repeat; filter: blur(14px) brightness(0.36) saturate(0.85); opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+  #loading .ld-bg.on { opacity: 1; } /* (🖼️ the course's picture, dim and soft, once it has loaded: it never holds up the first paint) */
   #loading .ld-ring { position: relative; width: 88px; height: 88px; margin: 0 auto 16px; }
   #loading .ld-ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 4px solid rgba(143, 227, 107, 0.16); border-top-color: #8fe36b; border-right-color: #8fe36b; animation: ld-spin 0.85s linear infinite; will-change: transform; }
   #loading .ld-ring i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 40px; line-height: 1; }
@@ -111,6 +113,25 @@
   .seg button.on { background: rgba(246, 210, 58, 0.9); color: #231c00; border-color: #fff1a8; } .seg button.on small { color: #4a3d00; }
   .seg.course { margin: 2px 0 10px; } .seg.course button { min-height: 50px; font-size: 15px; } /* ⛳ the course picker on the menu's front: shorter than the big buttons under it */
   .seg .exp { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: #ff8a3d; color: #2a1200; font-size: 9.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; } .seg button.on .exp { background: #2a1200; color: #ffb27a; } /* 🧪 the Living Room is experimental (the user, 2026-12-14) */
+  /* 🖼️ the course pickers as picture cards (the user, 2026-12-15: "I'd like images of the courses instead of the emojis. And
+     royal text stating basement and living room in the bottom of the course picture"): the course's own beauty shot
+     (game/courses/, made in the game: LAB_REPORT), its name in gold Cinzel over a soft dark gradient, the one picked ringed in gold.
+     Cinzel (SIL OFL, CREDITS.md): only its capitals, 4 KB, inline, so the cards are right from the first paint and offline in the app. */
+  @font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: swap; src: url(data:font/woff2;base64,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) format('woff2'); }
+  .seg.cards { gap: 10px; }
+  .seg.cards button { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; aspect-ratio: 16 / 10; min-height: 96px; padding: 0 6px 9px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16); background: #10160e; color: #f6f1e0; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38); transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.12s ease; }
+  .seg.cards button:active { transform: scale(0.98); filter: none; }
+  .seg.cards img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7) brightness(0.68); transition: filter 0.25s ease; }
+  .seg.cards button::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 9, 4, 0.9) 0%, rgba(10, 9, 4, 0.62) 30%, rgba(10, 9, 4, 0.12) 58%, rgba(10, 9, 4, 0) 72%); }
+  .seg.cards .cn { display: block; font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 16px; line-height: 1.1; letter-spacing: 0.13em; text-transform: uppercase; color: #f1cf6b;
+                   background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); white-space: nowrap; }
+  .seg.cards small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(246, 238, 214, 0.8); font-size: 11px; font-weight: 600; margin-top: 3px; letter-spacing: 0.02em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+  .seg.cards button.on { background: #10160e; color: #f6f1e0; border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b, 0 0 20px rgba(241, 207, 107, 0.5), 0 6px 18px rgba(0, 0, 0, 0.38); }
+  .seg.cards button.on img { filter: none; } .seg.cards button.on small { color: rgba(255, 246, 220, 0.92); }
+  .seg.cards button.on::before { content: '✓'; position: absolute; top: 7px; left: 7px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #f1cf6b; color: #2a2000; font-size: 13px; font-weight: 900; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+  .seg.cards .exp, .seg.cards button.on .exp { position: absolute; top: 8px; right: 8px; margin: 0; background: #ff8a3d; color: #2a1200; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
+  @media (max-width: 360px) { .seg.cards .cn { font-size: 14px; letter-spacing: 0.09em; } .seg.cards small { display: none; } }
+  @media (orientation: landscape) and (max-height: 500px) { .seg.cards button { aspect-ratio: auto; height: 92px; } }
   .exp-tag { display: inline-block; vertical-align: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 7px; background: #ff8a3d; color: #2a1200; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; } #sheet-exp p { line-height: 1.45; } #sheet-exp .dim { color: var(--dim); font-size: 14px; }
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
@@ -466,7 +487,7 @@
 </script>
 </head>
 <body>
-<div id="loading" role="status" aria-live="polite"><div class="ld"><div class="ld-ring"><i id="ld-icon" aria-hidden="true">🏠</i></div><b id="ld-name">Loading the Basement…</b><small id="ld-sub">A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
+<div id="loading" role="status" aria-live="polite"><div id="ld-bg" class="ld-bg" aria-hidden="true"></div><div class="ld"><div class="ld-ring"><i id="ld-icon" aria-hidden="true">🏠</i></div><b id="ld-name">Loading the Basement…</b><small id="ld-sub">A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
 <script id="loading-js">
   // ⏳ which course is coming, before the game's script is even fetched (core/which.js pickCourse, in small: the address's
   // ?course=, else the saved course, else the Basement; a match invite is the Basement). The lab's web page keeps its
@@ -484,6 +505,9 @@
     document.getElementById('ld-icon').textContent = icon;
     document.getElementById('ld-name').textContent = `Loading the ${name}…`;
     if (go) document.getElementById('ld-sub').textContent = 'Straight to the tee';
+    // 🖼️ the course's picture behind it, dim and blurred, faded in once it's here (never waited for)
+    const bg = document.getElementById('ld-bg');
+    if (bg && typeof Image === 'function') { const src = `courses/${c || 'basement'}.webp`, im = new Image(); im.onload = () => { bg.style.backgroundImage = `url(${src})`; bg.classList.add('on'); }; im.src = src; }
   })();
 </script>
 <canvas id="view"></canvas>
@@ -495,7 +519,7 @@
   <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
   <button id="b-mull" class="glass hidden" data-s="banked" aria-disabled="true" aria-label="Mulligan: one free do-over this round, ready once you have hit a shot on this hole" title="Mulligan: one free do-over this round, ready once you have hit a shot on this hole"><svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="mg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.65" stop-color="#eef0ec"/><stop offset="1" stop-color="#b9beb5"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#mg)" stroke="#20251d" stroke-width="1.1"/><g fill="#b4b9ae"><circle cx="10" cy="8.6" r="0.95"/><circle cx="16" cy="6.4" r="0.95"/><circle cx="22" cy="8.6" r="0.95"/><circle cx="6.6" cy="13.4" r="0.9"/><circle cx="25.4" cy="13.4" r="0.9"/><circle cx="6.8" cy="19.6" r="0.9"/><circle cx="25.2" cy="19.6" r="0.9"/><circle cx="10.4" cy="24.4" r="0.95"/><circle cx="16" cy="26.2" r="0.95"/><circle cx="21.6" cy="24.4" r="0.95"/></g><text class="m" x="16" y="21.3" text-anchor="middle">M</text></svg><b class="badge lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 7.4V5.9a2.4 2.4 0 0 1 4.8 0v1.5" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="4.2" y="7.2" width="7.6" height="5.6" rx="1.2" fill="#fff"/><circle cx="8" cy="9.6" r="0.85" fill="#4a4f55"/><rect x="7.55" y="9.9" width="0.9" height="1.6" rx="0.3" fill="#4a4f55"/></svg></b><small>MULL</small></button>
 </nav>
-<div id="mull-ask" class="glass hidden" role="alertdialog" aria-label="Use your mulligan?"><span>Use your mulligan?</span><button id="ma-use">Use it</button><button id="ma-no">Cancel</button></div>
+<div id="mull-ask" class="glass hidden" role="alertdialog" aria-label="Use your mulligan?"><span>Use your mulligan?</span><button id="ma-use">Use It</button><button id="ma-no">Cancel</button></div>
 <div id="bottom">
   <div id="club" class="glass">
     <button id="c-prev" aria-label="Longer club">◀</button>
@@ -506,7 +530,7 @@
   <div id="swing">
     <div id="cue" class="glass hidden" aria-live="polite"></div>
   </div>
-  <div id="shape" class="glass"><span class="ttl">HIT THE BALL</span><div id="pad" aria-label="Where the club meets the ball"><div id="dot"></div></div><span id="shape-label">Middle of the ball</span><button id="shape-btn">Shape: <b>straight</b></button></div>
+  <div id="shape" class="glass"><span class="ttl">HIT THE BALL</span><div id="pad" aria-label="Where the club meets the ball"><div id="dot"></div></div><span id="shape-label">Middle of the ball</span><button id="shape-btn">Shape: <b>Straight</b></button></div>
 </div>
 <svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
 <div id="hint" class="glass">Drag anywhere to aim</div>
@@ -519,15 +543,15 @@
 <!-- 📺 the live leaderboard after a hole, as on TV (src/view/ticker.js) -->
 <div id="lbtv" class="hidden" role="status" aria-live="polite"></div>
 <div id="h2h-wait" class="hidden"><b id="h2h-wait-t"></b><span id="h2h-wait-s"></span></div>
-<div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>a line every 2 cm up · dots roll downhill</div>
-<div id="keys"><b>Space</b> hold, let go: swing · <b>←</b><b>→</b> aim · <b>↑</b><b>↓</b> club<br><b>W</b><b>A</b><b>S</b><b>D</b> where you hit the ball · <b>Q</b><b>E</b> draw/fade<br><b>M</b> map · <b>R</b> read · <b>C</b> card · <b>K</b> 🍺 · <b>Esc</b> menu</div>
+<div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>A line every 2 cm up · Dots roll downhill</div>
+<div id="keys"><b>Space</b> Hold, let go: swing · <b>←</b><b>→</b> Aim · <b>↑</b><b>↓</b> Club<br><b>W</b><b>A</b><b>S</b><b>D</b> Where you hit the ball · <b>Q</b><b>E</b> Draw/fade<br><b>M</b> Map · <b>R</b> Read · <b>C</b> Card · <b>K</b> 🍺 · <b>Esc</b> Menu</div>
 <section id="sheet-card" class="sheet"><div class="box">
   <h2 id="sc-title">Scorecard</h2><p id="sc-sub"></p>
   <table class="sc" id="sc-table"></table>
   <p id="sc-beer" class="hidden" title="Bought off the beverage cart this round"></p>
   <!-- 🏆 at the end of a round: where you stand on the leaderboard, and its top rows -->
   <div id="sc-lb" class="hidden"><b id="sc-rank"></b><div id="sc-rows" class="lb-rows small"></div><button class="btn" id="sc-board">🏆 Leaderboard</button></div>
-  <div class="row"><button class="btn" id="sc-new">New round</button><button class="btn go" id="sc-close">Back to it</button></div>
+  <div class="row"><button class="btn" id="sc-new">New Round</button><button class="btn go" id="sc-close">Back to It</button></div>
 </div></section>
 <!-- 🏌️ the bag: every club's picture (a tap on the club chip's picture opens it; src/view/club-chip.js) -->
 <section id="sheet-bag" class="sheet"><div class="box bag">
@@ -539,33 +563,33 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><small>nine new holes · own leaderboard</small></button></div>
+    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
     <div class="mbig">
-      <button class="mbtn go" id="m-play">⛳ Play a round</button>
-      <button class="mbtn" id="m-range">🏌️ Driving range</button>
-      <button class="mbtn" id="m-board">🏆 Leaderboard<small>everyone's best round · invite friends</small></button>
-      <button class="mbtn" id="m-settings">⚙️ Settings<small>golfer · name · sound · a lesson</small></button>
-      <button class="mbtn" id="m-multi">👥 Multiplayer<small>head-to-head · a round with a friend, live</small></button>
+      <button class="mbtn go" id="m-play">⛳ Play a Round</button>
+      <button class="mbtn" id="m-range">🏌️ Driving Range</button>
+      <button class="mbtn" id="m-board">🏆 Leaderboard<small>Everyone's best round · Invite friends</small></button>
+      <button class="mbtn" id="m-settings">⚙️ Settings<small>Golfer · Name · Sound · A lesson</small></button>
+      <button class="mbtn" id="m-multi">👥 Multiplayer<small>Head-to-head · A round with a friend, live</small></button>
     </div>
     <div class="mfolds">
       <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
-      <button class="mbtn fold" id="m-theater-row">🎬 Theater<small>replays</small></button>
+      <button class="mbtn fold" id="m-theater-row">🎬 Theater<small>Replays</small></button>
     </div>
     <div id="m-holes" class="holes hidden"></div>
-    <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New round</button><button class="mbtn" id="m-close">✕ Close</button></div>
+    <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New Round</button><button class="mbtn" id="m-close">✕ Close</button></div>
   </div>
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg pick-course" role="group" aria-label="Course"><button data-c="basement" class="on">🏠 Basement<small>the first nine · leaderboard</small></button><button data-c="living">🛋️ Living Room <span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><small>nine new holes · own leaderboard</small></button></div>
+    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
     <div class="mlabel">Golfer</div>
-    <div id="m-golfer" class="seg"><button data-g="3d">3D<small>the model, live</small></button></div>
-    <button class="mbtn" id="m-name">🏆 Name on the leaderboard<small>not set yet</small></button>
-    <button class="mbtn" id="m-lbtv">📺 Live leaderboard: on<small>where you stand after each hole, as on TV</small></button>
-    <button class="mbtn" id="m-sound">🔊 Sound: on</button>
-    <button class="mbtn" id="m-scenery">🌳 Scenery: Full<small>every tree, bush and flower</small></button>
-    <button class="mbtn" id="m-tap">👆 Double-tap the ball: on<small>the aim and the strike back to the caddie's</small></button>
-    <button class="mbtn" id="m-lesson">🎓 Perfect strikes<small>a short lesson: power, the flick, the middle of the ball</small></button>
+    <div id="m-golfer" class="seg"><button data-g="3d">3D<small>The model, live</small></button></div>
+    <button class="mbtn" id="m-name">🏆 Name on the Leaderboard<small>Not set yet</small></button>
+    <button class="mbtn" id="m-lbtv">📺 Live Leaderboard: On<small>Where you stand after each hole, as on TV</small></button>
+    <button class="mbtn" id="m-sound">🔊 Sound: On</button>
+    <button class="mbtn" id="m-scenery">🌳 Scenery: Full<small>Every tree, bush and flower</small></button>
+    <button class="mbtn" id="m-tap">👆 Double-Tap the Ball: On<small>The aim and the strike back to the caddie's</small></button>
+    <button class="mbtn" id="m-lesson">🎓 Perfect Strikes<small>A short lesson: power, the flick, the middle of the ball</small></button>
   </div>
   <!-- 👥 multiplayer: head-to-head (src/online.js, src/core/h2h.js; docs/ONLINE.md). Host a match (a room code, Invite) or join one -->
   <div class="pane hidden" data-pane="multi">
@@ -574,15 +598,15 @@
     <div id="mp-live">
       <p class="mp-what">The same nine holes at the same time, each on your own phone. You see each other's ball fly; the next tee waits until everyone has holed out.</p>
       <div id="mp-start" class="mbig">
-        <button class="mbtn go" id="mp-host">🏁 Host a match<small>get a room code to send a friend</small></button>
-        <div class="mlabel">Join a friend's match</div>
+        <button class="mbtn go" id="mp-host">🏁 Host a Match<small>Get a room code to send a friend</small></button>
+        <div class="mlabel">Join a Friend's Match</div>
         <div class="mp-join"><input id="mp-code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="Room code"><button class="btn go" id="mp-join">Join</button></div>
       </div>
       <div id="mp-room" class="mbig hidden">
-        <div class="mp-codebox"><small id="mp-codelabel">Room code</small><b id="mp-codetext"></b></div>
-        <button class="mbtn" id="mp-invite">📨 Invite<small>send the link to a friend</small></button>
+        <div class="mp-codebox"><small id="mp-codelabel">Room Code</small><b id="mp-codetext"></b></div>
+        <button class="mbtn" id="mp-invite">📨 Invite<small>Send the link to a friend</small></button>
         <div id="mp-players" class="lb-rows small"></div>
-        <button class="mbtn go" id="mp-go">▶ Start the match</button>
+        <button class="mbtn go" id="mp-go">▶ Start the Match</button>
         <button class="mbtn" id="mp-leave">🚪 Leave</button>
       </div>
       <p id="mp-status" class="lb-note"></p>
@@ -595,19 +619,19 @@
     <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
-    <div class="mlabel">Join a friend's board</div>
+    <div class="mlabel">Join a Friend's Board</div>
     <div class="mp-join"><input id="lb-codein" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="lb-join">Join</button></div>
     <div id="lb-confirm" class="lb-confirm hidden"><p id="lb-confirm-q"></p><div class="row"><button class="btn" id="lb-cancel">Cancel</button><button class="btn go" id="lb-switch">Switch</button></div></div>
     <p id="lb-joinerr" class="nm-err"></p>
     <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
-    <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board code</small><b id="lb-codetext"></b></div>
+    <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board Code</small><b id="lb-codetext"></b></div>
       <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
       <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>🎬 Theater</h2></div>
-    <div class="thbar"><span id="th-howmany"></span><button class="mbtn hidden" id="th-all">▶ Play all</button></div>
+    <div class="thbar"><span id="th-howmany"></span><button class="mbtn hidden" id="th-all">▶ Play All</button></div>
     <div id="th-none" class="soon">No replays yet. Every shot you hit is kept here to watch again; the great ones (a hole in one, an eagle, a chip-in, a long putt) get a ⭐ and are kept longest.</div>
     <div id="th-list" class="reel"></div>
   </div>
@@ -619,29 +643,29 @@
   <p id="nm-sub">It's how your friends see your scores. You can change it later in Settings.</p>
   <input id="nm-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name on the leaderboard">
   <p id="nm-err" class="nm-err"></p>
-  <div class="row"><button class="btn" id="nm-skip">Not now</button><button class="btn go" id="nm-ok">Save</button></div>
+  <div class="row"><button class="btn" id="nm-skip">Not Now</button><button class="btn go" id="nm-ok">Save</button></div>
 </div></section>
 <!-- 🏆 no board yet and no home board (the lab page): asked, never made unasked -->
 <section id="sheet-board" class="sheet"><div class="box name">
   <h2 id="nb-title">🏆 Start a new leaderboard, or join a friend's with a code?</h2>
   <p id="nb-sub"></p>
-  <div class="mlabel">Join with a code</div>
+  <div class="mlabel">Join with a Code</div>
   <div class="mp-join"><input id="nb-code" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="nb-join">Join</button></div>
   <p id="nb-err" class="nm-err"></p>
-  <div class="row"><button class="btn" id="nb-later">Not now</button><button class="btn" id="nb-new">✨ Start a new one</button></div>
+  <div class="row"><button class="btn" id="nb-later">Not Now</button><button class="btn" id="nb-new">✨ Start a New One</button></div>
 </div></section>
 <!-- 🧪 before the Living Room (the user, 2026-12-14: "a modal that comes up when going to play that to acknowledge there is no leaderboard setup"; ⛳ since branch lrboard it has a board of its own) -->
 <section id="sheet-exp" class="sheet"><div class="box name">
   <h2>🛋️ Living Room <span class="exp-tag">Experimental</span></h2>
   <p>This course is new and may still change. <b>Your scores count on the Living Room board</b>, beside the Basement's, under the same board code.</p>
   <p class="dim">Your Basement round is kept where you left it.</p>
-  <div class="row"><button class="btn" id="exp-back">Back to Basement</button><button class="btn go" id="exp-go">Got it, play</button></div>
+  <div class="row"><button class="btn" id="exp-back">Back to Basement</button><button class="btn go" id="exp-go">Got It, Play</button></div>
 </div></section>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
 <div id="theater">
   <div id="th-title"></div>
   <div id="th-line" class="glass"></div>
-  <div id="th-skip" class="glass">tap to skip</div>
+  <div id="th-skip" class="glass">Tap to skip</div>
   <div id="th-ctl" class="glass"><button id="th-pp" aria-label="Stop and go">⏸</button><input type="range" id="th-scrub" min="0" max="1000" step="1" value="0" aria-label="Drag through the replay"><button id="th-spd" aria-label="How fast it plays">1×</button><button id="th-cam" aria-label="Which camera">🎥 Auto</button></div>
   <div id="th-nav" class="glass hidden"><button id="th-prev" aria-label="The shot before">◀</button><span id="th-count"></span><button id="th-next" aria-label="The next shot">▶</button></div>
   <div id="th-look" class="glass"><button id="th-tr" aria-label="The shot tracer on or off">〰 Tracer</button><button id="th-hide" aria-label="Hide everything over the picture">👁 Hide</button></div>
@@ -660,6 +684,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=8861e1c"></script>
+<script src="mini-golf.js?v=27f97f9"></script>
 </body>
 </html>
