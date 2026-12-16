@@ -48,6 +48,12 @@
   @keyframes ld-coin { 0% { transform: rotateY(0deg); } 50% { transform: rotateY(90deg); } 50.01% { transform: rotateY(-90deg); } 100% { transform: rotateY(0deg); } } /* (its face always out: never shown mirrored) */
   @media (prefers-reduced-motion: reduce) { #loading .ld-ring.logo i img { animation-duration: 6s; } }
   @media (prefers-reduced-motion: reduce) { #loading .ld-ring::before { animation-duration: 2.4s; } }
+  /* 🏆 a shortcut to the Leaderboard (the user, 2026-12-16: "a shortcut to the leaderboard ... in the same row as the info text
+     about the hole to the left of it, trophy icon"; the mini map stays where it is): the hole's line moves over for it */
+  #b-lb { position: fixed; left: calc(var(--sl) + 8px); top: calc(var(--st) + 8px); width: 32px; height: 32px; padding: 0; border: 0; background: none; font-size: 21px; line-height: 32px; text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85)); z-index: 3; }
+  #b-lb:active { transform: scale(0.9); }
+  #card { left: calc(var(--sl) + 44px) !important; }
+  body.theater #b-lb, body.mapping #b-lb, body.intro #b-lb, body.lbtv #b-lb, body:has(#sheet-card.end.open) #b-lb { opacity: 0 !important; pointer-events: none !important; }
 </style>
 <!-- Mini Golf (Dad Hour Studios, codename): a tiny golfer playing real golf in the basement. The physics is in src/core
      (no page needed: npm test). The basement is Callsign's, imported live (src/level.js). -->
@@ -612,6 +618,7 @@
 </script>
 <canvas id="view"></canvas>
 <div id="card" class="glass"><div class="h">Mini <i>Golf</i></div><div id="cardtext" class="k">Loading the basement…</div></div>
+<button id="b-lb" aria-label="Leaderboard">🏆</button>
 <canvas id="minimap" class="hidden" role="button" aria-label="Mini map of the hole. Tap for the big map"></canvas>
 <nav id="top">
   <button id="b-menu" class="glass" aria-label="Menu">☰<small>MENU</small></button>
@@ -792,6 +799,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=7f7b89d"></script>
+<script src="mini-golf.js?v=6c9ef41"></script>
 </body>
 </html>
