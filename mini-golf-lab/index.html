@@ -387,6 +387,10 @@
   .lb-row.me { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.2); }
   .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
   .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
+  /* 📋 a row with a round opens that player's scorecard */
+  .lb-row.tap, .lb-grid td.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; } .lb-row.tap:active, .lb-grid td.tap:active { filter: brightness(1.35); }
+  #sheet-lbcard { z-index: 8; } #sheet-lbcard .box { max-width: 560px; overflow-x: hidden; } #lbc-body table.sc { margin: 4px 0 8px; }
+  #lbc-body .lbc-sum { color: inherit; font-size: 15px; margin: 2px 0 8px; } #lbc-body .lbc-none { font-style: italic; }
   /* ⛳ a tab a course, then All courses; the All courses scorecard */
   .lb-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
   .lb-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .lb-tabs .ic { font-size: 17px; }
@@ -721,6 +725,11 @@
     <div id="th-list" class="reel"></div>
   </div>
 </div></section>
+<!-- 📋 a player's best round from the leaderboard, as a scorecard (a tap on their row: src/core/leaderboard.js boardCard) -->
+<section id="sheet-lbcard" class="sheet"><div class="box lbcard">
+  <div id="lbc-body"></div>
+  <div class="row"><button class="btn go" id="lbc-close">Close</button></div>
+</div></section>
 <!-- 🏆 your name on the leaderboard: asked the first time, changed in Settings -->
 <section id="sheet-name" class="sheet"><div class="box name">
   <h2 id="nm-title">🏆 What's your name on the leaderboard?</h2>
@@ -769,6 +778,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=eddac73"></script>
+<script src="mini-golf.js?v=8b977be"></script>
 </body>
 </html>
