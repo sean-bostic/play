@@ -114,14 +114,17 @@
   .menu { max-width: 420px !important; overflow-x: hidden !important; }
   .menu .pane, .mbig { display: flex; flex-direction: column; gap: 10px; } .menu .pane.hidden { display: none; }
   .mbig .mbtn { min-height: 64px; font-size: 19px; }
-  .nudge { display: flex; gap: 8px; } .nudge.hidden { display: none; }
-  .nudge #m-nudge-go { flex: 1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 84px; padding: 8px; border-radius: 16px; border: 1px solid #f1cf6b; background: #10160e; box-shadow: 0 0 0 2px #f1cf6b, 0 0 20px rgba(241, 207, 107, 0.45), 0 6px 18px rgba(0, 0, 0, 0.38); animation: nudgeIn .5s ease-out; }
-  .nudge #m-nudge-go img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) brightness(0.62); }
-  .nudge #m-nudge-go::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(10, 9, 4, 0.55) 0%, rgba(10, 9, 4, 0.15) 75%); }
-  .nudge .cn { font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 22px; line-height: 1.1; letter-spacing: 0.13em; text-transform: uppercase; background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); }
-  .nudge #m-nudge-go small { color: rgba(255, 246, 220, 0.92); font-size: 13px; font-weight: 600; margin-top: 4px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
-  .nudge .x { flex: 0 0 44px; padding: 0; }
-  @keyframes nudgeIn { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+  #sheet-nudge { z-index: 9; } #sheet-nudge .box.nudge { max-width: 480px; background: #18201a; text-align: center; }
+  .ng-pic { position: relative; display: block; width: 100%; padding: 0; border: 2px solid #f1cf6b; border-radius: 16px; overflow: hidden; background: #10160e; aspect-ratio: 16 / 10; box-shadow: 0 0 0 2px rgba(241, 207, 107, 0.35), 0 0 24px rgba(241, 207, 107, 0.35), 0 8px 22px rgba(0, 0, 0, 0.45); }
+  .ng-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ng-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 9, 4, 0.85) 0%, rgba(10, 9, 4, 0.35) 30%, rgba(10, 9, 4, 0) 55%); }
+  .ng-pic .cn { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 1; font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: 0.13em; text-transform: uppercase; background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); }
+  #sheet-nudge h2 { margin: 14px 0 4px; font-size: 20px; } #sheet-nudge p { margin: 0; }
+  .btn.alt { background: #2d5d9f; color: #fff; border-color: #8fb8ee; }
+  /* 🏷️ the "New" sticker, top right of a course's picture (which.js isNew) */
+  .new-tag { position: absolute; top: 8px; right: 8px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: linear-gradient(180deg, #ff5a4a, #d7261b); color: #fff; font-weight: 900; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; border: 2px solid #fff; transform: rotate(8deg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); } .new-tag.hidden { display: none; }
+  .seg.cards .new-tag { top: 5px; right: 6px; font-size: 9.5px; padding: 1px 7px; border-width: 1.5px; }
+  .ng-pic .new-tag { font-size: 15px; padding: 4px 14px; top: 12px; right: 12px; }
   .mbtn.fold { min-height: 48px; font-size: 16px; background: rgba(255,255,255,0.04); } .mbtn.fold span { display: inline-block; width: 1em; color: var(--green); }
   .mbtn.fold small { display: inline; margin-left: 8px; }
   .mhead { display: flex; align-items: center; gap: 12px; } .mhead .m-back { flex: 0 0 auto; min-height: 48px; font-size: 16px; padding: 6px 16px; } .mhead h2 { margin: 0 !important; }
@@ -148,7 +151,6 @@
   .seg { display: flex; gap: 8px; } .seg button { flex: 1; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 17px; }
   .seg button.on { background: rgba(246, 210, 58, 0.9); color: #231c00; border-color: #fff1a8; } .seg button.on small { color: #4a3d00; }
   .seg.course { margin: 2px 0 10px; } .seg.course button { min-height: 50px; font-size: 15px; } /* ⛳ the course picker on the menu's front: shorter than the big buttons under it */
-  .seg .exp { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: #ff8a3d; color: #2a1200; font-size: 9.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; } .seg button.on .exp { background: #2a1200; color: #ffb27a; } /* 🧪 the Living Room is experimental (the user, 2026-12-14) */
   /* 🖼️ the course pickers as picture cards (the user, 2026-12-15: "I'd like images of the courses instead of the emojis. And
      royal text stating basement and living room in the bottom of the course picture"): the course's own beauty shot
      (game/courses/, made in the game: LAB_REPORT), its name in gold Cinzel over a soft dark gradient, the one picked ringed in gold.
@@ -165,10 +167,8 @@
   .seg.cards button.on { background: #10160e; color: #f6f1e0; border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b, 0 0 20px rgba(241, 207, 107, 0.5), 0 6px 18px rgba(0, 0, 0, 0.38); }
   .seg.cards button.on img { filter: none; } .seg.cards button.on small { color: rgba(255, 246, 220, 0.92); }
   .seg.cards button.on::before { content: '✓'; position: absolute; top: 7px; left: 7px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #f1cf6b; color: #2a2000; font-size: 13px; font-weight: 900; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
-  .seg.cards .exp, .seg.cards button.on .exp { position: absolute; top: 5px; right: 6px; margin: 0; font-size: 8.5px; padding: 1px 5px; background: #ff8a3d; color: #2a1200; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
   @media (max-width: 360px) { .seg.cards .cn { font-size: 14px; letter-spacing: 0.09em; } .seg.cards small { display: none; } }
   @media (orientation: landscape) and (max-height: 500px) { .seg.cards button { aspect-ratio: auto; height: 92px; } }
-  .exp-tag { display: inline-block; vertical-align: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 7px; background: #ff8a3d; color: #2a1200; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; } #sheet-exp p { line-height: 1.45; } #sheet-exp .dim { color: var(--dim); font-size: 14px; }
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
@@ -681,9 +681,7 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
-    <!-- 🆕 a course you have no score on yet (src/core/nudge.js: any course with a board, none by name) -->
-    <div id="m-nudge" class="nudge hidden"><button class="mbtn" id="m-nudge-go"><img id="m-nudge-img" alt="" decoding="async"><span class="cn" id="m-nudge-t"></span><small id="m-nudge-s"></small></button><button class="mbtn x" id="m-nudge-x" aria-label="Not now">✕</button></div>
+    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
       <button class="mbtn" id="m-range">🏌️ Driving Range</button>
@@ -701,7 +699,7 @@
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
+    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>The model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the Leaderboard<small>Not set yet</small></button>
@@ -779,12 +777,13 @@
   <p id="nb-err" class="nm-err"></p>
   <div class="row"><button class="btn" id="nb-later">Not Now</button><button class="btn" id="nb-new">✨ Start a New One</button></div>
 </div></section>
-<!-- 🧪 before the Living Room (the user, 2026-12-14: "a modal that comes up when going to play that to acknowledge there is no leaderboard setup"; ⛳ since branch lrboard it has a board of its own) -->
-<section id="sheet-exp" class="sheet"><div class="box name">
-  <h2>🛋️ Living Room <span class="exp-tag">Experimental</span></h2>
-  <p>This course is new and may still change. <b>Your scores count on the Living Room board</b>, beside the Basement's, under the same board code.</p>
-  <p class="dim">Your Basement round is kept where you left it.</p>
-  <div class="row"><button class="btn" id="exp-back">Back to Basement</button><button class="btn go" id="exp-go">Got It, Play</button></div>
+<!-- 🆕 a course you haven't posted a round on (src/core/nudge.js: any course with a board, none by name; the user, 2026-12-16:
+     "a modal that has the screenshot and verbiage to record your round ... Click the image or Play takes you there") -->
+<section id="sheet-nudge" class="sheet"><div class="box nudge">
+  <button id="ng-pic" class="ng-pic" aria-label="Play it"><img id="ng-img" alt="" width="640" height="400" decoding="async"><span id="ng-new" class="new-tag hidden">New</span><span class="cn" id="ng-name"></span></button>
+  <h2 id="ng-title"></h2>
+  <p id="ng-sub" class="dim"></p>
+  <div class="row"><button class="btn alt" id="ng-stay"></button><button class="btn go" id="ng-go"></button></div>
 </div></section>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
 <div id="theater">
@@ -809,6 +808,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=a9235a7"></script>
+<script src="mini-golf.js?v=4a6aaa8"></script>
 </body>
 </html>
