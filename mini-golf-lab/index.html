@@ -114,6 +114,8 @@
   .menu { max-width: 420px !important; overflow-x: hidden !important; }
   .menu .pane, .mbig { display: flex; flex-direction: column; gap: 10px; } .menu .pane.hidden { display: none; }
   .mbig .mbtn { min-height: 64px; font-size: 19px; }
+  .nudge { display: flex; gap: 8px; } .nudge.hidden { display: none; } .nudge #m-nudge-go { flex: 1; text-align: left; border: 2px solid #f4c430; background: rgba(244,196,48,.14); animation: nudgeIn .5s ease-out; } .nudge #m-nudge-go b { font-size: 17px; } .nudge .x { flex: 0 0 44px; padding: 0; }
+  @keyframes nudgeIn { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
   .mbtn.fold { min-height: 48px; font-size: 16px; background: rgba(255,255,255,0.04); } .mbtn.fold span { display: inline-block; width: 1em; color: var(--green); }
   .mbtn.fold small { display: inline; margin-left: 8px; }
   .mhead { display: flex; align-items: center; gap: 12px; } .mhead .m-back { flex: 0 0 auto; min-height: 48px; font-size: 16px; padding: 6px 16px; } .mhead h2 { margin: 0 !important; }
@@ -674,6 +676,8 @@
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
     <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
+    <!-- 🆕 a course you have no score on yet (src/core/nudge.js: any course with a board, none by name) -->
+    <div id="m-nudge" class="nudge hidden"><button class="mbtn" id="m-nudge-go"><b id="m-nudge-t"></b><small id="m-nudge-s"></small></button><button class="mbtn x" id="m-nudge-x" aria-label="Not now">✕</button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
       <button class="mbtn" id="m-range">🏌️ Driving Range</button>
@@ -799,6 +803,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=3875e62"></script>
+<script src="mini-golf.js?v=9cbd482"></script>
 </body>
 </html>
