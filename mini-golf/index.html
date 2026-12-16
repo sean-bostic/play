@@ -325,6 +325,25 @@
   #shape-btn { border-color: rgba(255, 255, 255, 0.6) !important; } /* (a thin white edge: it is still a button) */
   #club #c-pic { background: none !important; }
   #toast b { font-size: 28px; }
+  /* ⚠️ the hazard callout (the user, 2026-12-15: "a warning Icon, same one we use for the Pull Up on Callsign" and the
+     text colours of his two screenshots, .ref/: cyan block capitals with a dark edge, an orange name with a white number
+     under it). The icon is Callsign's: ⚠️, blinking as its PULL UP does (dogfight-lab game/index.html .blink: 0.5 s, two
+     steps). The name in the hazard's colour (water cyan, the couch orange: core/hazard.js COLORS), the penalty in white under
+     it, block capitals spaced out, a dark edge and a hard drop shadow like the trick names. */
+  #hazard { position: fixed; left: 50%; top: 24%; transform: translate(-50%, -50%) scale(1); text-align: center; pointer-events: none; z-index: 30;
+    display: flex; flex-direction: column; align-items: center; gap: 0.25em; width: max-content; max-width: calc(100vw - 32px);
+    font-family: 'Arial Black', 'Arial Bold', Impact, system-ui, sans-serif; font-weight: 900; text-transform: uppercase; opacity: 0; transition: opacity 0.35s; }
+  #hazard.show { opacity: 1; animation: hz-pop 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+  @keyframes hz-pop { from { transform: translate(-50%, -50%) scale(1.5); } to { transform: translate(-50%, -50%) scale(1); } }
+  #hazard .hz-icon { font: 900 clamp(40px, 13vmin, 92px)/1 Impact, system-ui; filter: drop-shadow(0 0 2px #000) drop-shadow(0 3px 0 rgba(0, 0, 0, 0.75)); }
+  .blink { animation: blink 0.5s steps(2) infinite; } @keyframes blink { 50% { opacity: 0; } }
+  #hazard .hz-name, #hazard .hz-line { display: block; letter-spacing: 0.09em; line-height: 1.05; white-space: nowrap;
+    -webkit-text-stroke: 0.14em var(--hz-edge, #0b1622); paint-order: stroke fill; text-shadow: 0 0.09em 0 var(--hz-edge, #0b1622), 0 0.18em 0.25em rgba(0, 0, 0, 0.55); }
+  #hazard .hz-name { font-size: clamp(15px, min(6.2vmin, 4.9vw), 50px); color: var(--hz, #55b4eb); } /* (4.9vw: "BECOMES COUCH DUST..." fits a 390 px phone with a gutter each side) */
+  #hazard .hz-line { font-size: clamp(13px, min(4.6vmin, 4vw), 36px); color: #ececec; }
+  #hazard .hz-sub { font: 600 13px/1.3 system-ui, sans-serif; text-transform: none; color: #fff; letter-spacing: 0; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0, 0, 0, 0.9); margin-top: 0.3em; }
+  @media (orientation: portrait) { #hazard { top: 30%; } }
+  body.theater #hazard, body:has(#sheet-card.end.open) #hazard { opacity: 0 !important; }
   /* 🏌️ the mulligan: a golf ball with the other buttons, all round (core/mulligan.js mullState): a bright green M on it
      when one can be taken (one a round, free), the M faint while it's in the bank with nothing to take back yet, the ball
      greyed with 🔒 once used. A tap asks first: "Use your mulligan?" (#mull-ask, core/mulligan.js MullAsk) */
@@ -368,6 +387,10 @@
   .lb-row.me { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.2); }
   .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
   .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
+  /* 📋 a row with a round opens that player's scorecard */
+  .lb-row.tap, .lb-grid td.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; } .lb-row.tap:active, .lb-grid td.tap:active { filter: brightness(1.35); }
+  #sheet-lbcard { z-index: 8; } #sheet-lbcard .box { max-width: 560px; overflow-x: hidden; } #lbc-body table.sc { margin: 4px 0 8px; }
+  #lbc-body .lbc-sum { color: inherit; font-size: 15px; margin: 2px 0 8px; } #lbc-body .lbc-none { font-style: italic; }
   /* ⛳ a tab a course, then All courses; the All courses scorecard */
   .lb-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
   .lb-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .lb-tabs .ic { font-size: 17px; }
@@ -601,6 +624,9 @@
 <div id="finger" class="hidden" aria-hidden="true">👆</div>
 <div id="skipi" aria-hidden="true">Tap to skip</div>
 <div id="toast" class="glass"><b></b><span></span></div>
+<!-- ⚠️ a hazard (the user, 2026-12-15): Callsign's PULL UP warning icon over the hazard's name, skate-game style
+     (src/core/hazard.js: the colours off the user's screenshots; main.js callout()) -->
+<div id="hazard" role="status" aria-live="assertive"><div class="hz-icon blink">⚠️</div><b class="hz-name"></b><span class="hz-line"></span><small class="hz-sub"></small></div>
 <!-- 👥 head-to-head: the live strip (everyone's strokes on this hole and the round to par) and the wait for the others -->
 <div id="h2h" class="hidden" aria-live="polite"></div>
 <!-- 📺 the live leaderboard after a hole, as on TV (src/view/ticker.js) -->
@@ -699,6 +725,11 @@
     <div id="th-list" class="reel"></div>
   </div>
 </div></section>
+<!-- 📋 a player's best round from the leaderboard, as a scorecard (a tap on their row: src/core/leaderboard.js boardCard) -->
+<section id="sheet-lbcard" class="sheet"><div class="box lbcard">
+  <div id="lbc-body"></div>
+  <div class="row"><button class="btn go" id="lbc-close">Close</button></div>
+</div></section>
 <!-- 🏆 your name on the leaderboard: asked the first time, changed in Settings -->
 <section id="sheet-name" class="sheet"><div class="box name">
   <h2 id="nm-title">🏆 What's your name on the leaderboard?</h2>
@@ -747,7 +778,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=c84c63a"></script>
+<script src="mini-golf.js?v=ec6582b"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
