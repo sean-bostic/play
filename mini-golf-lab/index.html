@@ -114,7 +114,13 @@
   .menu { max-width: 420px !important; overflow-x: hidden !important; }
   .menu .pane, .mbig { display: flex; flex-direction: column; gap: 10px; } .menu .pane.hidden { display: none; }
   .mbig .mbtn { min-height: 64px; font-size: 19px; }
-  .nudge { display: flex; gap: 8px; } .nudge.hidden { display: none; } .nudge #m-nudge-go { flex: 1; text-align: left; border: 2px solid #f4c430; background: rgba(244,196,48,.14); animation: nudgeIn .5s ease-out; } .nudge #m-nudge-go b { font-size: 17px; } .nudge .x { flex: 0 0 44px; padding: 0; }
+  .nudge { display: flex; gap: 8px; } .nudge.hidden { display: none; }
+  .nudge #m-nudge-go { flex: 1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 84px; padding: 8px; border-radius: 16px; border: 1px solid #f1cf6b; background: #10160e; box-shadow: 0 0 0 2px #f1cf6b, 0 0 20px rgba(241, 207, 107, 0.45), 0 6px 18px rgba(0, 0, 0, 0.38); animation: nudgeIn .5s ease-out; }
+  .nudge #m-nudge-go img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) brightness(0.62); }
+  .nudge #m-nudge-go::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(10, 9, 4, 0.55) 0%, rgba(10, 9, 4, 0.15) 75%); }
+  .nudge .cn { font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 22px; line-height: 1.1; letter-spacing: 0.13em; text-transform: uppercase; background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); }
+  .nudge #m-nudge-go small { color: rgba(255, 246, 220, 0.92); font-size: 13px; font-weight: 600; margin-top: 4px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+  .nudge .x { flex: 0 0 44px; padding: 0; }
   @keyframes nudgeIn { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
   .mbtn.fold { min-height: 48px; font-size: 16px; background: rgba(255,255,255,0.04); } .mbtn.fold span { display: inline-block; width: 1em; color: var(--green); }
   .mbtn.fold small { display: inline; margin-left: 8px; }
@@ -592,13 +598,13 @@
 </script>
 </head>
 <body>
-<div id="loading" role="status" aria-live="polite"><div id="ld-bg" class="ld-bg" aria-hidden="true"></div><div class="ld"><div class="ld-ring"><i id="ld-icon" aria-hidden="true">🏠</i></div><b id="ld-name">Loading the Basement…</b><small id="ld-sub">A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
+<div id="loading" role="status" aria-live="polite"><div id="ld-bg" class="ld-bg" aria-hidden="true"></div><div class="ld"><div class="ld-ring"><i id="ld-icon" aria-hidden="true">⛳</i></div><b id="ld-name">Loading the Basement…</b><small id="ld-sub">A tiny golfer, real golf. The first visit takes a moment.</small></div></div>
 <script id="loading-js">
   // ⏳ which course is coming, before the game's script is even fetched (core/which.js pickCourse, in small: the address's
   // ?course=, else the saved course, else the Basement; a match invite is the Basement). The lab's web page keeps its
   // saves under 'lab:' (src/lab.js), so it looks there. test/loading.test.mjs keeps the icons and names the same as COURSES.
   (() => {
-    const C = { basement: ['🏠', 'Basement'], living: ['🛋️', 'Living Room'] }, A = { livingroom: 'living', 'living-room': 'living', living_room: 'living' };
+    const C = { basement: 'Basement', living: 'Living Room' } /* (no course emojis, the user 2026-12-16: the ring keeps ⛳ until the logo is in) */, A = { livingroom: 'living', 'living-room': 'living', living_room: 'living' };
     const id = (v) => { v = String(v || '').toLowerCase(); return C[v] ? v : A[v] || null; };
     let c = null, go = false;
     try {
@@ -606,8 +612,8 @@
       if (!q.get('join')) c = id(q.get('course'));
       if (!c && !q.get('join')) c = id(localStorage.getItem((/\/[^/]+-lab\//.test(location.pathname) ? 'lab:' : '') + 'mini-golf:course'));
     } catch (e) { /* storage blocked: the Basement */ }
-    const [icon, name] = C[c] || C.basement;
-    document.getElementById('ld-icon').textContent = icon;
+    const name = C[c] || C.basement;
+    document.getElementById('ld-icon').textContent = '⛳';
     document.getElementById('ld-name').textContent = `Loading the ${name}…`;
     if (go) document.getElementById('ld-sub').textContent = 'Straight to the tee';
     // 🏌️ the user's logo in the ring when this build has it (sean/logo.js, not in git); the course's icon until then, or without it
@@ -677,7 +683,7 @@
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
     <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="exp" title="Experimental: new, and may still change; its scores have their own leaderboard">Experimental</span><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
     <!-- 🆕 a course you have no score on yet (src/core/nudge.js: any course with a board, none by name) -->
-    <div id="m-nudge" class="nudge hidden"><button class="mbtn" id="m-nudge-go"><b id="m-nudge-t"></b><small id="m-nudge-s"></small></button><button class="mbtn x" id="m-nudge-x" aria-label="Not now">✕</button></div>
+    <div id="m-nudge" class="nudge hidden"><button class="mbtn" id="m-nudge-go"><img id="m-nudge-img" alt="" decoding="async"><span class="cn" id="m-nudge-t"></span><small id="m-nudge-s"></small></button><button class="mbtn x" id="m-nudge-x" aria-label="Not now">✕</button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
       <button class="mbtn" id="m-range">🏌️ Driving Range</button>
@@ -803,6 +809,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=9cbd482"></script>
+<script src="mini-golf.js?v=a9235a7"></script>
 </body>
 </html>
