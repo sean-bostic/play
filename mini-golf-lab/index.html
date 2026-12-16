@@ -388,9 +388,18 @@
   .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
   .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
   /* 📋 a row with a round opens that player's scorecard */
+  /* 🏃 what moved since you last looked (src/core/lbmove.js, main.js lbMoves): a gold glow that fades (opacity only), a tag that goes quiet after 4 s */
+  .lb-row.moved { position: relative; } .lb-row.moved.up { z-index: 2; background: rgb(36, 43, 32); } .lb-row.moved.up.me { background: rgb(48, 71, 37); } /* (opaque, so the one going up covers the rows it passes) */
+  .lb-row.moved::after { content: ''; position: absolute; inset: -1px; border-radius: 12px; border: 1.5px solid #f5c451; box-shadow: 0 0 14px 2px rgba(245, 196, 81, 0.55), inset 0 0 12px rgba(245, 196, 81, 0.25); pointer-events: none; opacity: 0; animation: lbglow 3.2s ease-out 0.1s both; }
+  @keyframes lbglow { 0% { opacity: 0; } 12% { opacity: 1; } 60% { opacity: 0.9; } 100% { opacity: 0; } }
+  .lb-row.moved .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-row .mv { color: #f5c451; font-weight: 800; animation: lbtag 0.8s ease-out 4s both; }
+  @keyframes lbtag { to { opacity: 0.6; } }
+  @media (prefers-reduced-motion: reduce) { .lb-row.moved::after { animation: none; opacity: 0.6; } .lb-row .mv { animation: none; } }
   .lb-row.tap, .lb-grid td.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; } .lb-row.tap:active, .lb-grid td.tap:active { filter: brightness(1.35); }
   #sheet-lbcard { z-index: 8; } #sheet-lbcard .box { max-width: 560px; overflow-x: hidden; } #lbc-body table.sc { margin: 4px 0 8px; }
   #lbc-body .lbc-sum { color: inherit; font-size: 15px; margin: 2px 0 8px; } #lbc-body .lbc-none { font-style: italic; }
+  #lbc-body h2 { display: flex; align-items: center; gap: 10px; } #lbc-body .lbc-logo { width: 40px; height: 40px; object-fit: contain; flex: none; } #lbc-body table.sc { width: 100%; table-layout: fixed; } #lbc-body table.sc th:first-child { width: 17%; } #lbc-body table.sc td, #lbc-body table.sc th { padding-left: 0; padding-right: 0; }
   /* ⛳ a tab a course, then All courses; the All courses scorecard */
   .lb-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
   .lb-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .lb-tabs .ic { font-size: 17px; }
@@ -518,6 +527,11 @@
   #lbtv .r .t { text-align: right; font-size: 12px; color: #4a5a44; white-space: nowrap; }
   #lbtv .r.you { background: #ffd83d; } #lbtv .r.you .p { background: #c8102e; } #lbtv .r.you .t { color: #10200b; font-weight: 800; }
   #lbtv .mv { font-style: normal; font-size: 11px; font-weight: 800; margin-left: 5px; } #lbtv .mv.up { color: #0a7a2f; } #lbtv .mv.down { color: #c8102e; }
+  /* 🏃 someone's new best since the last graphic (core/lbmove.js tickerMoves): slides past the others, a gold glow, NEW −14 */
+  #lbtv .rows { position: relative; overflow: hidden; } #lbtv .r { position: relative; } #lbtv .r.moved { z-index: 2; background: #f7f5ec; } /* (opaque: it covers the rows it passes) */
+  #lbtv .r.moved::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px #f2c200, inset 0 0 10px rgba(242, 194, 0, 0.7); pointer-events: none; opacity: 0; animation: lbglow 2.6s ease-out 0.45s both; }
+  #lbtv .nw { font-style: normal; font-size: 10.5px; font-weight: 800; margin-left: 5px; padding: 0 4px; border-radius: 2px; background: #c8102e; color: #fff; letter-spacing: 0.03em; }
+  @media (prefers-reduced-motion: reduce) { #lbtv .r.moved::after { animation: none; opacity: 1; } }
   #lbtv .gap { height: 5px; background: repeating-linear-gradient(90deg, #cfcab6 0 4px, transparent 4px 8px); border-top: 1px solid #d9d5c4; }
   #lbtv .ft { padding: 2px 9px 3px; background: #0a3a21; color: #b9cdb1; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; }
   body.lbtv canvas#minimap { visibility: hidden; }
@@ -778,6 +792,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=3640b86"></script>
+<script src="mini-golf.js?v=088156a"></script>
 </body>
 </html>
