@@ -388,6 +388,15 @@
   #sc-beer.hidden { display: none; }
   /* 🏆 the leaderboard: the logo (the user's own, from game/sean/logo.js: not in git) or a flag, ranked rows, Invite */
   .lb-head { text-align: center; margin: 2px 0 4px; }
+  /* 🏆🏆 your boards (the user, 2026-12-17: "create separate leaderboards but be able to switch between them"): Main first */
+  .lb-boards { display: flex; gap: 6px; overflow-x: auto; touch-action: pan-x; padding: 2px 1px 4px; margin: 6px 0 2px; scrollbar-width: none; }
+  .lb-boards::-webkit-scrollbar { display: none; }
+  .lb-boards button { flex: 0 0 auto; min-height: 40px; padding: 4px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: var(--ink); font: inherit; font-weight: 800; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; cursor: pointer; }
+  .lb-boards button small { font-size: 10px; font-weight: 700; opacity: 0.6; letter-spacing: 0.08em; }
+  .lb-boards button.on { border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b; background: rgba(241, 207, 107, 0.16); }
+  .lb-boards button.add { border-style: dashed; opacity: 0.85; }
+  .nb-name { width: 100%; font-size: 18px !important; letter-spacing: normal !important; text-transform: none !important; margin-bottom: 4px; }
+  .lb-leave { margin-top: 10px; font-size: 13px; opacity: 0.8; }
   #lb-logo { display: block; width: clamp(84px, 30vw, 150px); height: auto; margin: 0 auto 2px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
   #lb-logo.hidden, .lb-flag.hidden { display: none; }
   .lb-flag { font-size: 44px; line-height: 1.1; }
@@ -735,6 +744,7 @@
   <div class="pane hidden" data-pane="board">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><button class="btn go lb-topinv" id="lb-invite-top" aria-label="Invite a friend to this board">📨 Invite</button></div>
     <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
+    <div id="lb-boards" class="lb-boards" role="tablist" aria-label="Your leaderboards"></div>
     <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
@@ -746,6 +756,7 @@
     <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board Code</small><b id="lb-codetext"></b></div>
       <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
       <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
+    <div class="row"><button class="btn lb-leave hidden" id="lb-leave">Remove this board from my list</button></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -775,6 +786,8 @@
   <p id="nb-sub"></p>
   <div class="mlabel">Join with a Code</div>
   <div class="mp-join"><input id="nb-code" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="nb-join">Join</button></div>
+  <div class="mlabel">Or Start Your Own</div>
+  <input id="nb-name" class="codein nb-name" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="Board name" aria-label="Your new board's name">
   <p id="nb-err" class="nm-err"></p>
   <div class="row"><button class="btn" id="nb-later">Not Now</button><button class="btn" id="nb-new">✨ Start a New One</button></div>
 </div></section>
@@ -809,6 +822,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=a09ff81"></script>
+<script src="mini-golf.js?v=5964217"></script>
 </body>
 </html>
