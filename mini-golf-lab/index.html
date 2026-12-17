@@ -402,6 +402,7 @@
   #lb-logo.spin, #lb-flag.spin { animation: lbspin 0.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
   @keyframes lbspin { to { transform: rotate(360deg); } }
   [data-pane="board"].pulling { transition: none; } [data-pane="board"].settle { transition: transform 0.25s ease; }
+  .nb-or { margin-top: 16px; } /* (＋ Board: start one first, join below; the user 2026-12-17) */
   .lb-leave { margin-top: 10px; font-size: 13px; opacity: 0.8; }
   #lb-logo { display: block; width: clamp(84px, 30vw, 150px); height: auto; margin: 0 auto 2px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
   #lb-logo.hidden, .lb-flag.hidden { display: none; }
@@ -786,12 +787,12 @@
 <section id="sheet-board" class="sheet"><div class="box name">
   <h2 id="nb-title">🏆 Start a new leaderboard, or join a friend's with a code?</h2>
   <p id="nb-sub"></p>
-  <div class="mlabel">Join with a Code</div>
-  <div class="mp-join"><input id="nb-code" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="nb-join">Join</button></div>
-  <div class="mlabel">Or Start Your Own</div>
+  <div class="mlabel">Name Your Board</div>
   <input id="nb-name" class="codein nb-name" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="Board name" aria-label="Your new board's name">
+  <div class="row"><button class="btn" id="nb-later">Not Now</button><button class="btn go" id="nb-new">✨ Start a New One</button></div>
+  <div class="mlabel nb-or">Or Join with a Code</div>
+  <div class="mp-join"><input id="nb-code" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn" id="nb-join">Join</button></div>
   <p id="nb-err" class="nm-err"></p>
-  <div class="row"><button class="btn" id="nb-later">Not Now</button><button class="btn" id="nb-new">✨ Start a New One</button></div>
 </div></section>
 <!-- 🆕 a course you haven't posted a round on (src/core/nudge.js: any course with a board, none by name; the user, 2026-12-16:
      "a modal that has the screenshot and verbiage to record your round ... Click the image or Play takes you there") -->
@@ -824,6 +825,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=2ae151f"></script>
+<script src="mini-golf.js?v=63e954e"></script>
 </body>
 </html>
