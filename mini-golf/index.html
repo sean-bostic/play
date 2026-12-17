@@ -388,6 +388,25 @@
   #sc-beer.hidden { display: none; }
   /* 🏆 the leaderboard: the logo (the user's own, from game/sean/logo.js: not in git) or a flag, ranked rows, Invite */
   .lb-head { text-align: center; margin: 2px 0 4px; }
+  /* 🏆🏆 your boards (the user, 2026-12-17: "create separate leaderboards but be able to switch between them"): Main first */
+  .lb-boards { display: flex; gap: 6px; overflow-x: auto; touch-action: pan-x; padding: 2px 1px 4px; margin: 12px 0 2px; scrollbar-width: none; }
+  .lb-boards::-webkit-scrollbar { display: none; }
+  .lb-boards button { flex: 0 0 auto; min-height: 40px; padding: 4px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: var(--ink); font: inherit; font-weight: 800; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; cursor: pointer; }
+  .lb-boards button small { font-size: 10px; font-weight: 700; opacity: 0.6; letter-spacing: 0.08em; }
+  .lb-boards button.on { border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b; background: rgba(241, 207, 107, 0.16); }
+  .lb-boards button.add { border-style: dashed; opacity: 0.85; }
+  .lb-boards button { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .lb-boards button.arm { animation: lbwig 0.25s ease-in-out infinite alternate; padding-right: 44px; }
+  .lb-boards .trash { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: #c0392b; display: flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  @keyframes lbwig { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+  .nb-name { width: 100%; font-size: 18px !important; letter-spacing: normal !important; text-transform: none !important; margin-bottom: 4px; }
+  /* ↓ pull to refresh (the user, 2026-12-17: "a pull to refresh on the current leaderboard instead of the button press") */
+  .lb-pull { height: 0; overflow: visible; text-align: center; font-size: 13px; font-weight: 800; opacity: 0; color: #f1cf6b; transform: translateY(-22px); pointer-events: none; }
+  /* the logo turns with the pull and spins while it loads (the user, 2026-12-17: "spin the logo when reloading") */
+  #lb-logo.spin, #lb-flag.spin { animation: lbspin 0.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+  @keyframes lbspin { to { transform: rotate(360deg); } }
+  [data-pane="board"].pulling { transition: none; } [data-pane="board"].settle { transition: transform 0.25s ease; }
+  .nb-or { margin-top: 16px; } /* (＋ Board: start one first, join below; the user 2026-12-17) */
   #lb-logo { display: block; width: clamp(84px, 30vw, 150px); height: auto; margin: 0 auto 2px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
   #lb-logo.hidden, .lb-flag.hidden { display: none; }
   .lb-flag { font-size: 44px; line-height: 1.1; }
@@ -734,17 +753,14 @@
   <!-- 🏆 the leaderboard (src/core/leaderboard.js): everyone's best round on your board, ranked; Invite sends its link -->
   <div class="pane hidden" data-pane="board">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><button class="btn go lb-topinv" id="lb-invite-top" aria-label="Invite a friend to this board">📨 Invite</button></div>
+    <div id="lb-pull" class="lb-pull" aria-hidden="true"><span>Pull to refresh</span></div>
     <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
     <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
-    <div class="mlabel">Join a Friend's Board</div>
-    <div class="mp-join"><input id="lb-codein" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="lb-join">Join</button></div>
-    <div id="lb-confirm" class="lb-confirm hidden"><p id="lb-confirm-q"></p><div class="row"><button class="btn" id="lb-cancel">Cancel</button><button class="btn go" id="lb-switch">Switch</button></div></div>
-    <p id="lb-joinerr" class="nm-err"></p>
-    <div class="row"><button class="btn" id="lb-refresh">↻ Refresh</button><button class="btn go" id="lb-invite">📨 Invite</button></div>
+    <div id="lb-boards" class="lb-boards" role="tablist" aria-label="Your leaderboards"></div>
     <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board Code</small><b id="lb-codetext"></b></div>
-      <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📤 Send</button></div>
+      <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📨 Invite</button></div>
       <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
@@ -773,10 +789,12 @@
 <section id="sheet-board" class="sheet"><div class="box name">
   <h2 id="nb-title">🏆 Start a new leaderboard, or join a friend's with a code?</h2>
   <p id="nb-sub"></p>
-  <div class="mlabel">Join with a Code</div>
-  <div class="mp-join"><input id="nb-code" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn go" id="nb-join">Join</button></div>
+  <div class="mlabel">Name Your Board</div>
+  <input id="nb-name" class="codein nb-name" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="Board name" aria-label="Your new board's name">
+  <div class="row"><button class="btn" id="nb-later">Not Now</button><button class="btn go" id="nb-new">✨ Start a New One</button></div>
+  <div class="mlabel nb-or">Or Join with a Code</div>
+  <div class="mp-join"><input id="nb-code" class="codein" type="text" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="A friend's board code or link"><button class="btn" id="nb-join">Join</button></div>
   <p id="nb-err" class="nm-err"></p>
-  <div class="row"><button class="btn" id="nb-later">Not Now</button><button class="btn" id="nb-new">✨ Start a New One</button></div>
 </div></section>
 <!-- 🆕 a course you haven't posted a round on (src/core/nudge.js: any course with a board, none by name; the user, 2026-12-16:
      "a modal that has the screenshot and verbiage to record your round ... Click the image or Play takes you there") -->
@@ -809,7 +827,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=a09ff81"></script>
+<script src="mini-golf.js?v=b5b279b"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
