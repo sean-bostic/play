@@ -395,6 +395,10 @@
   .lb-boards button small { font-size: 10px; font-weight: 700; opacity: 0.6; letter-spacing: 0.08em; }
   .lb-boards button.on { border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b; background: rgba(241, 207, 107, 0.16); }
   .lb-boards button.add { border-style: dashed; opacity: 0.85; }
+  .lb-boards button { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .lb-boards button.arm { animation: lbwig 0.25s ease-in-out infinite alternate; padding-right: 44px; }
+  .lb-boards .trash { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: #c0392b; display: flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  @keyframes lbwig { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
   .nb-name { width: 100%; font-size: 18px !important; letter-spacing: normal !important; text-transform: none !important; margin-bottom: 4px; }
   /* ↓ pull to refresh (the user, 2026-12-17: "a pull to refresh on the current leaderboard instead of the button press") */
   .lb-pull { height: 0; overflow: visible; text-align: center; font-size: 13px; font-weight: 800; opacity: 0; color: #f1cf6b; transform: translateY(-22px); pointer-events: none; }
@@ -403,7 +407,6 @@
   @keyframes lbspin { to { transform: rotate(360deg); } }
   [data-pane="board"].pulling { transition: none; } [data-pane="board"].settle { transition: transform 0.25s ease; }
   .nb-or { margin-top: 16px; } /* (＋ Board: start one first, join below; the user 2026-12-17) */
-  .lb-leave { margin-top: 10px; font-size: 13px; opacity: 0.8; }
   #lb-logo { display: block; width: clamp(84px, 30vw, 150px); height: auto; margin: 0 auto 2px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
   #lb-logo.hidden, .lb-flag.hidden { display: none; }
   .lb-flag { font-size: 44px; line-height: 1.1; }
@@ -759,7 +762,6 @@
     <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board Code</small><b id="lb-codetext"></b></div>
       <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📨 Invite</button></div>
       <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
-    <div class="row"><button class="btn lb-leave hidden" id="lb-leave">Remove this board from my list</button></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -825,6 +827,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=63e954e"></script>
+<script src="mini-golf.js?v=b5b279b"></script>
 </body>
 </html>
