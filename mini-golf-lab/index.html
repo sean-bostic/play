@@ -432,6 +432,10 @@
   @keyframes lbtag { to { opacity: 0.6; } }
   @media (prefers-reduced-motion: reduce) { .lb-row.moved::after { animation: none; opacity: 0.6; } .lb-row .mv { animation: none; } }
   .lb-row.tap, .lb-grid td.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; } .lb-row.tap:active, .lb-grid td.tap:active { filter: brightness(1.35); }
+  #sheet-s1 { z-index: 9; background: rgba(0, 0, 0, 0.82); } #sheet-s1 .box.s1 { max-width: min(92vw, 52vh); min-width: 0; padding: 10px; background: #050a07; border-color: rgba(233, 207, 130, 0.45); overflow: hidden; }
+  #sheet-s1.wide .box.s1 { max-width: min(92vw, 130vh); } .s1-frame { position: relative; } #s1-video { display: block; width: 100%; max-width: 100%; object-fit: contain; max-height: calc(100vh - 110px); border-radius: 10px; background: #000; }
+  #s1-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; border: 2px solid #f1d27a; background: rgba(5, 10, 7, 0.7); color: #f1d27a; font-size: 34px; padding-left: 8px; cursor: pointer; }
+  #sheet-s1.playing #s1-play { display: none; } #sheet-s1 .row { justify-content: center; margin-top: 10px; }
   #sheet-lbcard { z-index: 8; } #sheet-lbcard .box { max-width: 560px; overflow-x: hidden; } #lbc-body table.sc { margin: 4px 0 8px; }
   #lbc-body .lbc-sum { color: inherit; font-size: 15px; margin: 2px 0 8px; } #lbc-body .lbc-none { font-style: italic; }
   #lbc-body h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; } #lbc-body .lbc-who { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; } #lbc-body .lbc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #lbc-body .lbc-tp { flex: none; font-size: 38px; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; } #lbc-body .lbc-tp.under { color: #ff4a4a; } #lbc-body .lbc-logo { width: 40px; height: 40px; object-fit: contain; flex: none; } #lbc-body table.sc { width: 100%; table-layout: fixed; } #lbc-body table.sc th:first-child { width: 17%; } #lbc-body table.sc td, #lbc-body table.sc th { padding-left: 0; padding-right: 0; }
@@ -802,6 +806,11 @@
   <div id="lbc-body"></div>
   <div class="row"><button class="btn go" id="lbc-close">Close</button></div>
 </div></section>
+<!-- 🏆 Season 1's trailer: once, for the people on Sean's 1st Board (src/core/season.js) -->
+<section id="sheet-s1" class="sheet" aria-label="Season 1 trailer"><div class="box s1">
+  <div class="s1-frame"><video id="s1-video" playsinline preload="metadata" controls></video><button id="s1-play" aria-label="Play the Season 1 trailer">▶</button></div>
+  <div class="row"><button class="btn go" id="s1-close">Let's play</button></div>
+</div></section>
 <!-- 🏆 your name on the leaderboard: asked the first time, changed in Settings -->
 <section id="sheet-keys" class="sheet" aria-label="The keys"><div class="box keys"><h2>⌨️ The Keys</h2><p>Tap anywhere, or press <b>?</b> or <b>Esc</b>, to close.</p><div id="kb-board"></div><div id="kb-legend"></div></div></section>
 <section id="sheet-name" class="sheet"><div class="box name">
@@ -854,6 +863,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=27c66dd"></script>
+<script src="mini-golf.js?v=6e433bb"></script>
 </body>
 </html>
