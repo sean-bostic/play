@@ -651,7 +651,7 @@
   // ?course=, else the saved course, else the Basement; a match invite is the Basement). The lab's web page keeps its
   // saves under 'lab:' (src/lab.js), so it looks there. test/loading.test.mjs keeps the icons and names the same as COURSES.
   (() => {
-    const C = { basement: 'Basement', living: 'Living Room' } /* (no course emojis, the user 2026-12-16: the ring keeps ⛳ until the logo is in) */, A = { livingroom: 'living', 'living-room': 'living', living_room: 'living' };
+    const C = { basement: 'Basement', living: 'Living Room', college: 'College Days' } /* (no course emojis, the user 2026-12-16: the ring keeps ⛳ until the logo is in) */, A = { livingroom: 'living', 'living-room': 'living', living_room: 'living', 'college-days': 'college', collegedays: 'college', college_days: 'college' };
     const id = (v) => { v = String(v || '').toLowerCase(); return C[v] ? v : A[v] || null; };
     let c = null, go = false;
     try {
@@ -661,7 +661,7 @@
     } catch (e) { /* storage blocked: the Basement */ }
     const name = C[c] || C.basement;
     document.getElementById('ld-icon').textContent = '⛳';
-    document.getElementById('ld-name').textContent = `Loading the ${name}…`;
+    document.getElementById('ld-name').textContent = `Loading ${c === 'college' ? '' : 'the '}${name}…`;
     if (go) document.getElementById('ld-sub').textContent = 'Straight to the tee';
     // 🏌️ the user's logo in the ring when this build has it (sean/logo.js, not in git); the course's icon until then, or without it
     const put = () => { const L = globalThis.__SEAN_LOGO, ic = document.getElementById('ld-icon'); if (!L || !L.src || !ic) return; const im = document.createElement('img'); im.alt = ''; im.src = L.src; ic.textContent = ''; ic.appendChild(im); ic.closest('.ld-ring').classList.add('logo'); };
@@ -731,7 +731,7 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
+    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>The old apartment</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
       <button class="mbtn" id="m-range">🏌️ Driving Range</button>
@@ -749,7 +749,7 @@
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
+    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>The old apartment</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>The model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the Leaderboard<small>Not set yet</small></button>
@@ -864,6 +864,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=372988b"></script>
+<script src="mini-golf.js?v=d0aad07"></script>
 </body>
 </html>
