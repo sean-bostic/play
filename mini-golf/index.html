@@ -432,6 +432,10 @@
   @keyframes lbtag { to { opacity: 0.6; } }
   @media (prefers-reduced-motion: reduce) { .lb-row.moved::after { animation: none; opacity: 0.6; } .lb-row .mv { animation: none; } }
   .lb-row.tap, .lb-grid td.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; } .lb-row.tap:active, .lb-grid td.tap:active { filter: brightness(1.35); }
+  #sheet-s1 { z-index: 9; background: rgba(0, 0, 0, 0.82); } #sheet-s1 .box.s1 { max-width: min(92vw, 52vh); min-width: 0; padding: 10px; background: #050a07; border-color: rgba(233, 207, 130, 0.45); overflow: hidden; }
+  #sheet-s1.wide .box.s1 { max-width: min(92vw, 130vh); } .s1-frame { position: relative; } #s1-video { display: block; width: 100%; max-width: 100%; object-fit: contain; max-height: calc(100vh - 110px); border-radius: 10px; background: #000; }
+  #s1-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; border: 2px solid #f1d27a; background: rgba(5, 10, 7, 0.7); color: #f1d27a; font-size: 34px; padding-left: 8px; cursor: pointer; }
+  #sheet-s1.playing #s1-play { display: none; } #sheet-s1 .row { justify-content: center; margin-top: 10px; }
   #sheet-lbcard { z-index: 8; } #sheet-lbcard .box { max-width: 560px; overflow-x: hidden; } #lbc-body table.sc { margin: 4px 0 8px; }
   #lbc-body .lbc-sum { color: inherit; font-size: 15px; margin: 2px 0 8px; } #lbc-body .lbc-none { font-style: italic; }
   #lbc-body h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; } #lbc-body .lbc-who { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; } #lbc-body .lbc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #lbc-body .lbc-tp { flex: none; font-size: 38px; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; } #lbc-body .lbc-tp.under { color: #ff4a4a; } #lbc-body .lbc-logo { width: 40px; height: 40px; object-fit: contain; flex: none; } #lbc-body table.sc { width: 100%; table-layout: fixed; } #lbc-body table.sc th:first-child { width: 17%; } #lbc-body table.sc td, #lbc-body table.sc th { padding-left: 0; padding-right: 0; }
@@ -504,6 +508,7 @@
   #kb-legend .kb-mouse { flex-basis: 100%; color: var(--ink); font-size: 13px; }
   @media (max-width: 760px) { .kb-k { height: 40px; } .kb-k i { display: none; } }
   #nm-input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 20px; font-weight: 700; padding: 0 14px; -webkit-user-select: text; user-select: text; }
+  .nm-mine { background: none; border: 0; color: var(--dim); font: inherit; font-size: 14px; text-decoration: underline; padding: 8px 0; cursor: pointer; } #sheet-name.welcome .nm-mine { order: 7; }
   .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
   #sheet-name { z-index: 7; }
   /* 🔢 the board's code (Copy, Send), Join a friend's board, and the new-board question */
@@ -512,6 +517,7 @@
   .lb-codeline { text-align: center; } .lb-codeline small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
   #lb-codetext { display: block; font-size: 38px; font-weight: 900; letter-spacing: 0.2em; color: #f5c451; line-height: 1.1; font-variant-numeric: tabular-nums; -webkit-user-select: text; user-select: text; }
   .lb-codebtns { display: flex; gap: 8px; flex: 1 1 220px; max-width: 340px; } .lb-codebtns .btn { flex: 1; min-height: 48px; font-size: 16px; }
+  .lb-move { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 14px 0 4px; text-align: center; } .lb-move small { flex-basis: 100%; color: var(--dim); font-size: 12.5px; }
   .lb-tip { flex-basis: 100%; text-align: center; margin: 0 !important; font-size: 12.5px !important; color: var(--dim); }
   .codein { flex: 1; min-width: 0; box-sizing: border-box; min-height: 54px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 22px !important; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 0 14px; -webkit-user-select: text; user-select: text; }
   .codein::placeholder { color: var(--dim); opacity: 0.6; }
@@ -788,6 +794,7 @@
     <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board Code</small><b id="lb-codetext"></b></div>
       <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📨 Invite</button></div>
       <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
+    <div class="lb-move"><small>📲 Play as you on your other phone or the Mac: copy here, paste there.</small><div class="lb-codebtns"><button class="btn" id="lb-me-copy">📲 Copy my player</button><button class="btn" id="lb-me-use">📥 Use my player here</button></div></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -802,6 +809,11 @@
   <div id="lbc-body"></div>
   <div class="row"><button class="btn go" id="lbc-close">Close</button></div>
 </div></section>
+<!-- 🏆 Season 1's trailer: once, for the people on Sean's 1st Board (src/core/season.js) -->
+<section id="sheet-s1" class="sheet" aria-label="Season 1 trailer"><div class="box s1">
+  <div class="s1-frame"><video id="s1-video" playsinline preload="metadata" controls></video><button id="s1-play" aria-label="Play the Season 1 trailer">▶</button></div>
+  <div class="row"><button class="btn go" id="s1-close">Let's play</button></div>
+</div></section>
 <!-- 🏆 your name on the leaderboard: asked the first time, changed in Settings -->
 <section id="sheet-keys" class="sheet" aria-label="The keys"><div class="box keys"><h2>⌨️ The Keys</h2><p>Tap anywhere, or press <b>?</b> or <b>Esc</b>, to close.</p><div id="kb-board"></div><div id="kb-legend"></div></div></section>
 <section id="sheet-name" class="sheet"><div class="box name">
@@ -810,6 +822,7 @@
   <p id="nm-sub">It's how your friends see your scores. You can change it later in Settings.</p>
   <input id="nm-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name on the leaderboard">
   <p id="nm-err" class="nm-err"></p>
+  <button type="button" id="nm-mine" class="nm-mine">📲 Already play on another phone? Use my player</button>
   <div class="row"><button class="btn" id="nm-skip">Not Now</button><button class="btn go" id="nm-ok">Save</button></div>
 </div></section>
 <!-- 🏆 no board yet and no home board (the lab page): asked, never made unasked -->
@@ -854,7 +867,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=7cc979f"></script>
+<script src="mini-golf.js?v=d833966"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
