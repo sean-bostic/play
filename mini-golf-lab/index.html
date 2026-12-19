@@ -77,6 +77,14 @@
   #top button small { font-size: 9px; color: var(--dim); margin-top: 2px; }
   #top button.on { background: rgba(143, 227, 107, 0.35); border-color: var(--green); }
   #top button.on small { color: var(--ink); }
+  /* 📻 the radio: a button with the others, and a small pill beside it that closes itself (src/main.js radioOpen) */
+  #b-radio.off { opacity: 0.55; }
+  #radio { position: fixed; display: none; align-items: center; gap: 2px; padding: 4px 6px 4px 12px; border-radius: 999px; z-index: 30; max-width: calc(100vw - 90px); }
+  #radio.open { display: flex; }
+  #radio #rd-name { font-size: 12px; font-weight: 700; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; margin-right: 4px; }
+  #radio button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: var(--ink); font-size: 17px; display: flex; align-items: center; justify-content: center; padding: 0; }
+  #radio button:active { background: rgba(255, 255, 255, 0.15); }
+  body.theater #radio, body.th-clean #radio { display: none !important; }
   body.mapping #bottom { display: none; }
 
   #bottom { position: fixed; left: calc(var(--sl) + 10px); right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
@@ -685,8 +693,11 @@
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
   <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
   <button id="b-keys" class="glass" aria-label="The keys" title="The keys (?)">⌨️<small>KEYS</small></button>
+  <button id="b-radio" class="glass hidden" aria-label="The radio">📻<small>RADIO</small></button>
   <button id="b-mull" class="glass hidden" data-s="banked" aria-disabled="true" aria-label="Mulligan: one free do-over this round, ready once you have hit a shot on this hole" title="Mulligan: one free do-over this round, ready once you have hit a shot on this hole"><svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="mg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.65" stop-color="#eef0ec"/><stop offset="1" stop-color="#b9beb5"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#mg)" stroke="#20251d" stroke-width="1.1"/><g fill="#b4b9ae"><circle cx="10" cy="8.6" r="0.95"/><circle cx="16" cy="6.4" r="0.95"/><circle cx="22" cy="8.6" r="0.95"/><circle cx="6.6" cy="13.4" r="0.9"/><circle cx="25.4" cy="13.4" r="0.9"/><circle cx="6.8" cy="19.6" r="0.9"/><circle cx="25.2" cy="19.6" r="0.9"/><circle cx="10.4" cy="24.4" r="0.95"/><circle cx="16" cy="26.2" r="0.95"/><circle cx="21.6" cy="24.4" r="0.95"/></g><text class="m" x="16" y="21.3" text-anchor="middle">M</text></svg><b class="badge lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 7.4V5.9a2.4 2.4 0 0 1 4.8 0v1.5" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="4.2" y="7.2" width="7.6" height="5.6" rx="1.2" fill="#fff"/><circle cx="8" cy="9.6" r="0.85" fill="#4a4f55"/><rect x="7.55" y="9.9" width="0.9" height="1.6" rx="0.3" fill="#4a4f55"/></svg></b><small>MULL</small></button>
 </nav>
+<!-- 📻 College Days' radio (src/main.js radioDraw; core/radio.js): the song, back to its start, play or pause, the next, mute -->
+<div id="radio" class="glass" role="group" aria-label="Radio"><span id="rd-name"></span><button id="rd-back" aria-label="From the start">⏮</button><button id="rd-play" aria-label="Pause">⏸</button><button id="rd-next" aria-label="Next song">⏭</button><button id="rd-mute" aria-label="Mute the radio">🔊</button></div>
 <div id="mull-ask" class="glass hidden" role="alertdialog" aria-label="Use your mulligan?"><span>Use your mulligan?</span><button id="ma-use">Use It</button><button id="ma-no">Cancel</button></div>
 <div id="bottom">
   <div id="club" class="glass">
@@ -875,6 +886,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=410b272"></script>
+<script src="mini-golf.js?v=a1c470b"></script>
 </body>
 </html>
