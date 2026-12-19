@@ -508,6 +508,7 @@
   #kb-legend .kb-mouse { flex-basis: 100%; color: var(--ink); font-size: 13px; }
   @media (max-width: 760px) { .kb-k { height: 40px; } .kb-k i { display: none; } }
   #nm-input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 20px; font-weight: 700; padding: 0 14px; -webkit-user-select: text; user-select: text; }
+  .nm-mine { background: none; border: 0; color: var(--dim); font: inherit; font-size: 14px; text-decoration: underline; padding: 8px 0; cursor: pointer; } #sheet-name.welcome .nm-mine { order: 7; }
   .nm-err { color: #ff9a8a !important; min-height: 1em; margin: 6px 0 0 !important; }
   #sheet-name { z-index: 7; }
   /* 🔢 the board's code (Copy, Send), Join a friend's board, and the new-board question */
@@ -516,6 +517,7 @@
   .lb-codeline { text-align: center; } .lb-codeline small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
   #lb-codetext { display: block; font-size: 38px; font-weight: 900; letter-spacing: 0.2em; color: #f5c451; line-height: 1.1; font-variant-numeric: tabular-nums; -webkit-user-select: text; user-select: text; }
   .lb-codebtns { display: flex; gap: 8px; flex: 1 1 220px; max-width: 340px; } .lb-codebtns .btn { flex: 1; min-height: 48px; font-size: 16px; }
+  .lb-move { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 14px 0 4px; text-align: center; } .lb-move small { flex-basis: 100%; color: var(--dim); font-size: 12.5px; }
   .lb-tip { flex-basis: 100%; text-align: center; margin: 0 !important; font-size: 12.5px !important; color: var(--dim); }
   .codein { flex: 1; min-width: 0; box-sizing: border-box; min-height: 54px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 22px !important; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 0 14px; -webkit-user-select: text; user-select: text; }
   .codein::placeholder { color: var(--dim); opacity: 0.6; }
@@ -794,6 +796,7 @@
     <div id="lb-code" class="lb-code hidden"><div class="lb-codeline"><small>Board Code</small><b id="lb-codetext"></b></div>
       <div class="lb-codebtns"><button class="btn" id="lb-copy">📋 Copy</button><button class="btn go" id="lb-send">📨 Invite</button></div>
       <p class="lb-tip">Tip: add this page to your Home Screen to keep your board.</p></div>
+    <div class="lb-move"><small>📲 Play as you on your other phone or the Mac: copy here, paste there.</small><div class="lb-codebtns"><button class="btn" id="lb-me-copy">📲 Copy my player</button><button class="btn" id="lb-me-use">📥 Use my player here</button></div></div>
   </div>
   <!-- 🎬 theater: the last shot and the great ones (a hole in one, an eagle, a chip-in, a long putt); a tap plays one back -->
   <div class="pane hidden" data-pane="theater">
@@ -821,6 +824,7 @@
   <p id="nm-sub">It's how your friends see your scores. You can change it later in Settings.</p>
   <input id="nm-input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name on the leaderboard">
   <p id="nm-err" class="nm-err"></p>
+  <button type="button" id="nm-mine" class="nm-mine">📲 Already play on another phone? Use my player</button>
   <div class="row"><button class="btn" id="nm-skip">Not Now</button><button class="btn go" id="nm-ok">Save</button></div>
 </div></section>
 <!-- 🏆 no board yet and no home board (the lab page): asked, never made unasked -->
@@ -865,6 +869,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=8c0dedb"></script>
+<script src="mini-golf.js?v=7c18d42"></script>
 </body>
 </html>
