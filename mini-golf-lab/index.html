@@ -246,6 +246,8 @@
   table.sc th, table.sc td { border: 1px solid var(--line); padding: 5px 2px; text-align: center; min-width: 26px; }
   table.sc th { color: var(--dim); font-weight: 600; } table.sc td.t { font-weight: 800; }
   table.sc td.cur { outline: 2px solid var(--yellow); outline-offset: -2px; }
+  /* 🎓 eighteen holes: 9 + Out + Tot to a row, so the columns share the width (the Tot column ran off a phone, the user 2026-12-19) */
+  table.sc.two { table-layout: fixed; font-size: 12px; } table.sc.two th, table.sc.two td { min-width: 0; padding: 5px 0; } table.sc.two tr > th:first-child { width: 13%; text-align: left; padding-left: 4px; } table.sc.two tr > *:nth-last-child(-n+2) { width: 9%; }
   .u2 { color: #9ad8ff; } .u1 { color: #7ff09a; font-weight: 700; } .o1 { color: #ffd08a; } .o2 { color: #ff9a8a; }
   .row { display: flex; gap: 8px; margin-top: 12px; } .row .btn { flex: 1; }
   .btn { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); font-weight: 700; font-size: 14px; }
@@ -873,6 +875,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=cffbd71"></script>
+<script src="mini-golf.js?v=c5e331d"></script>
 </body>
 </html>
