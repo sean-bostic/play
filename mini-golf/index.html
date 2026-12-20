@@ -101,10 +101,10 @@
   #shape .ttl { font-size: 9px; letter-spacing: 0.08em; min-height: 0; }
   #shape-btn { font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 9px; padding: 0 6px; min-height: 30px; width: 100%; }
   #shape-btn b { color: var(--ink); }
-  body.range #b-read { display: none; }
+  body.range:not(.pgreen) #b-read { display: none; }
   /* READ's key: the slope tint (on the green) and what the lines and dots are */
   #topo-key { position: fixed; left: calc(var(--sl) + 10px); top: 42%; transform: translateY(-50%); padding: 5px 9px 6px; border-radius: 12px; font-size: 11px; line-height: 1.3; pointer-events: none; display: none; color: var(--ink); }
-  body.reading:not(.range) #topo-key { display: block; }
+  body.reading:not(.range) #topo-key, body.reading.pgreen #topo-key { display: block; }
   #topo-key .bar { width: 132px; height: 7px; border-radius: 4px; margin: 3px 0 1px; background: linear-gradient(90deg, rgba(38,191,217,.15) 0%, #26bfd9 20%, #4dd95a 40%, #ffe633 60%, #ff8c1a 80%, #f2261f 100%); }
   #topo-key .n { display: flex; justify-content: space-between; width: 132px; color: var(--dim); font-variant-numeric: tabular-nums; }
   body.mapping #topo-key { display: none; }
@@ -112,6 +112,20 @@
   #card .ro .rh { grid-column: 1 / -1; color: var(--yellow); font-weight: 700; }
   #card .ro b { text-align: right; }
   .menu { max-width: 420px !important; overflow-x: hidden !important; }
+  /* 🎯 practice (2026-12-20): the chooser's two cards, and the bar that is up the whole time you practise */
+  .pcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mbtn.pcard { min-height: 168px; text-align: center; font-size: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .mbtn.pcard .pi { font-size: 52px; line-height: 1.15; } .mbtn.pcard small { font-size: 12.5px; } .mbtn.pcard.on { border-color: var(--green); background: rgba(143, 227, 107, 0.2); }
+  #pr-sub { margin: 0; color: var(--dim); font-size: 14px; } #pr-play { min-height: 60px; font-size: 19px; }
+  @media (orientation: landscape) and (max-height: 500px) { .mbtn.pcard { min-height: 116px; } .mbtn.pcard .pi { font-size: 38px; } #pr-play { min-height: 50px; } }
+  #pbar { position: fixed; left: calc(var(--sl) + 10px); top: calc(var(--st) + 46px); display: none; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 3; pointer-events: none; } #pbar button { pointer-events: auto; } /* (only its buttons take a touch: the gaps between them are the picture's) */
+  body.range #pbar { display: flex; } #pbar .prow { display: flex; gap: 6px; } #pbar .pg { display: none; } body.pgreen #pbar .pg { display: flex; }
+  #pbar button { min-height: 38px; min-width: 38px; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(12, 22, 14, 0.62); color: var(--ink); font-weight: 700; font-size: 13px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  #pbar button.go { background: rgba(143, 227, 107, 0.9); color: #10200b; border-color: #d9ffc6; } #pbar button.on { background: rgba(143, 227, 107, 0.35); border-color: var(--green); }
+  #pbar button:active { filter: brightness(1.25); } #p-cups button { font-size: 16px; padding: 4px 0; }
+  body.theater #pbar, body.mapping #pbar, body.lesson #pbar, body:has(#sheet-card.end.open) #pbar { opacity: 0 !important; } :is(body.theater, body.mapping, body.lesson, body:has(#sheet-card.end.open)) #pbar button { pointer-events: none !important; }
+  body.busy #pbar .pg { opacity: 0.45; } body.busy #pbar .pg button { pointer-events: none; }
+  @media (orientation: portrait) { body.range #hint { top: calc(var(--st) + 92px); } body.pgreen #hint { top: calc(var(--st) + 180px); } } /* (held upright the bar is where the hint was: it goes under it) */
+  @media (orientation: landscape) and (max-height: 500px) { #pbar { top: calc(var(--st) + 40px); gap: 5px; flex-direction: row; flex-wrap: wrap; max-width: 540px; } #pbar button { min-height: 36px; min-width: 36px; font-size: 12.5px; } } /* (on its side: the round and the cups on one line, the lengths under them, clear of READ's key) */
   .menu .pane, .mbig { display: flex; flex-direction: column; gap: 10px; } .menu .pane.hidden { display: none; }
   .mbig .mbtn { min-height: 64px; font-size: 19px; }
   #sheet-nudge { z-index: 9; } #sheet-nudge .box.nudge { max-width: 480px; background: #18201a; text-align: center; }
@@ -715,6 +729,12 @@
 <!-- 📺 the live leaderboard after a hole, as on TV (src/view/ticker.js) -->
 <div id="lbtv" class="hidden" role="status" aria-live="polite"></div>
 <div id="h2h-wait" class="hidden"><b id="h2h-wait-t"></b><span id="h2h-wait-s"></span></div>
+<!-- 🎯 always up while practising (core/menu.js PRACTICE_BAR): a round in one tap, or the other practice; on the putting green the cups and the putt's length too -->
+<div id="pbar" aria-label="Practice">
+  <div class="prow"><button id="p-play" class="go">⛳ Play a Round</button><button id="p-switch">🎯 Switch Practice</button></div>
+  <div class="prow pg" id="p-cups" role="group" aria-label="Cup"><button data-k="0">1</button><button data-k="1">2</button><button data-k="2">3</button><button data-k="3">4</button><button data-k="4">5</button></div>
+  <div class="prow pg" id="p-dist" role="group" aria-label="How long a putt"><button data-d="short">Short</button><button data-d="medium">Medium</button><button data-d="long">Long</button><button id="p-again" aria-label="The same putt again">↺</button></div>
+</div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>A line every 2 cm up · Dots roll downhill</div>
 <div id="keys"><b>?</b> All the keys</div>
 <section id="sheet-card" class="sheet"><div class="box">
@@ -738,7 +758,7 @@
     <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
-      <button class="mbtn" id="m-range">🏌️ Driving Range</button>
+      <button class="mbtn" id="m-practice">🎯 Practice<small>Driving Range · Putting Green</small></button>
       <button class="mbtn" id="m-board">🏆 Leaderboard<small>Everyone's best round · Invite friends</small></button>
       <button class="mbtn" id="m-settings">⚙️ Settings<small>Golfer · Name · Sound · A lesson</small></button>
       <button class="mbtn" id="m-multi">👥 Multiplayer<small>Head-to-head · A round with a friend, live</small></button>
@@ -749,6 +769,16 @@
     </div>
     <div id="m-holes" class="holes hidden"></div>
     <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New Round</button><button class="mbtn" id="m-close">✕ Close</button></div>
+  </div>
+  <!-- 🎯 practice (2026-12-20): pick one of two (core/menu.js PRACTICE); neither is a round, nothing is scored or posted -->
+  <div class="pane hidden" data-pane="practice">
+    <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>🎯 Practice</h2></div>
+    <p id="pr-sub">Pick one. Nothing here counts.</p>
+    <div class="pcards">
+      <button class="mbtn pcard" id="m-range"><span class="pi">🏌️</span>Driving Range<small>One flat field · Every club's numbers</small></button>
+      <button class="mbtn pcard" id="m-putt"><span class="pi">⛳</span>Putting Green<small>Five cups · Real breaks</small></button>
+    </div>
+    <button class="mbtn go" id="pr-play">⛳ Play a Round</button>
   </div>
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
@@ -873,7 +903,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=80a64df"></script>
+<script src="mini-golf.js?v=a91c517"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
