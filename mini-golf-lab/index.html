@@ -572,6 +572,7 @@
   #mp-code { flex: 1; min-width: 0; box-sizing: border-box; min-height: 54px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.35); color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; padding: 0 14px; -webkit-user-select: text; user-select: text; }
   .mp-codebox { text-align: center; padding: 6px 0 2px; } .mp-codebox small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
   #mp-codetext { display: block; font-size: 46px; font-weight: 900; letter-spacing: 0.22em; color: #f5c451; line-height: 1.1; }
+  #mp-course { text-align: center; font-weight: 800; color: var(--ink); }
   #mp-players .lb-row { grid-template-columns: 14px 1fr auto; } #mp-players .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #10200b; }
   #mp-room .mbtn:disabled { opacity: 0.45; } #mp-room.hidden, #mp-start.hidden { display: none; }
   #h2h { position: fixed; right: calc(var(--sr) + 10px); top: calc(var(--st) + 64px); min-width: 150px; font-size: 13px; line-height: 1.35; pointer-events: none; font-variant-numeric: tabular-nums; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6); }
@@ -804,6 +805,7 @@
       </div>
       <div id="mp-room" class="mbig hidden">
         <div class="mp-codebox"><small id="mp-codelabel">Room Code</small><b id="mp-codetext"></b></div>
+        <p id="mp-course" class="mp-what"></p>
         <button class="mbtn" id="mp-invite">📨 Invite<small>Send the link to a friend</small></button>
         <div id="mp-players" class="lb-rows small"></div>
         <button class="mbtn go" id="mp-go">▶ Start the Match</button>
@@ -901,6 +903,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=6f417a5"></script>
+<script src="mini-golf.js?v=2b3f84c"></script>
 </body>
 </html>
