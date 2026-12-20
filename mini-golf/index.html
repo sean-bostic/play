@@ -121,7 +121,7 @@
   body.range #pbar { display: flex; } #pbar .prow { display: flex; gap: 6px; } #pbar .pg { display: none; } body.pgreen #pbar .pg { display: flex; }
   #pbar button { min-height: 38px; min-width: 38px; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(12, 22, 14, 0.62); color: var(--ink); font-weight: 700; font-size: 13px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   #pbar button.go { background: rgba(143, 227, 107, 0.9); color: #10200b; border-color: #d9ffc6; } #pbar button.on { background: rgba(143, 227, 107, 0.35); border-color: var(--green); }
-  #pbar button:active { filter: brightness(1.25); } #p-cups button { font-size: 16px; padding: 4px 0; }
+  #pbar button:active { filter: brightness(1.25); } #p-cups button { font-size: 16px; padding: 4px 0; } #p-dist button { padding: 4px 8px; } #p-dist i { width: 2px; } #p-dist [data-s].on { background: rgba(143, 227, 107, 0.9); color: #10200b; border-color: #d9ffc6; } /* (🏌️ Putt | Chip, then the length) */
   body.theater #pbar, body.mapping #pbar, body.lesson #pbar, body:has(#sheet-card.end.open) #pbar { opacity: 0 !important; } :is(body.theater, body.mapping, body.lesson, body:has(#sheet-card.end.open)) #pbar button { pointer-events: none !important; }
   body.busy #pbar .pg { opacity: 0.45; } body.busy #pbar .pg button { pointer-events: none; }
   @media (orientation: portrait) { body.range #hint { top: calc(var(--st) + 92px); } body.pgreen #hint { top: calc(var(--st) + 180px); } } /* (held upright the bar is where the hint was: it goes under it) */
@@ -732,8 +732,8 @@
 <!-- 🎯 always up while practising (core/menu.js PRACTICE_BAR): a round in one tap, or the other practice; on the putting green the cups and the putt's length too -->
 <div id="pbar" aria-label="Practice">
   <div class="prow"><button id="p-play" class="go">⛳ Play a Round</button><button id="p-switch">🎯 Switch Practice</button></div>
-  <div class="prow pg" id="p-cups" role="group" aria-label="Cup"><button data-k="0">1</button><button data-k="1">2</button><button data-k="2">3</button><button data-k="3">4</button><button data-k="4">5</button></div>
-  <div class="prow pg" id="p-dist" role="group" aria-label="How long a putt"><button data-d="short">Short</button><button data-d="medium">Medium</button><button data-d="long">Long</button><button id="p-again" aria-label="The same putt again">↺</button></div>
+  <div class="prow pg" id="p-cups" role="group" aria-label="Cup"><button data-k="0">1</button><button data-k="1">2</button><button data-k="2">3</button><button data-k="3">4</button><button data-k="4">5</button><button id="p-again" aria-label="The same shot again">↺</button></div>
+  <div class="prow pg" id="p-dist" role="group" aria-label="Putt or chip, and how long"><button data-s="putt" class="on">Putt</button><button data-s="chip">Chip</button><i></i><button data-d="short">Short</button><button data-d="medium">Medium</button><button data-d="long">Long</button></div>
 </div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>A line every 2 cm up · Dots roll downhill</div>
 <div id="keys"><b>?</b> All the keys</div>
@@ -903,7 +903,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=a91c517"></script>
+<script src="mini-golf.js?v=5419bb1"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
