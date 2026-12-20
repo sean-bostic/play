@@ -184,10 +184,18 @@
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
   /* 🎬 the theater: the small row beside Holes, its list, and a replay's words over the picture */
-  .mfolds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mfolds .fold { min-width: 0; padding: 6px 10px; } .mfolds .fold small { display: block; margin: 1px 0 0; }
+  .mfolds { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; } #m-fly.hidden { display: none; } #m-fly .mbtn small { display: block; } .mfolds .fold { min-width: 0; padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mfolds .fold small { display: block; margin: 1px 0 0; overflow: hidden; text-overflow: ellipsis; } /* (🚁 three across since the flyover: one line each, so the menu is no taller) */
   .holes.one { grid-template-columns: 1fr !important; } .holes button.great { border-color: #fff1a8; background: rgba(246, 210, 58, 0.16); }
   #theater { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 4; }
   body.theater #theater { display: block; }
+  /* 🚁 the flyover: nothing over the picture but the hole's caption and the ✕ (any tap or key ends it too) */
+  #fly { display: none; position: relative; z-index: 6; } body.flyover #fly { display: block; }
+  body.flyover > *:not(#view):not(#fly):not(.sheet):not(#loading):not(script) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: none !important; }
+  #fly-cap { position: fixed; left: calc(env(safe-area-inset-left, 0px) + 18px); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); display: flex; flex-direction: column; gap: 2px; padding: 10px 16px 11px; border-left: 4px solid var(--green, #7bd389); background: linear-gradient(90deg, rgba(8,14,10,0.78), rgba(8,14,10,0.35)); color: #fff; border-radius: 4px 12px 12px 4px; opacity: 0; pointer-events: none; max-width: calc(100vw - 110px); text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+  #fly-num { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green, #7bd389); }
+  #fly-name { font-size: 24px; font-weight: 800; line-height: 1.1; }
+  #fly-par { font-size: 14px; opacity: 0.85; }
+  #fly-x { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); right: calc(env(safe-area-inset-right, 0px) + 14px); width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.45); color: #fff; font-size: 20px; line-height: 1; }
   body.theater #bottom, body.theater #arc, body.theater #hint, body.theater #top, body.theater #card, body.theater #toast, body.theater #topo-key, body.theater #keys { opacity: 0 !important; pointer-events: none !important; }
   #th-title { position: absolute; left: calc(var(--sl) + 4.5vw); top: calc(var(--st) + 33vh); transform-origin: 0 50%; transform: rotate(-15deg); white-space: nowrap; font-weight: 900; font-size: clamp(26px, 15vmin, 84px); line-height: 1; letter-spacing: 0.01em; color: #ffd84a; opacity: 0; border-bottom: 0.09em solid #ffd84a; margin-top: -0.6em; /* a stamp in the top left corner, on a slant: core/theater.js TITLE */
               text-shadow: 0 3px 0 #5a3d00, 0 0 26px rgba(0, 0, 0, 0.9), 0 0 4px #000, 0 0 2px #000; -webkit-text-stroke: 0.035em #2a1a00; paint-order: stroke fill; font-style: italic; padding: 0 0.12em 0.04em 0; }
@@ -760,7 +768,10 @@
     <div class="mfolds">
       <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
       <button class="mbtn fold" id="m-theater-row">🎬 Theater<small>Replays</small></button>
+      <button class="mbtn fold" id="m-fly-row" aria-expanded="false" aria-controls="m-fly">🚁 Flyover<small>Fly the holes</small></button>
     </div>
+    <!-- 🚁 the flyover (src/core/flyover.js): over the whole course hole by hole, or the hole you're on; opens in place, like Holes, so the menu is no taller -->
+    <div id="m-fly" class="mrow hidden"><button class="mbtn" id="m-fly-all">🚁 Whole Course<small>Hole 1 to the last</small></button><button class="mbtn" id="m-fly-hole">🚁 This Hole<small>The one you're on</small></button></div>
     <div id="m-holes" class="holes hidden"></div>
     <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New Round</button><button class="mbtn" id="m-close">✕ Close</button></div>
   </div>
@@ -866,6 +877,8 @@
 <!-- 🔴 the broadcast's red ring round the ball in a replay's Blimp view (src/main.js blimpRing): over the picture, never in the way of a tap -->
 <div id="bring" aria-hidden="true"></div>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
+<!-- 🚁 the flyover's caption and its ✕ (src/main.js openFlyover) -->
+<div id="fly" aria-live="polite"><div id="fly-cap"><b id="fly-num"></b><span id="fly-name"></span><small id="fly-par"></small></div><button id="fly-x" aria-label="End the flyover">✕</button></div>
 <div id="theater">
   <div id="th-title"></div>
   <div id="th-line" class="glass"></div>
@@ -888,6 +901,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=c537276"></script>
+<script src="mini-golf.js?v=58bcd8d"></script>
 </body>
 </html>
