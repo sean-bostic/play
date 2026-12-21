@@ -77,6 +77,16 @@
   #top button small { font-size: 9px; color: var(--dim); margin-top: 2px; }
   #top button.on { background: rgba(143, 227, 107, 0.35); border-color: var(--green); }
   #top button.on small { color: var(--ink); }
+  /* 📻 the radio: a button with the others, and a small pill beside it that closes itself (src/main.js radioOpen) */
+  #b-radio.off { opacity: 0.55; } #b-radio.waiting { opacity: 1; } #b-radio { position: relative; overflow: visible; }
+  #b-radio .pp { display: none; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-24deg); white-space: nowrap; text-align: center; font: 900 10px/0.95 system-ui, sans-serif; letter-spacing: 0.02em; color: #ff3b3b; -webkit-text-stroke: 0.4px #3a0000; text-shadow: 0 0 2px #000, 0 1px 2px rgba(0,0,0,0.9); pointer-events: none; } /* (diagonal across the radio, no background: the user, 2026-12-19) */
+  #b-radio.waiting .pp { display: block; } body.practicing #b-radio, body.practicing #radio { display: none !important; } /* (📻 College Days' radio: not in practice, the user 2026-12-20) */
+  #radio { position: fixed; display: none; align-items: center; gap: 2px; padding: 4px 6px 4px 12px; border-radius: 999px; z-index: 30; max-width: calc(100vw - 90px); }
+  #radio.open { display: flex; }
+  #radio #rd-name { font-size: 12px; font-weight: 700; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; margin-right: 4px; }
+  #radio button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: var(--ink); font-size: 17px; display: flex; align-items: center; justify-content: center; padding: 0; }
+  #radio button:active { background: rgba(255, 255, 255, 0.15); }
+  body.theater #radio, body.th-clean #radio { display: none !important; }
   body.mapping #bottom { display: none; }
 
   #bottom { position: fixed; left: calc(var(--sl) + 10px); right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
@@ -177,21 +187,34 @@
   .seg.cards img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7) brightness(0.68); transition: filter 0.25s ease; }
   .seg.cards button::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 9, 4, 0.9) 0%, rgba(10, 9, 4, 0.62) 30%, rgba(10, 9, 4, 0.12) 58%, rgba(10, 9, 4, 0) 72%); }
   .seg.cards .cn { display: block; font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 16px; line-height: 1.1; letter-spacing: 0.13em; text-transform: uppercase; color: #f1cf6b;
-                   background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); white-space: nowrap; }
+                   background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); white-space: normal; word-break: keep-all; overflow-wrap: normal; max-width: 100%; }
+  /* (a phone: three cards abreast, so a name too wide for its card goes on two lines, LIVING / ROOM, and is a size smaller: the user, 2026-12-21, LIVING ROOM and COLLEGE DAYS were cut off) */
+  @media (max-width: 599px) { .seg.cards .cn { font-size: clamp(11px, 3.5vw, 15px); letter-spacing: 0.05em; } .seg.cards button { min-height: 84px; } }
   .seg.cards small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(246, 238, 214, 0.8); font-size: 11px; font-weight: 600; margin-top: 3px; letter-spacing: 0.02em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
   .seg.cards button.on { background: #10160e; color: #f6f1e0; border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b, 0 0 20px rgba(241, 207, 107, 0.5), 0 6px 18px rgba(0, 0, 0, 0.38); }
   .seg.cards button.on img { filter: none; } .seg.cards button.on small { color: rgba(255, 246, 220, 0.92); }
   .seg.cards button.on::before { content: '✓'; position: absolute; top: 7px; left: 7px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #f1cf6b; color: #2a2000; font-size: 13px; font-weight: 900; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
-  @media (max-width: 360px) { .seg.cards .cn { font-size: 14px; letter-spacing: 0.09em; } .seg.cards small { display: none; } }
+  @media (max-width: 360px) { .seg.cards .cn { font-size: 11px; letter-spacing: 0.04em; } .seg.cards small { display: none; } }
   @media (orientation: landscape) and (max-height: 500px) { .seg.cards button { aspect-ratio: auto; height: 92px; } }
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
 
   /* 🎬 the theater: the small row beside Holes, its list, and a replay's words over the picture */
-  .mfolds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mfolds .fold { min-width: 0; padding: 6px 10px; } .mfolds .fold small { display: block; margin: 1px 0 0; }
+  .mfolds { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 8px; } .mfolds .fold { font-size: 14px; } /* (four across since 📰 What's New: Holes, Theater, Flyover, What's New on one row, so New Round is never pushed off a small phone, 2026-12-20) */ #m-fly.hidden { display: none; } #m-fly .mbtn small { display: block; } .mfolds .fold { min-width: 0; padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mfolds .fold small { display: block; margin: 1px 0 0; overflow: hidden; text-overflow: ellipsis; } /* (🚁 three across since the flyover: one line each, so the menu is no taller) */
+  /* (📰 the real game's What's New styles its row three across (.mfolds.wn3, src/view/whatsnew.js); the lab's row has four,
+     🚁 Flyover too: four across here, so none wraps to a second row and New Round stays on a small phone, 2026-12-20) */
+  #sheet-menu .mfolds.wn3 { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 6px; } #sheet-menu .mfolds.wn3 .fold { font-size: clamp(12px, 3.3vw, 15px); padding: 6px 2px; }
   .holes.one { grid-template-columns: 1fr !important; } .holes button.great { border-color: #fff1a8; background: rgba(246, 210, 58, 0.16); }
   #theater { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 4; }
   body.theater #theater { display: block; }
+  /* 🚁 the flyover: nothing over the picture but the hole's caption and the ✕ (any tap or key ends it too) */
+  #fly { display: none; position: relative; z-index: 6; } body.flyover #fly { display: block; }
+  body.flyover > *:not(#view):not(#fly):not(.sheet):not(#loading):not(script) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: none !important; }
+  #fly-cap { position: fixed; left: calc(env(safe-area-inset-left, 0px) + 18px); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); display: flex; flex-direction: column; gap: 2px; padding: 10px 16px 11px; border-left: 4px solid var(--green, #7bd389); background: linear-gradient(90deg, rgba(8,14,10,0.78), rgba(8,14,10,0.35)); color: #fff; border-radius: 4px 12px 12px 4px; opacity: 0; pointer-events: none; max-width: calc(100vw - 110px); text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+  #fly-num { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green, #7bd389); }
+  #fly-name { font-size: 24px; font-weight: 800; line-height: 1.1; }
+  #fly-par { font-size: 14px; opacity: 0.85; }
+  #fly-x { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); right: calc(env(safe-area-inset-right, 0px) + 14px); width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.45); color: #fff; font-size: 20px; line-height: 1; }
   body.theater #bottom, body.theater #arc, body.theater #hint, body.theater #top, body.theater #card, body.theater #toast, body.theater #topo-key, body.theater #keys { opacity: 0 !important; pointer-events: none !important; }
   #th-title { position: absolute; left: calc(var(--sl) + 4.5vw); top: calc(var(--st) + 33vh); transform-origin: 0 50%; transform: rotate(-15deg); white-space: nowrap; font-weight: 900; font-size: clamp(26px, 15vmin, 84px); line-height: 1; letter-spacing: 0.01em; color: #ffd84a; opacity: 0; border-bottom: 0.09em solid #ffd84a; margin-top: -0.6em; /* a stamp in the top left corner, on a slant: core/theater.js TITLE */
               text-shadow: 0 3px 0 #5a3d00, 0 0 26px rgba(0, 0, 0, 0.9), 0 0 4px #000, 0 0 2px #000; -webkit-text-stroke: 0.035em #2a1a00; paint-order: stroke fill; font-style: italic; padding: 0 0.12em 0.04em 0; }
@@ -260,6 +283,8 @@
   table.sc th, table.sc td { border: 1px solid var(--line); padding: 5px 2px; text-align: center; min-width: 26px; }
   table.sc th { color: var(--dim); font-weight: 600; } table.sc td.t { font-weight: 800; }
   table.sc td.cur { outline: 2px solid var(--yellow); outline-offset: -2px; }
+  /* 🎓 eighteen holes: 9 + Out + Tot to a row, so the columns share the width (the Tot column ran off a phone, the user 2026-12-19) */
+  table.sc.two { table-layout: fixed; font-size: 12px; } table.sc.two th, table.sc.two td { min-width: 0; padding: 5px 0; } table.sc.two tr > th:first-child { width: 13%; text-align: left; padding-left: 4px; } table.sc.two tr > *:nth-last-child(-n+2) { width: 9%; }
   .u2 { color: #9ad8ff; } .u1 { color: #7ff09a; font-weight: 700; } .o1 { color: #ffd08a; } .o2 { color: #ff9a8a; }
   .row { display: flex; gap: 8px; margin-top: 12px; } .row .btn { flex: 1; }
   .btn { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); font-weight: 700; font-size: 14px; }
@@ -463,10 +488,10 @@
   .lb-tabs button img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6) brightness(0.55); transition: filter 0.2s ease; }
   .lb-tabs button .duo { position: absolute; inset: 0; z-index: -2; display: flex; } .lb-tabs button .duo img { position: static; flex: 1 1 0; min-width: 0; }
   .lb-tabs button::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(10, 9, 4, 0.45); }
-  .lb-tabs .cn { font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, serif; font-weight: 700; font-size: 12px; line-height: 1.08; letter-spacing: 0.06em; text-transform: uppercase; white-space: normal; text-align: center; max-width: 100%;
+  .lb-tabs .cn { font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, serif; font-weight: 700; font-size: clamp(9.5px, 2.75vw, 12.5px); line-height: 1.08; letter-spacing: 0.01em; text-transform: uppercase; white-space: normal; overflow-wrap: normal; word-break: keep-all; text-align: center; max-width: 100%;
     background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #f1cf6b; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); }
   .lb-tabs button.on { background: #10160e; border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b, 0 0 16px rgba(241, 207, 107, 0.45); } .lb-tabs button.on img { filter: none; }
-  @media (min-width: 420px) { .lb-tabs .cn { font-size: 14px; } }
+  @media (min-width: 600px) { .lb-tabs .cn { font-size: 14px; letter-spacing: 0.04em; } } /* (a phone: the clamp above, so BASEMENT and COLLEGE fit a tab of four, the user 2026-12-21) */
   .lb-grid { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-variant-numeric: tabular-nums; }
   .lb-grid th { font-size: 12px; color: var(--dim); font-weight: 700; text-align: center; padding: 0 6px 2px; white-space: nowrap; } .lb-grid th.nm { text-align: left; }
   .lb-grid td { background: rgba(255,255,255,0.05); padding: 8px 6px; text-align: center; font-weight: 800; font-size: 17px; } .lb-grid td:first-child { border-radius: 12px 0 0 12px; } .lb-grid td:last-child { border-radius: 0 12px 12px 0; }
@@ -559,7 +584,7 @@
   body.intro #skipi { opacity: 0.85; } body.theater #skipi, body:has(.sheet.open) #skipi { display: none; }
   #hint { z-index: 8; }
   #menu-sub.joined { color: var(--yellow) !important; font-weight: 700; }
-  body.novice #shape, body.novice #b-read { display: none; }
+  /* (👋 the shot shaper, the strike dot and READ are there from a newcomer's very first shot: the user, 2026-12-21, "let's show them"; they used to wait for the first hole holed) */
   /* 👥 head-to-head (src/online.js, src/core/h2h.js): the lobby in Menu, Multiplayer; the live strip; the wait; the ghosts' names */
   .mp-what { font-size: 13.5px; color: var(--dim); line-height: 1.4; margin: 0 !important; }
   .mp-join { display: flex; gap: 8px; } .mp-join .btn { flex: 0 0 auto; min-width: 92px; margin: 0; }
@@ -669,7 +694,7 @@
   // ?course=, else the saved course, else the Basement; a match invite is the Basement). The lab's web page keeps its
   // saves under 'lab:' (src/lab.js), so it looks there. test/loading.test.mjs keeps the icons and names the same as COURSES.
   (() => {
-    const C = { basement: 'Basement', living: 'Living Room' } /* (no course emojis, the user 2026-12-16: the ring keeps ⛳ until the logo is in) */, A = { livingroom: 'living', 'living-room': 'living', living_room: 'living' };
+    const C = { basement: 'Basement', living: 'Living Room', college: 'College Days' } /* (no course emojis, the user 2026-12-16: the ring keeps ⛳ until the logo is in) */, A = { livingroom: 'living', 'living-room': 'living', living_room: 'living', 'college-days': 'college', collegedays: 'college', college_days: 'college' };
     const id = (v) => { v = String(v || '').toLowerCase(); return C[v] ? v : A[v] || null; };
     let c = null, go = false;
     try {
@@ -679,7 +704,7 @@
     } catch (e) { /* storage blocked: the Basement */ }
     const name = C[c] || C.basement;
     document.getElementById('ld-icon').textContent = '⛳';
-    document.getElementById('ld-name').textContent = `Loading the ${name}…`;
+    document.getElementById('ld-name').textContent = `Loading ${c === 'college' ? '' : 'the '}${name}…`;
     if (go) document.getElementById('ld-sub').textContent = 'Straight to the tee';
     // 🏌️ the user's logo in the ring when this build has it (sean/logo.js, not in git); the course's icon until then, or without it
     const put = () => { const L = globalThis.__SEAN_LOGO, ic = document.getElementById('ld-icon'); if (!L || !L.src || !ic) return; const im = document.createElement('img'); im.alt = ''; im.src = L.src; ic.textContent = ''; ic.appendChild(im); ic.closest('.ld-ring').classList.add('logo'); };
@@ -698,8 +723,11 @@
   <button id="b-map" class="glass" aria-label="Hole map">🗺️<small>MAP</small></button>
   <button id="b-read" class="glass" aria-label="Read the ground">👁️<small>READ</small></button>
   <button id="b-keys" class="glass" aria-label="The keys" title="The keys (?)">⌨️<small>KEYS</small></button>
+  <button id="b-radio" class="glass hidden" aria-label="The radio">📻<small>RADIO</small><b class="pp">PRESS<br>PLAY</b></button>
   <button id="b-mull" class="glass hidden" data-s="banked" aria-disabled="true" aria-label="Mulligan: one free do-over this round, ready once you have hit a shot on this hole" title="Mulligan: one free do-over this round, ready once you have hit a shot on this hole"><svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="mg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.65" stop-color="#eef0ec"/><stop offset="1" stop-color="#b9beb5"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#mg)" stroke="#20251d" stroke-width="1.1"/><g fill="#b4b9ae"><circle cx="10" cy="8.6" r="0.95"/><circle cx="16" cy="6.4" r="0.95"/><circle cx="22" cy="8.6" r="0.95"/><circle cx="6.6" cy="13.4" r="0.9"/><circle cx="25.4" cy="13.4" r="0.9"/><circle cx="6.8" cy="19.6" r="0.9"/><circle cx="25.2" cy="19.6" r="0.9"/><circle cx="10.4" cy="24.4" r="0.95"/><circle cx="16" cy="26.2" r="0.95"/><circle cx="21.6" cy="24.4" r="0.95"/></g><text class="m" x="16" y="21.3" text-anchor="middle">M</text></svg><b class="badge lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 7.4V5.9a2.4 2.4 0 0 1 4.8 0v1.5" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="4.2" y="7.2" width="7.6" height="5.6" rx="1.2" fill="#fff"/><circle cx="8" cy="9.6" r="0.85" fill="#4a4f55"/><rect x="7.55" y="9.9" width="0.9" height="1.6" rx="0.3" fill="#4a4f55"/></svg></b><small>MULL</small></button>
 </nav>
+<!-- 📻 College Days' radio (src/main.js radioDraw; core/radio.js): the song, back to its start, play or pause, the next, mute -->
+<div id="radio" class="glass" role="group" aria-label="Radio"><span id="rd-name"></span><button id="rd-back" aria-label="From the start"></button><button id="rd-play" aria-label="Pause"></button><button id="rd-next" aria-label="Next song"></button><button id="rd-mute" aria-label="Mute the radio"></button></div>
 <div id="mull-ask" class="glass hidden" role="alertdialog" aria-label="Use your mulligan?"><span>Use your mulligan?</span><button id="ma-use">Use It</button><button id="ma-no">Cancel</button></div>
 <div id="bottom">
   <div id="club" class="glass">
@@ -755,7 +783,7 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
+    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>By the tree</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>Eighteen holes</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
       <button class="mbtn" id="m-practice">🎯 Practice<small>Driving Range · Putting Green</small></button>
@@ -766,7 +794,10 @@
     <div class="mfolds">
       <button class="mbtn fold" id="m-holes-row" aria-expanded="false" aria-controls="m-holes"><span>▸</span> Holes</button>
       <button class="mbtn fold" id="m-theater-row">🎬 Theater<small>Replays</small></button>
+      <button class="mbtn fold" id="m-fly-row" aria-expanded="false" aria-controls="m-fly">🚁 Flyover<small>Fly the holes</small></button>
     </div>
+    <!-- 🚁 the flyover (src/core/flyover.js): over the whole course hole by hole, or the hole you're on; opens in place, like Holes, so the menu is no taller -->
+    <div id="m-fly" class="mrow hidden"><button class="mbtn" id="m-fly-all">🚁 Whole Course<small>Hole 1 to the last</small></button><button class="mbtn" id="m-fly-hole">🚁 This Hole<small>The one you're on</small></button></div>
     <div id="m-holes" class="holes hidden"></div>
     <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New Round</button><button class="mbtn" id="m-close">✕ Close</button></div>
   </div>
@@ -783,7 +814,7 @@
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button></div>
+    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>By the tree</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>Eighteen holes</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>The model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the Leaderboard<small>Not set yet</small></button>
@@ -792,6 +823,8 @@
     <button class="mbtn" id="m-blimp">🛩️ Blimp: On<small>It drifts over each hole</small></button>
     <button class="mbtn" id="m-scenery">🌳 Scenery: Full<small>Every tree, bush and flower</small></button>
     <button class="mbtn" id="m-tap">👆 Double-Tap the Ball: On<small>The aim and the strike back to the caddie's</small></button>
+    <button class="mbtn" id="m-college" onclick="location.href='college.html'">🎓 College Days: the Apartment<small>The next course, being built: look round it, set every size</small></button>
+    <button class="mbtn" id="m-college-holes" onclick="location.href='college.html?holes'">⛳ College Days: Edit the Holes<small>Move tees, pins, greens, ponds and bunkers; share them</small></button>
     <button class="mbtn" id="m-lesson">🎓 Perfect Strikes<small>A short lesson: power, the flick, the middle of the ball</small></button>
   </div>
   <!-- 👥 multiplayer: head-to-head (src/online.js, src/core/h2h.js; docs/ONLINE.md). Host a match (a room code, Invite) or join one -->
@@ -881,6 +914,8 @@
 <!-- 🔴 the broadcast's red ring round the ball in a replay's Blimp view (src/main.js blimpRing): over the picture, never in the way of a tap -->
 <div id="bring" aria-hidden="true"></div>
 <!-- 🎬 the theater (src/core/theater.js): a replay's words over the picture, and what to do when it's over -->
+<!-- 🚁 the flyover's caption and its ✕ (src/main.js openFlyover) -->
+<div id="fly" aria-live="polite"><div id="fly-cap"><b id="fly-num"></b><span id="fly-name"></span><small id="fly-par"></small></div><button id="fly-x" aria-label="End the flyover">✕</button></div>
 <div id="theater">
   <div id="th-title"></div>
   <div id="th-line" class="glass"></div>
@@ -903,7 +938,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=a20435b"></script>
+<script src="mini-golf.js?v=c850a2c"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
