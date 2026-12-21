@@ -187,12 +187,14 @@
   .seg.cards img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7) brightness(0.68); transition: filter 0.25s ease; }
   .seg.cards button::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 9, 4, 0.9) 0%, rgba(10, 9, 4, 0.62) 30%, rgba(10, 9, 4, 0.12) 58%, rgba(10, 9, 4, 0) 72%); }
   .seg.cards .cn { display: block; font-family: 'Cinzel', 'Trajan Pro', 'Cormorant SC', 'Iowan Old Style', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 16px; line-height: 1.1; letter-spacing: 0.13em; text-transform: uppercase; color: #f1cf6b;
-                   background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); white-space: nowrap; }
+                   background: linear-gradient(180deg, #fff3c4 0%, #f1cf6b 48%, #c8952e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)); white-space: normal; word-break: keep-all; overflow-wrap: normal; max-width: 100%; }
+  /* (a phone: three cards abreast, so a name too wide for its card goes on two lines, LIVING / ROOM, and is a size smaller: the user, 2026-12-21, LIVING ROOM and COLLEGE DAYS were cut off) */
+  @media (max-width: 599px) { .seg.cards .cn { font-size: clamp(11px, 3.5vw, 15px); letter-spacing: 0.05em; } .seg.cards button { min-height: 84px; } }
   .seg.cards small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(246, 238, 214, 0.8); font-size: 11px; font-weight: 600; margin-top: 3px; letter-spacing: 0.02em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
   .seg.cards button.on { background: #10160e; color: #f6f1e0; border-color: #f1cf6b; box-shadow: 0 0 0 2px #f1cf6b, 0 0 20px rgba(241, 207, 107, 0.5), 0 6px 18px rgba(0, 0, 0, 0.38); }
   .seg.cards button.on img { filter: none; } .seg.cards button.on small { color: rgba(255, 246, 220, 0.92); }
   .seg.cards button.on::before { content: '✓'; position: absolute; top: 7px; left: 7px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #f1cf6b; color: #2a2000; font-size: 13px; font-weight: 900; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
-  @media (max-width: 360px) { .seg.cards .cn { font-size: 14px; letter-spacing: 0.09em; } .seg.cards small { display: none; } }
+  @media (max-width: 360px) { .seg.cards .cn { font-size: 11px; letter-spacing: 0.04em; } .seg.cards small { display: none; } }
   @media (orientation: landscape) and (max-height: 500px) { .seg.cards button { aspect-ratio: auto; height: 92px; } }
   body.busy #club, body.busy #shape { opacity: 0.4; pointer-events: none; }
   body.putting #shape { opacity: 0.4; pointer-events: none; }
@@ -781,7 +783,7 @@
   <div class="pane" data-pane="home">
     <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
-    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>The old apartment</small></button></div>
+    <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>By the tree</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>Eighteen holes</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
       <button class="mbtn" id="m-practice">🎯 Practice<small>Driving Range · Putting Green</small></button>
@@ -812,7 +814,7 @@
   <div class="pane hidden" data-pane="settings">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><h2>⚙️ Settings</h2></div>
     <div class="mlabel">Course</div>
-    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>Nine new holes</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>The old apartment</small></button></div>
+    <div class="seg cards pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>By the tree</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>Eighteen holes</small></button></div>
     <div class="mlabel">Golfer</div>
     <div id="m-golfer" class="seg"><button data-g="3d">3D<small>The model, live</small></button></div>
     <button class="mbtn" id="m-name">🏆 Name on the Leaderboard<small>Not set yet</small></button>
@@ -936,6 +938,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=0d5c003"></script>
+<script src="mini-golf.js?v=c40ee25"></script>
 </body>
 </html>
