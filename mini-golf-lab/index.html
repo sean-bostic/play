@@ -461,6 +461,12 @@
   .lb-row .meta { grid-column: 2 / -1; font-size: 11.5px; color: var(--dim); margin-top: -2px; }
   .lb-row.me { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.2); }
   .lb-row.wait .sc { color: var(--dim); font-weight: 600; font-size: 13px; }
+  /* 🏅 the Season tab (the user, 2026-12-21): gold round anyone in first, silver second, bronze third, ties sharing it */
+  .lb-row.medal { position: relative; border-width: 2px; }
+  .lb-row.medal.gold { border-color: #f5c451; box-shadow: 0 0 12px rgba(245, 196, 81, 0.45), inset 0 0 10px rgba(245, 196, 81, 0.12); } .lb-row.medal.gold .rk { color: #f5c451; }
+  .lb-row.medal.silver { border-color: #d7dde4; box-shadow: 0 0 10px rgba(215, 221, 228, 0.35), inset 0 0 10px rgba(215, 221, 228, 0.1); } .lb-row.medal.silver .rk { color: #d7dde4; }
+  .lb-row.medal.bronze { border-color: #cd8a4e; box-shadow: 0 0 10px rgba(205, 138, 78, 0.4), inset 0 0 10px rgba(205, 138, 78, 0.12); } .lb-row.medal.bronze .rk { color: #cd8a4e; }
+  .lb-row.s1-row:not(.medal):nth-child(1) .rk { color: var(--dim); } .lb-row.s1-row .sc { color: #ff8f7a; } .lb-row.s1-row.wait .sc { color: var(--dim); }
   .lb-rows.small .lb-row { padding: 5px 9px; } .lb-rows.small .meta { display: none; }
   /* 📋 a row with a round opens that player's scorecard */
   /* 🏃 what moved since you last looked (src/core/lbmove.js, main.js lbMoves): a gold glow that fades (opacity only), a tag that goes quiet after 4 s */
@@ -938,6 +944,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=aca83e6"></script>
+<script src="mini-golf.js?v=56440e2"></script>
 </body>
 </html>
