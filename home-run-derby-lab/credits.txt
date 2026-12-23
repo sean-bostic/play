@@ -1,0 +1,6 @@
+- "Old Baseball" and "Retro Lowpoly PSX Baseball Bat" by lonesomeducky (Sketchfab), Sketchfab Standard licence: fine inside a game, the raw model files must not be handed out.
+  https://sketchfab.com/3d-models/old-baseball-c859379acd68408d9f816d048d5a2a96
+  https://sketchfab.com/3d-models/retro-lowpoly-psx-baseball-bat-bd0ee3e3bac74e1ab204472d665cf9fd
+- The swipe: Mini Golf's src/core/swing.js.
+- "Baseball Player" by patrick.ambrose2840, CC-BY 4.0 (its own bat removed, a skeleton added): https://sketchfab.com/3d-models/baseball-player-e0324e1f3cb54896b7072fc6cc697bca
+- The swing and the pitch (src/motion.js): motion capture, subject 124, trials 07 and 01, CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (created with funding from NSF EIA-0196217); BVH port by B. Hahne (cgspeed). Free to use, also in products; not to be resold as data.

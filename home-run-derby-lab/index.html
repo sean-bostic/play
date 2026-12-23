@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Home Run Derby 1914 (lab)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#a9c9df;font:600 15px -apple-system,system-ui,sans-serif;color:#fff}
+#c{z-index:0}#hud{z-index:2}#gear,#score{z-index:3}#panel{z-index:4}#age{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(48,26,8,.5) 100%)}
+.reel #c{filter:grayscale(1) sepia(.35) contrast(1.18) brightness(1.03)}.reel #age{background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.72) 100%);animation:flick .23s steps(2) infinite}@keyframes flick{0%{opacity:.86}50%{opacity:1}100%{opacity:.92}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-events:none}
+#gear,#score{font-family:Rockwell,'American Typewriter',Georgia,serif!important;position:fixed;top:calc(env(safe-area-inset-top) + 12px);background:#2b1d12d9;border:1.5px solid #d9c794;border-radius:7px;color:#f3e6c0;font:inherit;padding:11px 14px}
+#gear{right:12px}#score{left:12px}
+#panel{position:fixed;inset:auto 0 0 0;max-height:82%;overflow-y:auto;touch-action:pan-y;background:#182019f5;border-radius:18px 18px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px);box-sizing:border-box}
+#panel[hidden]{display:none}#panel label{display:block;margin:13px 0 0}#panel output{float:right;color:#ffd640}#panel input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:#ffd640}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:12px 4px;border:0;border-radius:10px;background:#3b4a3e;color:#fff;font:inherit}.row button.go{background:#ffd640;color:#222}
+</style>
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head><body><div style="position:fixed;inset:0;display:grid;place-items:center;background:#1d1712;color:#f3e6c0;font-size:20px">Loading…</div><canvas id="c"></canvas><div id="age"></div><canvas id="hud"></canvas><div id="score">0 HR</div><button id="gear">⚙️ Dial it in</button>
+<div id="panel" hidden></div><script src="cage.js?v=e74f99e"></script></body></html>
