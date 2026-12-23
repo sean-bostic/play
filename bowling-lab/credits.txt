@@ -1,0 +1,3 @@
+- Pin physics: Rapier (@dimforge/rapier3d-compat) by Dimforge, Apache License 2.0: https://github.com/dimforge/rapier.js
+- Drawing: three.js, MIT: https://threejs.org
+- The lane, pins, ball and everything else you see is painted in code by Dad Hour Studios.
