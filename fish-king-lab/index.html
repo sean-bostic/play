@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Fish King (lab)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0a12;font:600 15px -apple-system,system-ui,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-events:none}
+#gear{position:fixed;top:calc(env(safe-area-inset-top) + 8px);background:#0008;border:0;border-radius:12px;color:#fff;font:inherit;padding:11px 14px}
+#score{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:14px;font-size:17px;pointer-events:none;text-shadow:0 1px 4px #000c}#score b{color:#ffe08a}#score i{display:block;font-style:normal;font-size:13px;opacity:.85;margin-top:2px}
+#gear{right:8px;font-size:13px;padding:9px 11px}
+#panel{position:fixed;inset:auto 0 0 0;max-height:82%;overflow-y:auto;touch-action:pan-y;background:#182019f5;border-radius:18px 18px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px);box-sizing:border-box}
+#panel[hidden]{display:none}#panel label{display:block;margin:13px 0 0}#panel output{float:right;color:#ffd640}#panel input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:#ffd640}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:12px 4px;border:0;border-radius:10px;background:#3b4a3e;color:#fff;font:inherit}.row button.go{background:#ffd640;color:#222}
+</style>
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head><body><div id="load" style="position:fixed;inset:0;display:grid;place-items:center;background:#1b2a24;color:#e9efd8;font-size:20px">Down to the river…</div><canvas id="c"></canvas><canvas id="hud"></canvas><div id="score"></div><button id="gear">⚙️ Dial it in</button>
+<div id="panel" hidden></div><script src="fish.js?v=4b71a69"></script></body></html>
