@@ -1,0 +1,25 @@
+# Credits: You Fell Asleep
+
+The idea: "You Fell Asleep Watching a DVD", http://redwoodling.com/. The music plays from YouTube's own player ("fifa 13 all
+soundtracks (music)", music collector, https://www.youtube.com/watch?v=Zay1v1rIylg): no song is kept here. The apartment's
+models and pictures are College Days', listed below.
+
+# Credits: College Days
+
+Models and pictures in `assets/` (textures shrunk to 512 px), dressed in by `src/dress.js`. Everything else is drawn from shapes.
+
+| What | Who / where | Licence | Changes |
+|---|---|---|---|
+| College Days' bottles over the kitchen cabinets (`assets/liquor-pack.glb`, built into `game/college.js`): "Whiskey & Liquor Bottles Pack (19종 양주 병)" | jjj0605, https://sketchfab.com/3d-models/whiskey-liquor-bottles-pack-19-6fecf16e12cd42b7870a1ee83397e56b | CC BY 4.0 | Texture shrunk to a 512 px JPEG; each bottle scaled to 22-31 cm |
+| College Days' Jack Daniel's bottles (`assets/jack.glb`): "Jd Bottle" | al0sral0, https://sketchfab.com/3d-models/jd-bottle-4bba778145e5479c85b9c20386475e1d | CC BY 4.0 | Textures shrunk to 512 px; scaled to 24 cm |
+| College Days' Jägermeister bottles (`assets/jager.glb`): "Jägermeister 0.7L bottle (Japan)" | VRC-IW, https://sketchfab.com/3d-models/jagermeister-07l-bottle-japan-bb64d4d1448b47ccb788656e5d522ec9 | CC BY-NC 4.0 (non-commercial only) | Textures shrunk to 512 px; scaled to 27 cm |
+| College Days' street signs, poles left out (`assets/street-signs.glb`): "Caution Signs Set 2" | Caboose3d, https://sketchfab.com/3d-models/caution-signs-set-2-2e13e3f9134a4044a08da150ab3ba511 | CC BY 4.0 | Textures shrunk to 512 px; the poles dropped, signs hung on walls at 55 cm |
+| College Days' kitchen sink (`assets/kitchen-sink.glb`): "Kitchen Sink" | HippoStance, https://sketchfab.com/3d-models/kitchen-sink-504248ed68e3480a807aced6f002b2d5 | CC BY 4.0 | Textures shrunk to 512 px; scaled to 80 cm long, set into the counter |
+| College Days' picture over the couch (`assets/yuengling.jpg`): a D.G. Yuengling & Son "four puppies" tin sign | the user's screenshot of the brewery's vintage ad | not cleared: a trademark and artwork of D.G. Yuengling & Son | For the free lab page only; replace before anything paid |
+| College Days' bong on the coffee table (`assets/bong.glb`): "Nasty Bong" | berzerkey, https://sketchfab.com/3d-models/nasty-bong-488f5ffbec454e6ea78ebd52e03ca817 | CC BY 4.0 | Scaled to 38 cm |
+| College Days' pizza set by the sink (`assets/pizza.glb`): "Pizza Time!" | DoobiDooba, https://sketchfab.com/3d-models/pizza-time-2b251df3fcdf4cf4b483633699928953 | CC BY 4.0 | Textures shrunk to 512 px; sized by its pizza box (42 cm) |
+| College Days' Xbox 360 and its two controllers (`assets/xbox360.glb`): "Xbox 360 FAT (low poly)" | Senkinsky, https://sketchfab.com/3d-models/xbox-360-fat-low-poly-3b8b0231e7214a148246635a03521727 | CC BY 4.0 | Console and controller split apart; console 31 cm tall, controller 15.5 cm wide; cables are ours |
+| The TV's picture (`assets/tv-screen.jpg`): FIFA 13's title screen | the user's screenshot | not cleared (EA's artwork) | for the user's own games only |
+| College Days' bedroom stickers (`callsign/college/assets/sticker-*.png`): the New York Yankees "NY", the Pittsburgh Steelers logo, a Fox Racing motocross photo, and a soccer ball rendered from "fifa world cup ball" | the user's downloads (2026-12-19); the ball: farhad.Guli, https://sketchfab.com/3d-models/fifa-world-cup-ball-45b805a34787410296ac766a2de3aec4 (CC BY 4.0) | logos and photo not cleared: the teams' and Fox Racing's marks; the ball CC BY 4.0 | Cut out with a white die-cut edge; a free game for friends, replace before anything paid |
+| College Days' pinup poster over the trash cans (`callsign/college/assets/pinup.jpg`) | the user's download (2026-12-19), source not kept | not cleared | Shrunk to 560 px wide; hung crooked and taped |
+| College Days' soccer ball on Sean's floor (`callsign/college/assets/soccer-ball.glb`) | "fifa world cup ball" by farhad.Guli, https://sketchfab.com/3d-models/fifa-world-cup-ball-45b805a34787410296ac766a2de3aec4 (the user's download) | CC BY 4.0 | As downloaded; the pot-leaf stickers are drawn in code (dress.js) |

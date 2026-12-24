@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>You fell asleep playing FIFA 13</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<style>
+:root{--ink:#dfe5f2;--dim:#93a0bd;--night:#05070d;--led:#8fd694}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--ink);font:500 16px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
+[hidden]{display:none!important}
+#tv{position:fixed;left:0;top:0;transform-origin:0 0;background:#000;overflow:hidden}#tv iframe{display:block;width:100%;height:100%;border:0}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}#c:active{cursor:grabbing}
+.reach #c,.reach #shade,.reach #lids{pointer-events:none}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 42%,#02030799 100%)}
+#lids{--shut:0;--t:1s;position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#lids i{position:absolute;left:-25%;width:150%;height:75%;background:#020205;filter:blur(14px);transition:transform var(--t) ease-in-out}
+#lids i:first-child{top:-25%;border-radius:0 0 50% 50%/0 0 26% 26%;transform:translateY(calc(-106% + var(--shut)*112%))}
+#lids i:last-child{bottom:-25%;border-radius:50% 50% 0 0/26% 26% 0 0;transform:translateY(calc(106% - var(--shut)*112%))}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:18px;padding:0 max(24px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 34px) max(24px,env(safe-area-inset-left));background:linear-gradient(transparent 45%,#02030acc);transition:opacity .8s}
+.asleep #title{opacity:0;pointer-events:none}
+h1{margin:0;max-width:11em;font-size:clamp(30px,5vw,54px);line-height:1.05;font-weight:600;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 24px #000}
+button,select{font:inherit;color:inherit;background:none;border:0;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+#start{background:var(--ink);color:#10141f;font-weight:650;padding:0 24px;min-height:50px}
+body:not(.ready) #start{opacity:.35;pointer-events:none}
+#remote{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;padding:5px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 20px);border-radius:15px;background:#0b0e17d9;opacity:0;pointer-events:none;transition:opacity .7s}
+.asleep.remote #remote,#remote:focus-within:has(:focus-visible){opacity:1;pointer-events:auto}
+#remote button{white-space:nowrap;color:var(--dim)}#remote button:hover{color:var(--ink)}
+#remote [data-seat][aria-pressed=true]{color:var(--ink);background:#ffffff1a}
+#remote hr{width:1px;height:22px;margin:0 6px;border:0;background:#ffffff26}
+#remote select option{color:#111}
+#volume{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--dim)}#vol{width:86px;height:30px;accent-color:var(--ink)}
+#help{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);width:max-content;max-width:86vw;box-sizing:border-box;text-align:center;margin:0;padding:10px 16px;border-radius:12px;background:#0b0e17e6}
+#credits{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 14px);color:var(--dim);font-size:14px;transition:opacity .8s}.asleep #credits{opacity:0;pointer-events:none}
+@media(max-width:560px){#remote hr{display:none}#remote button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){#lids i{transition-duration:.01s}}
+</style>
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head><body>
+<div id="tv"></div><canvas id="c" aria-label="A dark college living room at night, the TV on, smoke curling off the coffee table"></canvas><div id="shade"></div><div id="lids"><i></i><i></i></div>
+<main id="title"><h1 id="fell">You fell asleep playing FIFA 13</h1><button id="start">Close your eyes</button></main><a id="credits" href="credits.txt">Credits</a>
+<div id="remote" role="group" aria-label="Remote" inert>
+<button data-seat="couch">Couch</button><button data-seat="lazyboy">Lazy Boy</button><hr>
+<select id="tapes" aria-label="What's on" hidden></select><button id="play">Play</button><button id="drift">Drift ahead</button>
+<label id="volume">Volume <input id="vol" type="range" min="0" max="100" value="55"></label></div>
+<p id="help" role="status" hidden></p>
+<script src="fell-asleep.js?v=9b1e0fa"></script></body></html>
