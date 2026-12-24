@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="robots" content="noindex"><title>You fell asleep playing FIFA 13</title>
+<meta name="robots" content="noindex"><title>You Fell Asleep</title><meta property="og:title" content="You Fell Asleep"><meta property="og:description" content="It's 3 a.m. on the couch and the TV's still on.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05070d">
 <style>
@@ -30,7 +30,7 @@ body:not(.ready) #start{opacity:.35;pointer-events:none}
 #volume{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--dim)}#vol{width:86px;height:30px;accent-color:var(--ink)}
 #help{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);width:max-content;max-width:86vw;box-sizing:border-box;text-align:center;margin:0;padding:10px 16px;border-radius:12px;background:#0b0e17e6}
 #credits{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 14px);color:var(--dim);font-size:14px;transition:opacity .8s}.asleep #credits{opacity:0;pointer-events:none}
-@media(max-width:560px){#remote hr{display:none}#remote button{padding:0 12px}}
+@media(max-width:560px){#remote{width:calc(100vw - 20px)}#remote hr{order:-1;flex:0 0 100%;height:0;margin:0}#remote [data-seat],#share{order:-2}#remote select{flex:1 1 130px;min-width:0}#remote button{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){#lids i{transition-duration:.01s}}
 </style>
 <style id="touch-feel">
@@ -52,7 +52,7 @@ body:not(.ready) #start{opacity:.35;pointer-events:none}
 <main id="title"><h1 id="fell">You fell asleep playing FIFA 13</h1><button id="start">Close your eyes</button></main><a id="credits" href="credits.txt">Credits</a>
 <div id="remote" role="group" aria-label="Remote" inert>
 <button data-seat="couch">Couch</button><button data-seat="lazyboy">Lazy Boy</button><hr>
-<select id="tapes" aria-label="What's on the TV"></select><button id="play">Play</button><button id="drift">Drift ahead</button>
+<select id="tapes" aria-label="What's on the TV"></select><button id="play">Play</button><button id="drift">Drift ahead</button><button id="share">Share</button>
 <label id="volume">Volume <input id="vol" type="range" min="0" max="100" value="55"></label></div>
 <p id="help" role="status" hidden></p>
-<script src="fell-asleep.js?v=ef56f1c"></script></body></html>
+<script src="fell-asleep.js?v=276577f"></script></body></html>
