@@ -26,7 +26,7 @@ body:not(.ready) #start{opacity:.35;pointer-events:none}
 #remote button{white-space:nowrap;color:var(--dim)}#remote button:hover{color:var(--ink)}
 #remote [data-seat][aria-pressed=true]{color:var(--ink);background:#ffffff1a}
 #remote hr{width:1px;height:22px;margin:0 6px;border:0;background:#ffffff26}
-#remote select option{color:#111}
+#remote select{background:#ffffff14}#remote select option{color:#111}
 #volume{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--dim)}#vol{width:86px;height:30px;accent-color:var(--ink)}
 #help{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);width:max-content;max-width:86vw;box-sizing:border-box;text-align:center;margin:0;padding:10px 16px;border-radius:12px;background:#0b0e17e6}
 #credits{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 14px);color:var(--dim);font-size:14px;transition:opacity .8s}.asleep #credits{opacity:0;pointer-events:none}
@@ -52,7 +52,7 @@ body:not(.ready) #start{opacity:.35;pointer-events:none}
 <main id="title"><h1 id="fell">You fell asleep playing FIFA 13</h1><button id="start">Close your eyes</button></main><a id="credits" href="credits.txt">Credits</a>
 <div id="remote" role="group" aria-label="Remote" inert>
 <button data-seat="couch">Couch</button><button data-seat="lazyboy">Lazy Boy</button><hr>
-<select id="tapes" aria-label="What's on" hidden></select><button id="play">Play</button><button id="drift">Drift ahead</button>
+<select id="tapes" aria-label="What's on the TV"></select><button id="play">Play</button><button id="drift">Drift ahead</button>
 <label id="volume">Volume <input id="vol" type="range" min="0" max="100" value="55"></label></div>
 <p id="help" role="status" hidden></p>
-<script src="fell-asleep.js?v=9b1e0fa"></script></body></html>
+<script src="fell-asleep.js?v=ed340c5"></script></body></html>
