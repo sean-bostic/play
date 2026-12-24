@@ -8,6 +8,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#a9c9df;font:600 15px 
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-events:none}
 #gear,#score,#watch{font-family:Rockwell,'American Typewriter',Georgia,serif!important;position:fixed;top:calc(env(safe-area-inset-top) + 12px);background:#2b1d12d9;border:1.5px solid #d9c794;border-radius:7px;color:#f3e6c0;font:inherit;padding:11px 14px}
 #gear{right:12px}#watch{right:70px}#score{left:12px}
+#score.up{animation:up .7s cubic-bezier(.2,1.6,.4,1)}@keyframes up{0%{transform:scale(1)}25%{transform:scale(1.55);background:#ffd640;color:#2b1d12}100%{transform:scale(1)}}#score{transform-origin:0 0}
 #panel{position:fixed;inset:auto 0 0 0;max-height:82%;overflow-y:auto;touch-action:pan-y;background:#182019f5;border-radius:18px 18px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px);box-sizing:border-box}
 #panel[hidden]{display:none}#panel label{display:block;margin:13px 0 0}#panel output{float:right;color:#ffd640}#panel input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:#ffd640}
 .row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:12px 4px;border:0;border-radius:10px;background:#3b4a3e;color:#fff;font:inherit}.row button.go{background:#ffd640;color:#222}
@@ -27,4 +28,4 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-
   })();
 </script>
 </head><body><div style="position:fixed;inset:0;display:grid;place-items:center;background:#1d1712;color:#f3e6c0;font-size:20px">Loading…</div><canvas id="c"></canvas><div id="age"></div><canvas id="hud"></canvas><div id="score">0 HR</div><button id="watch">👀 Watch</button><button id="gear" aria-label="Dial it in">⚙️</button>
-<div id="panel" hidden></div><script src="cage.js?v=df0d97a"></script></body></html>
+<div id="panel" hidden></div><script src="cage.js?v=fd08b3e"></script></body></html>
