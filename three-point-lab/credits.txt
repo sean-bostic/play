@@ -1,2 +1,3 @@
 - "Basketball" by Lassi Kaukonen, CC-BY 4.0: https://sketchfab.com/3d-models/basketball-8d17cb0964334a6cbe4b0e293c238956
 - "Basketball Hoop" by Alec Huxley, CC-BY 4.0 (its own ball removed): https://sketchfab.com/3d-models/basketball-hoop-2dc0a999ab8c4d378dd3256a6a6619a6
+- "Baseball Player" by patrick.ambrose2840, CC-BY 4.0, changed (the shooter's uniform and cap)
