@@ -1,5 +1,6 @@
 - Sky and mountains (alps_field), river pebbles (ganges_river_pebbles), forest floor (forrest_ground_01), boulders (rock_moss_set_02), grass (grass_medium_01) and fir trees (fir_tree_01, fir_sapling_medium): Poly Haven, https://polyhaven.com, all CC0 (public domain).
 - New River: sky (autumn_field_puresky), leaves on the ground (leaves_forest_ground) and trees (island_tree_01, jacaranda_tree, tree_small_02, searsia_lucida, recoloured for autumn): Poly Haven, CC0.
+- Wind River: sky (qwantani_mid_morning_puresky), trees (fir_tree_01, fir_sapling_medium, tree_small_02 recoloured as aspen): Poly Haven, CC0. The peaks are made in code.
 - Your hands: the MakeHuman base mesh, its game_engine rig and its middle-aged male skin, by the MakeHuman team (makehumancommunity.org), CC0. Cut down to one hand by `tools/prep-arm.py`.
 - Drawing: three.js, MIT: https://threejs.org
 - The water, the fish, the far ridges, the rod, the reel, the sleeves and every sound are made in code by Dad Hour Studios.
