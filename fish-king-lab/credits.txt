@@ -1,3 +1,4 @@
 - Sky and mountains (alps_field), river pebbles (ganges_river_pebbles), forest floor (forrest_ground_01), boulders (rock_moss_set_02), grass (grass_medium_01) and fir trees (fir_tree_01, fir_sapling_medium): Poly Haven, https://polyhaven.com, all CC0 (public domain).
+- Your hands: the MakeHuman base mesh, its game_engine rig and its middle-aged male skin, by the MakeHuman team (makehumancommunity.org), CC0. Cut down to one hand by `tools/prep-arm.py`.
 - Drawing: three.js, MIT: https://threejs.org
-- The water, the trout, the rod and every sound are made in code by Dad Hour Studios.
+- The water, the trout, the rod, the reel, the sleeves and every sound are made in code by Dad Hour Studios.
