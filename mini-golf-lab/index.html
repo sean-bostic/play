@@ -88,6 +88,13 @@
   #radio button:active { background: rgba(255, 255, 255, 0.15); }
   body.theater #radio, body.th-clean #radio { display: none !important; }
   body.mapping #bottom { display: none; }
+  /* 🔎 the map: what the shot does, along the bottom; a flag over the cup; a gold ring where the white mark's swing comes down */
+  #mz { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 7; } #mz.show { display: block; } body:has(.sheet.open) #mz { display: none; }
+  #mz-pin, #mz-mark { position: absolute; left: 0; top: 0; width: 0; height: 0; } #mz-pin.hidden, #mz-mark.hidden { display: none; }
+  #mz-pin::before { content: '⛳'; position: absolute; left: -9px; bottom: -3px; font-size: 24px; line-height: 1; filter: drop-shadow(0 1px 2px #000); }
+  #mz-mark::before { content: ''; position: absolute; left: -13px; top: -13px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #ffd23e; background: radial-gradient(circle, #ffd23e 0 2.5px, rgba(255,210,62,0.2) 3px); box-shadow: 0 0 0 2px rgba(8,12,6,0.75), inset 0 0 0 1.5px rgba(8,12,6,0.6); }
+  #mz-words { position: absolute; left: 50%; bottom: calc(var(--sb) + 14px); transform: translateX(-50%); width: max-content; max-width: min(calc(100vw - 24px), 560px); padding: 9px 14px; border-radius: 14px; background: rgba(12, 18, 10, 0.78); color: #f4f7ee; font-size: 14px; line-height: 1.4; text-align: left; }
+  #mz-words i { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; border: 2px solid #fff; vertical-align: -1px; } #mz-words i.gold { border-color: #ffd23e; } #mz-words small { display: block; margin-top: 2px; text-align: center; font-size: 12px; opacity: 0.75; }
 
   #bottom { position: fixed; left: calc(var(--sl) + 10px); right: calc(var(--sr) + 10px); bottom: calc(var(--sb) + 10px); display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
   #bottom > * { pointer-events: auto; }
@@ -738,6 +745,7 @@
 <!-- 📻 College Days' radio (src/main.js radioDraw; core/radio.js): the song, back to its start, play or pause, the next, mute -->
 <div id="radio" class="glass" role="group" aria-label="Radio"><span id="rd-name"></span><button id="rd-back" aria-label="From the start"></button><button id="rd-play" aria-label="Pause"></button><button id="rd-next" aria-label="Next song"></button><button id="rd-mute" aria-label="Mute the radio"></button></div>
 <div id="mull-ask" class="glass hidden" role="alertdialog" aria-label="Use your mulligan?"><span>Use your mulligan?</span><button id="ma-use">Use It</button><button id="ma-no">Cancel</button></div>
+<div id="mz"><div id="mz-mark" class="hidden"></div><div id="mz-pin" class="hidden"></div><div id="mz-words" role="status"></div></div>
 <div id="bottom">
   <div id="club" class="glass">
     <button id="c-prev" aria-label="Longer club">◀</button>
@@ -947,6 +955,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=8d67ce2"></script>
+<script src="mini-golf.js?v=ad6c156"></script>
 </body>
 </html>
