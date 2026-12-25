@@ -14,6 +14,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-
 #card[hidden],#rivers[hidden],#load[hidden]{display:none!important}#card>*,#rivers>*{max-width:440px;margin-left:auto;margin-right:auto}#card h2{margin:0 auto;font-size:20px;color:#ffe9b0}#card .big{font-size:84px;font-weight:850;line-height:1.05}#card p{margin:4px auto 0;opacity:.85}
 #card ul{list-style:none;margin:20px auto;padding:0;text-align:left}#card li{display:flex;gap:10px;padding:10px 2px;border-bottom:1px solid #fff2}#card li span:first-child{flex:1}#card li b{color:#ffe08a;min-width:44px;text-align:right}#card em{font-style:normal;font-size:11px;background:#ffd640;color:#222;border-radius:6px;padding:2px 6px;margin-left:4px}#card .row{margin-top:22px}
 #rivers{background:#13211b}#rivers h1{font-size:40px;font-weight:850;margin:0 auto;color:#ffe9b0}#rivers p{margin:2px auto 18px;opacity:.8}#rivers button{display:block;width:100%;min-height:min(33vh,270px);margin-bottom:16px;border:0;border-radius:18px;background:#2b3a31 center/cover;color:#fff;font:inherit;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;text-shadow:0 1px 5px #000}#rivers button b{font-size:25px}#rivers button span{font-size:14px;opacity:.95}#rivers button i{font-style:normal;font-size:13px;color:#ffe08a;margin-top:4px}
+#undo,#skip{position:fixed;left:14px;top:calc(env(safe-area-inset-top) + 62px);border:0;border-radius:14px;background:#ffd640;color:#222;font:inherit;font-size:16px;padding:13px 17px;box-shadow:0 2px 12px #0007}#skip{left:auto;right:8px;background:#0009;color:#fff;font-size:14px}#undo[hidden],#skip[hidden]{display:none}
 </style>
 <style id="touch-feel">
   html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
@@ -30,4 +31,4 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-
   })();
 </script>
 </head><body><div id="load" style="position:fixed;inset:0;display:grid;place-items:center;background:#1b2a24;color:#e9efd8;font-size:20px">Down to the river…</div><canvas id="c"></canvas><canvas id="hud"></canvas><div id="score"></div><button id="gear">⚙️ Dial it in</button>
-<div id="panel" hidden></div><div id="card" hidden></div><div id="rivers" hidden></div><script src="fish.js?v=8bbcdc9"></script></body></html>
+<button id="undo" hidden>↩ Go back</button><button id="skip" hidden>Skip lesson</button><div id="panel" hidden></div><div id="card" hidden></div><div id="rivers" hidden></div><script src="fish.js?v=4500f51"></script></body></html>
