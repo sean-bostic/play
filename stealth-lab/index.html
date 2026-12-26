@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Stealth (lab)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>
+:root{--red:#d3202f;--bone:#efe4d6;--night:#07070b;--serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--bone);font:17px/1.45 var(--serif)}[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{position:fixed;inset:0;pointer-events:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--night);font-size:22px;font-style:italic;z-index:9}
+#moon{--l:0;position:absolute;left:calc(env(safe-area-inset-left) + 26px);bottom:calc(env(safe-area-inset-bottom) + 26px);width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at calc(50% + (1 - var(--l))*58px) 50%,#07070b 22px,transparent 24px),var(--bone);box-shadow:0 0 calc(var(--l)*34px) rgb(239 228 214/calc(var(--l)*.7)),0 0 0 1px #efe4d655}#moon.safe{background-color:var(--red);box-shadow:0 0 24px #d3202f99}
+#hp{position:absolute;left:calc(env(safe-area-inset-left) + 88px);bottom:calc(env(safe-area-inset-bottom) + 34px);color:var(--red);letter-spacing:5px;font-size:19px}
+#goal{position:absolute;left:calc(env(safe-area-inset-left) + 26px);top:calc(env(safe-area-inset-top) + 20px);max-width:19em;font-style:italic;text-shadow:0 1px 8px #000}
+#say{position:absolute;left:24px;right:24px;bottom:17%;text-align:center;font-size:20px;font-style:italic;opacity:0;transition:opacity .4s;text-shadow:0 1px 10px #000,0 0 3px #000;text-wrap:balance;max-width:34em;margin:auto}#say.show{opacity:1}#say.big{bottom:44%;font-size:clamp(28px,5vw,52px)}
+#cross{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--bone);opacity:0;box-shadow:0 0 0 1px #0008;transition:opacity .15s,transform .1s}#cross.hit{background:var(--red);transform:scale(2.4)}
+#use{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);pointer-events:auto;padding:11px 20px;background:#07070bcc;box-shadow:0 0 0 1px var(--red);white-space:nowrap}kbd{font:inherit;color:var(--red);margin-right:11px}
+#eyes div{position:absolute;left:0;top:0}#eyes i{position:absolute;left:-15px;top:-15px;width:30px;height:15px;border-radius:50%/50%;clip-path:inset(0 calc((1 - var(--v))*100%) 0 0);background:radial-gradient(circle at 50% 50%,#07070b 4px,var(--bone) 5px)}#eyes .alert i{background:radial-gradient(circle,#07070b 4px,var(--red) 5px);clip-path:none}#eyes .charm i,#eyes .charmed i{width:26px;height:22px;left:-13px;top:-20px;border-radius:0;background:var(--red);clip-path:path("M13 21C4 14 1 10 1 6C1 0 10-1 13 5C16-1 25 0 25 6C25 10 22 14 13 21Z")}#eyes .charm i{opacity:calc(.25 + var(--v)*.75)}#eyes b{position:absolute;bottom:26px;left:0;transform:translateX(-50%);width:max-content;max-width:230px;text-align:center;font-weight:400;font-style:italic;font-size:17px;text-shadow:0 1px 6px #000,0 0 3px #000}
+#title .thumbs{display:none}.touch #title .thumbs{display:block}.touch #title .keys{display:none}.pad{display:none}.touch .pad{display:block}.pad button{position:absolute;pointer-events:auto;border-radius:50%;background:#07070b8c;box-shadow:0 0 0 1px #efe4d67a;font-size:14px;width:62px;height:62px}.pad button.on{background:#d3202f99}.pad [data-b=allure]{width:86px;height:86px;right:calc(env(safe-area-inset-right) + 24px);bottom:calc(env(safe-area-inset-bottom) + 30px);font-size:17px;font-style:italic;box-shadow:0 0 0 1px var(--red)}#lure.can{background:#d3202fa0}.pad [data-b=crouch]{right:calc(env(safe-area-inset-right) + 124px);bottom:calc(env(safe-area-inset-bottom) + 24px)}.pad [data-b=aim]{right:calc(env(safe-area-inset-right) + 112px);bottom:calc(env(safe-area-inset-bottom) + 100px)}.pad [data-b=fire]{right:calc(env(safe-area-inset-right) + 34px);bottom:calc(env(safe-area-inset-bottom) + 130px)}
+#stick{position:fixed;display:none;width:104px;height:104px;margin:-52px;border-radius:50%;box-shadow:0 0 0 1px #efe4d666;background:#07070b55}#nub{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:var(--bone);opacity:.8}.touch #moon{bottom:auto;top:calc(env(safe-area-inset-top) + 18px)}.touch #hp{bottom:auto;top:calc(env(safe-area-inset-top) + 27px)}.touch #goal{top:calc(env(safe-area-inset-top) + 74px);font-size:15px}
+body:not([data-mode=play]) #hud{display:none}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 max(7vw,calc(env(safe-area-inset-left) + 24px))}#title h1{font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.95;margin:0 0 14px;letter-spacing:-.02em;max-width:7em}#title p{margin:0 0 30px;max-width:25em;font-size:19px;text-shadow:0 1px 8px #000}#title #play{padding:14px 28px;background:var(--red);color:#fff;font-size:21px;font-style:italic}#title #mute{margin-top:16px;font-style:italic;opacity:.8}#title small{font-size:14px;opacity:.8;margin-top:22px;max-width:34em}button:focus-visible{outline:2px solid var(--bone);outline-offset:4px}a{color:inherit}
+#cred{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 14px);font-size:13px;opacity:.65}
+@media (max-aspect-ratio:1/1){#title{justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom) + 54px);background:linear-gradient(0deg,#07070bf0 20%,#07070b80 45%,transparent 62%)}}@media (max-height:480px){#title h1{font-size:62px}#title p{font-size:16px;margin-bottom:16px}}
+</style>
+<!-- 👆 Callsign's touch feel: no zoom, no text highlight, no long-press bubble. Goes in every game's game/index.html.
+     1. The viewport meta, in place of the game's own:
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+     2. Everything below, at the end of <head>. Why each line (iPhone Safari is the picky one):
+     - user-select needs its -webkit- twin and has to be on every element (*), or Safari still highlights.
+     - touch-callout is the look-up / copy bubble on a long press. tap-highlight is the grey flash.
+     - manipulation on the page stops double-tap zoom but lets lists scroll; none on the canvas gives every touch to the game.
+       A scrolling panel inside the game keeps touch-action: pan-y, so don't put none on html or body.
+     - Safari ignores user-scalable=no for a pinch, so gesturestart and two-finger touchmove are cancelled by hand.
+     - Typing boxes are left alone. -->
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+
+</head><body data-mode="title"><canvas id="c"></canvas>
+<div id="hud"><div id="eyes"></div><div id="goal"></div><div id="moon" role="img" aria-label="How easily you are seen"></div><div id="hp" role="img" aria-label="Health"></div><div id="cross"></div><div id="say" role="status"></div><button id="use" class="ui" data-b="use" hidden></button>
+<div class="pad"><button data-b="allure" id="lure">Allure</button><button data-b="crouch">Low</button><button data-b="aim">Aim</button><button data-b="fire">Fire</button></div></div><div id="stick"><div id="nub"></div></div>
+<div id="title" class="ui" hidden><h1>Stealth</h1><p>In the dark, nobody sees her. In the light, nobody sees anything else.</p><button id="play">The Velvet Room</button><button id="mute">Sound on</button><small class="keys">WASD to move, mouse to look, C to crouch, hold Q for Allure, right click to aim, left click to fire, E to act, Shift to hurry. A gamepad works too.</small><small class="thumbs">Left thumb walks, right thumb looks. Hold Allure to keep a man’s eyes on her. Crouch in the dark to disappear.</small><a id="cred" href="credits.txt" target="_blank">Credits</a></div>
+<div id="load">The rain starts…</div><script src="stealth.js?v=1c12a54"></script></body></html>

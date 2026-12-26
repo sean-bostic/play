@@ -1,0 +1,8 @@
+# Credits
+
+- **Lana**: from "red sexy girl" by Roberto Domínguez (vmmaniac), CC BY 4.0, https://sketchfab.com/3d-models/red-sexy-girl-9fa19f61b50d48a28798b79b0351d225. Changed: the same model was given a skeleton so she can walk, moving cloth for the skirt, a holster and pistol, and a living eye. https://creativecommons.org/licenses/by/4.0/
+- **Everyone else, and Lana's skeleton and hands**: MakeHuman base and community clothes and hair, CC0. https://www.makehumancommunity.org
+- **Walking and running**: CMU Graphics Lab Motion Capture Database. http://mocap.cs.cmu.edu
+- **Brick, asphalt, marble, velvet, wood, leather, plaster and wallpaper**: Poly Haven, CC0. https://polyhaven.com
+- **three.js**, MIT. https://threejs.org
+- Everything you hear in the game is made in code.
