@@ -3777,7 +3777,7 @@ void main() {
 #walk .load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; background: #1a2130; }
 @media (max-width: 560px) { #walk canvas.map { top: calc(env(safe-area-inset-top) + 64px); } #walk .tl .room { margin-top: 0; } }
 @media (hover: hover) and (pointer: fine) { #walk .stick, #walk .run { display: none; } }`;function fa(i,{onEdit:e=null,onBack:t=null,onHoles:n=null}={}){if(document.getElementById("walk")?.remove(),!document.getElementById("walk-css")){let M=document.createElement("style");M.id="walk-css",M.textContent=Pu,document.head.appendChild(M)}let s=document.createElement("div");s.id="walk",s.innerHTML=`<canvas class="v"></canvas>
-    <div class="tl"><div class="btns">${t?'<button data-a="back" aria-label="Back to Mini Golf">\u26F3</button>':""}${e?'<button data-a="edit">\u270F\uFE0F Edit</button>':""}${n?'<button data-a="holes">\u26F3 Holes</button>':""}<button data-a="size">\u{1F50E} Golf size</button></div>
+    <div class="tl"><div class="btns">${t?'<button data-a="back" aria-label="Back to Micro Golf">\u26F3</button>':""}${e?'<button data-a="edit">\u270F\uFE0F Edit</button>':""}${n?'<button data-a="holes">\u26F3 Holes</button>':""}<button data-a="size">\u{1F50E} Golf size</button></div>
       <div class="room"></div></div>
     <canvas class="map" width="300" height="192"></canvas>
     <div class="stick"><i></i></div><button class="run" data-a="run" aria-label="Run">\u23E9</button>
