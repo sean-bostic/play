@@ -16,7 +16,7 @@
   header { display: flex; align-items: center; gap: 1.4vw; padding: 1.6vh 2vw 1vh; }
   #logo { height: 9vh; width: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
   #logo.hidden, #rocket.hidden { display: none; }
-  #rocket { height: 13vh; width: 18.9vh; margin: -2vh -1vw -2vh -1vw; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+  #rocket { height: 12.4vh; width: 18vh; margin: -1.2vh -1vw -2.2vh -1vw; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
   h1 { margin: 0; font-size: 4.2vh; font-weight: 800; letter-spacing: .01em; }
   .sub { color: var(--dim); white-space: nowrap; font-size: 2vh; margin-top: .3vh; }
   #tabs { display: flex; gap: .8vw; margin-left: 2vw; }
@@ -103,7 +103,7 @@
 </head>
 <body>
 <header>
-  <img id="logo" class="hidden" alt=""><canvas id="rocket" class="hidden" role="img" aria-label="Global leaderboard"></canvas>
+  <img id="logo" class="hidden" alt=""><img id="rocket" class="hidden" alt="Global leaderboard">
   <div><h1 id="title">Leaderboard</h1><div class="sub" id="sub">Season 1 · best combined score over all three courses</div></div>
   <nav id="tabs" aria-label="Boards"></nav>
   <div class="live"><span class="dot" id="dot"></span><button id="latestBtn" type="button" title="Show or hide the latest round (L)"></button><button id="seen" type="button" title="Mark everything here seen (C)">✓ Seen</button><span id="when">connecting…</span><button id="refresh" type="button" title="Refresh now (R)" aria-label="Refresh now">⟳</button></div>
@@ -112,7 +112,7 @@
 <main id="cols"></main>
 <div id="card" role="dialog" aria-modal="true"><div class="box" id="cardBox"></div></div>
 
-<script src="boardwatchers.js?v=8d67ce2"></script>
+<script src="boardwatchers.js?v=ecce3fe"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
