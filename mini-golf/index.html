@@ -6,17 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1f2a1c">
-<title>Mini Golf</title>
+<title>Micro Golf</title>
 <!-- 🏌️ the browser tab's icon and the Home Screen's, from the user's golf logo (2026-12-15: "Can you make it with my golf
      logo?"): made by tools/sean/icons.mjs into sean/, which is not in git; without it there is no icon and nothing else changes -->
 <link rel="icon" type="image/png" sizes="32x32" href="sean/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="sean/icon-192.png">
 <link rel="apple-touch-icon" href="sean/icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Mini Golf">
+<meta name="apple-mobile-web-app-title" content="Micro Golf">
 <!-- 🔗 what a texted link shows (2026-12-15): the title, a line, and the logo picture (sean/share.jpg, made by
      tools/sean/icons.mjs). A link preview needs the picture's full address: tools/build-web.mjs writes it in for the page
      it builds (the real one or the lab's), and takes the picture's line out when sean/ isn't on the page. -->
-<meta property="og:title" content="Sean's 9 Hole Challenge">
+<meta property="og:title" content="Sean's Micro Golf Challenge">
 <meta property="og:url" content="https://sean-bostic.github.io/play/mini-golf/">
 <meta property="og:description" content="A tiny golfer, real golf. Play 9 holes and get on the leaderboard.">
 <meta property="og:type" content="website">
@@ -55,7 +55,7 @@
   #card { left: calc(var(--sl) + 44px) !important; }
   body.theater #b-lb, body.mapping #b-lb, body.intro #b-lb, body.lbtv #b-lb, body:has(#sheet-card.end.open) #b-lb { opacity: 0 !important; pointer-events: none !important; }
 </style>
-<!-- Mini Golf (Dad Hour Studios, codename): a tiny golfer playing real golf in the basement. The physics is in src/core
+<!-- Micro Golf (Mini Golf until 2026-12-26; Dad Hour Studios, codename): a tiny golfer playing real golf in the basement. The physics is in src/core
      (no page needed: npm test). The basement is Callsign's, imported live (src/level.js). -->
 <style>
   :root { --panel: rgba(18, 26, 16, 0.62); --line: rgba(235, 255, 225, 0.2); --ink: #f6fbf2; --dim: #c2cfba; --green: #8fe36b; --yellow: #f6d23a; --red: #ef5a4c;
@@ -180,6 +180,7 @@
   .holes button small { display: block; font-size: 11px; font-weight: 500; color: var(--dim); }
   .holes button.on { border-color: #d9ffc6; background: rgba(143, 227, 107, 0.22); }
   .mrow { display: flex; gap: 10px; } .mrow .mbtn { flex: 1 1 0; min-width: 0; min-height: 48px; font-size: 14px; text-align: center; padding: 6px 4px; }
+  .mrow.four { gap: 7px; } .mrow.four .mbtn { font-size: clamp(11.5px, 3.4vw, 14px); padding: 4px 2px; white-space: nowrap; } .mrow.four i { display: block; font-style: normal; font-size: 15px; line-height: 1.15; }
   @media (max-height: 760px) and (orientation: portrait) { .mbig .mbtn { min-height: 54px; } .mbig .mbtn small { margin-top: 0; } .mrow .mbtn { min-height: 44px; } } /* (📱 Safari's toolbars up: the whole menu still fits, New Round never cut off: the user, 2026-12-15) */
   .mlabel { font-size: 12px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 -4px; }
   .seg { display: flex; gap: 8px; } .seg button { flex: 1; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); font-weight: 800; font-size: 17px; }
@@ -423,14 +424,22 @@
   #b-mull[data-s="banked"] svg.ball { opacity: 0.5; }
   #b-mull[data-s="used"] svg.ball { filter: grayscale(1) brightness(0.62); opacity: 0.7; }
   #b-mull[data-s="banked"] small, #b-mull[data-s="used"] small { opacity: 0.6; }
+  #b-restart svg { width: 32px; height: 32px; display: block; transition: opacity 0.2s; } #b-restart[data-s="banked"] { cursor: default; } #b-restart[data-s="banked"] svg { opacity: 0.45; } #b-restart[data-s="eligible"]:active svg { transform: scale(0.92); }
+  #b-restart.asking { background: rgba(224, 52, 43, 0.3) !important; border-color: #ff6a5e !important; }
+  #rs-ask#rs-ask { border-color: #ff6a5e; } #rs-ask #rs-yes { background: #e0342b; color: #fff; border: 0; }
   #b-mull.asking { background: rgba(143, 227, 107, 0.22) !important; border-color: var(--green) !important; }
   #mull-ask { position: fixed; z-index: 30; display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 14px; border-radius: 999px; background: rgba(18, 26, 16, 0.86); border-color: var(--green); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); white-space: nowrap; touch-action: manipulation; animation: mull-in 0.14s ease-out; }
+  #rs-ask { position: fixed; z-index: 30; display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 14px; border-radius: 999px; background: rgba(18, 26, 16, 0.86); border-color: var(--green); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); white-space: nowrap; touch-action: manipulation; animation: mull-in 0.14s ease-out; }
   #mull-ask span { font-size: 15px; font-weight: 700; margin-right: 4px; }
+  #rs-ask span { font-size: 15px; font-weight: 700; margin-right: 4px; }
   #mull-ask button { min-height: 44px; min-width: 64px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 800; }
+  #rs-ask button { min-height: 44px; min-width: 64px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 800; }
   #ma-use { background: var(--green); color: #10240a; } #ma-no { background: rgba(255, 255, 255, 0.12); color: var(--ink); }
   @keyframes mull-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
   body.mapping #b-mull, body.intro #b-mull, body.range #b-mull, body.theater #b-mull { display: none; }
+  body.mapping #b-restart, body.intro #b-restart, body.range #b-restart, body.theater #b-restart { display: none; }
   body.mapping #mull-ask, body.intro #mull-ask, body.range #mull-ask, body.theater #mull-ask { display: none; }
+  body.mapping #rs-ask, body.intro #rs-ask, body.range #rs-ask, body.theater #rs-ask { display: none; }
   .sc sup.mul { color: #ff6a5c; font-size: 9px; font-weight: 800; margin-left: 1px; }
   /* 🍺 the round's beers, under the card (core/cart.js: a tap on the beverage cart, or K) */
   #sc-beer { margin: 8px 0 0; text-align: center; font-size: 15px; font-weight: 700; color: #f5c451; }
@@ -592,9 +601,19 @@
   #sheet-name.welcome #nm-ask { display: block; } #sheet-name.welcome #nm-title { font-size: 21px; line-height: 1.25; } #sheet-name.welcome #nm-sub { color: var(--yellow); font-weight: 600; margin-top: 8px; }
   #sheet-name.welcome .box { display: flex; flex-direction: column; } #sheet-name.welcome #nm-sub { order: 4; margin: 10px 0 0; } #sheet-name.welcome #nm-err { order: 5; } #sheet-name.welcome .row { order: 6; }
   #sheet-name.welcome #nm-title { order: 1; } #sheet-name.welcome #nm-ask { order: 2; } #sheet-name.welcome #nm-input { order: 3; }
-  #finger { position: fixed; left: 50%; top: 34%; z-index: 3; font-size: 52px; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6)); animation: swipe-demo 2.4s ease-in-out infinite; }
+  /* 🖐️ Fish King's teaching hand (the user, 2026-12-26: "I'd like to make the tutorial use the fingers/hand from the fish game tutorial"):
+     a picture of it (game/hand/swipe.webp), its fingertip on the box's own corner, a gold ring under the tip while it presses.
+     The first tee's (#finger) and the Perfect Strikes lesson's (#ghost, src/view/lesson.js) */
+  .hand3d { position: fixed; width: 0; height: 0; pointer-events: none; }
+  .hand3d img { position: absolute; width: 184px; max-width: none; height: auto; left: -8.5px; top: -6px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45)); }
+  .hand3d i { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; box-sizing: border-box; border-radius: 50%; border: 4px solid #ffd640; background: rgba(255,214,64,0.35); opacity: 0; }
+  @media (max-height: 500px) { .hand3d img { width: 118px; left: -5.4px; top: -3.8px; } .hand3d i { left: -14px; top: -14px; width: 28px; height: 28px; border-width: 3px; } }
+  #finger { left: 50%; top: 32%; z-index: 3; pointer-events: none; animation: hand-swipe 2.7s linear infinite; }
+  #finger i { animation: hand-press 2.7s linear infinite; }
+  @keyframes hand-swipe { 0% { transform: translate(14px, 40px); opacity: 0; } 13% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 54% { transform: translate(0, 22vh); } 63% { transform: translate(0, 22vh); animation-timing-function: ease-in; } 70% { transform: translate(0, -7vh); opacity: 1; } 82% { transform: translate(0, -7vh); opacity: 1; } 94%, 100% { transform: translate(14px, 0); opacity: 0; } }
+  @keyframes hand-press { 0%, 13% { opacity: 0; } 16%, 69% { opacity: 1; } 72%, 100% { opacity: 0; } }
   @keyframes swipe-demo { 0% { transform: translate(-50%, 0); opacity: 0; } 10% { opacity: 0.95; } 55% { transform: translate(-50%, 22vh); opacity: 0.95; } 68% { transform: translate(-50%, 22vh); } 76% { transform: translate(-50%, 2vh); opacity: 0.9; } 88%, 100% { transform: translate(-50%, 0); opacity: 0; } }
-  body.intro #finger, body.lesson #finger, body.busy #finger, body.mapping #finger { display: none; }
+  body.intro #finger, body.lesson #finger, body.busy #finger, body.mapping #finger, #finger.hidden { display: none; }
   #mousey { position: fixed; left: 50%; top: 30%; z-index: 3; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 6px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6)); animation: swipe-demo 2.4s ease-in-out infinite; }
   #mousey span { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; text-shadow: 0 1px 3px #000; }
   #mousey .lb { animation: mouse-press 2.4s ease-in-out infinite; }
@@ -735,7 +754,7 @@
   })();
 </script>
 <canvas id="view"></canvas>
-<div id="card" class="glass"><div class="h">Mini <i>Golf</i></div><div id="cardtext" class="k">Loading the basement…</div></div>
+<div id="card" class="glass"><div class="h">Micro <i>Golf</i></div><div id="cardtext" class="k">Loading the basement…</div></div>
 <button id="b-lb" aria-label="Leaderboard">🏆</button>
 <canvas id="minimap" class="hidden" role="button" aria-label="Mini map of the hole. Tap for the big map"></canvas>
 <nav id="top">
@@ -745,10 +764,13 @@
   <button id="b-keys" class="glass" aria-label="The keys" title="The keys (?)">⌨️<small>KEYS</small></button>
   <button id="b-radio" class="glass hidden" aria-label="The radio">📻<small>RADIO</small><b class="pp">PRESS<br>PLAY</b></button>
   <button id="b-mull" class="glass hidden" data-s="banked" aria-disabled="true" aria-label="Mulligan: one free do-over this round, ready once you have hit a shot on this hole" title="Mulligan: one free do-over this round, ready once you have hit a shot on this hole"><svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="mg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.65" stop-color="#eef0ec"/><stop offset="1" stop-color="#b9beb5"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#mg)" stroke="#20251d" stroke-width="1.1"/><g fill="#b4b9ae"><circle cx="10" cy="8.6" r="0.95"/><circle cx="16" cy="6.4" r="0.95"/><circle cx="22" cy="8.6" r="0.95"/><circle cx="6.6" cy="13.4" r="0.9"/><circle cx="25.4" cy="13.4" r="0.9"/><circle cx="6.8" cy="19.6" r="0.9"/><circle cx="25.2" cy="19.6" r="0.9"/><circle cx="10.4" cy="24.4" r="0.95"/><circle cx="16" cy="26.2" r="0.95"/><circle cx="21.6" cy="24.4" r="0.95"/></g><text class="m" x="16" y="21.3" text-anchor="middle">M</text></svg><b class="badge lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 7.4V5.9a2.4 2.4 0 0 1 4.8 0v1.5" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="4.2" y="7.2" width="7.6" height="5.6" rx="1.2" fill="#fff"/><circle cx="8" cy="9.6" r="0.85" fill="#4a4f55"/><rect x="7.55" y="9.9" width="0.9" height="1.6" rx="0.3" fill="#4a4f55"/></svg></b><small>MULL</small></button>
+  <!-- 🔴 restart the round (the user, 2026-12-26: "under the mulligan add a restart round button with the same sorta interface as mulligan but with a red button"): it asks first -->
+  <button id="b-restart" class="glass hidden" data-s="banked" aria-disabled="true" aria-label="Restart the round" title="Restart the round"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#e0342b" stroke="#fff" stroke-width="1.6"/><path d="M10.2 13.2 A7 7 0 1 1 9.2 17.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M8.6 8.2 L9.4 14.6 L15.4 12.6 Z" fill="#fff"/></svg><small>RESTART</small></button>
 </nav>
 <!-- 📻 College Days' radio (src/main.js radioDraw; core/radio.js): the song, back to its start, play or pause, the next, mute -->
 <div id="radio" class="glass" role="group" aria-label="Radio"><span id="rd-name"></span><button id="rd-back" aria-label="From the start"></button><button id="rd-play" aria-label="Pause"></button><button id="rd-next" aria-label="Next song"></button><button id="rd-mute" aria-label="Mute the radio"></button></div>
 <div id="mull-ask" class="glass hidden" role="alertdialog" aria-label="Use your mulligan?"><span>Use your mulligan?</span><button id="ma-use">Use It</button><button id="ma-no">Cancel</button></div>
+<div id="rs-ask" class="glass hidden" role="alertdialog" aria-label="Restart the round?"><span>Restart round?</span><button id="rs-yes">Restart</button><button id="rs-no">Cancel</button></div>
 <div id="mz"><div id="mz-mark" class="hidden"></div><div id="mz-pin" class="hidden"></div><div id="mz-words" role="status"></div></div>
 <div id="bottom">
   <div id="club" class="glass">
@@ -765,7 +787,7 @@
 <svg id="arc" viewBox="0 0 120 120" aria-hidden="true"></svg>
 <div id="hint" class="glass">Drag anywhere to aim</div>
 <!-- 👋 the first time (src/core/onboard.js): a finger showing the swipe until the first swing; the fly-through's "tap to skip" -->
-<div id="finger" class="hidden" aria-hidden="true">👆</div>
+<div id="finger" class="hand3d hidden" aria-hidden="true"><i></i><img src="hand/swipe.webp" alt="" draggable="false"></div>
 <!-- 🖱️ the same for keyboard and mouse: a mouse, its left button held, dragging down and flicking up (main.js kbam) -->
 <div id="mousey" class="hidden" aria-hidden="true"><svg viewBox="0 0 40 60" width="44" height="66"><rect x="2" y="2" width="36" height="56" rx="18" fill="#f4f6f2" stroke="#20251d" stroke-width="2.5"/><path class="lb" d="M20 3.5 V24 H3.5 V20 A16.5 16.5 0 0 1 20 3.5 Z" fill="#8fe36b"/><path d="M3 24 H37 M20 3 V24" stroke="#20251d" stroke-width="2.2"/><rect x="17.5" y="9" width="5" height="9" rx="2.5" fill="#20251d" opacity="0.55"/></svg><span>drag ↓ then flick ↑</span></div>
 <div id="skipi" aria-hidden="true">Tap to skip</div>
@@ -802,7 +824,7 @@
 <section id="sheet-menu" class="sheet"><div class="box menu">
   <!-- the front: four big buttons, the holes behind a row that opens (src/core/menu.js has the menu's shape) -->
   <div class="pane" data-pane="home">
-    <h2>⛳ Mini Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
+    <h2>⛳ Micro Golf</h2><p id="menu-sub">A tiny golfer, real golf, the basement.</p>
     <!-- ⛳ which course (src/core/which.js): the Basement is the first one, and the one the leaderboard is for -->
     <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>By the tree</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>Eighteen holes</small></button></div>
     <div class="mbig">
@@ -820,7 +842,7 @@
     <!-- 🚁 the flyover (src/core/flyover.js): over the whole course hole by hole, or the hole you're on; opens in place, like Holes, so the menu is no taller -->
     <div id="m-fly" class="mrow hidden"><button class="mbtn" id="m-fly-all">🚁 Whole Course<small>Hole 1 to the last</small></button><button class="mbtn" id="m-fly-hole">🚁 This Hole<small>The one you're on</small></button></div>
     <div id="m-holes" class="holes hidden"></div>
-    <div class="mrow"><button class="mbtn" id="m-card">📋 Scorecard</button><button class="mbtn" id="m-new">↺ New Round</button><button class="mbtn" id="m-close">✕ Close</button></div>
+    <div class="mrow four"><button class="mbtn" id="m-card"><i>📋</i>Scorecard</button><button class="mbtn" id="m-new"><i>↺</i>New Round</button><button class="mbtn" id="m-tut"><i>🎓</i>Tutorial</button><button class="mbtn" id="m-close"><i>✕</i>Close</button></div>
   </div>
   <!-- 🎯 practice (2026-12-20): pick one of two (core/menu.js PRACTICE); neither is a round, nothing is scored or posted -->
   <div class="pane hidden" data-pane="practice">
@@ -874,7 +896,7 @@
   <div class="pane hidden" data-pane="board">
     <div class="mhead"><button class="mbtn m-back" aria-label="Back to the menu">‹ Back</button><button class="btn go lb-topinv" id="lb-invite-top" aria-label="Invite a friend to this board">📨 Invite</button></div>
     <div id="lb-pull" class="lb-pull" aria-hidden="true"><span>Pull to refresh</span></div>
-    <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's 9 Hole Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
+    <div class="lb-head"><img id="lb-logo" class="hidden" alt="Sean's Micro Golf Challenge"><div id="lb-flag" class="lb-flag" aria-hidden="true">⛳</div><h2 id="lb-title">Leaderboard</h2><p id="lb-sub"></p></div>
     <div id="lb-tabs" class="lb-tabs" role="tablist" aria-label="Course"></div>
     <div id="lb-rows" class="lb-rows"></div>
     <p id="lb-note" class="lb-note"></p>
@@ -959,7 +981,7 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=205220e"></script>
+<script src="mini-golf.js?v=0453b88"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
 </html>
