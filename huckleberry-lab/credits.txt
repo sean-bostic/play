@@ -1,0 +1,6 @@
+Huckleberry: credits
+
+- People: built with MakeHuman (CC0 system assets) and MPFB, repainted by tools/make-people.py.
+- Movement: Carnegie Mellon University motion capture database (mocap.cs.cmu.edu, created with funding from NSF EIA-0196217), BVH port by B. Hahne. Subjects 9, 13, 16, 35 and 60.
+- three.js (MIT), esbuild (MIT).
+- The horse, town, hats, guns, cards and every sound are made in this game's own code and tools.
