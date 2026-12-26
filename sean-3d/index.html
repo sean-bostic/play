@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Sean lab</title>
+<meta name="claude:search" content="A 3D character playground. Walk a cartoon caricature figure around a lawn with an on-screen stick or the keyboard, switch between tux, buff and baseball outfits, and play moves such as golf, wave, cheer, sit and jump. A second screen poses him by dragging his hands, feet and hips.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#9fb4c6}
+iframe{display:block;width:100%;height:100%;border:0}
+a{position:fixed;z-index:1;right:8px;top:50px;padding:10px;font:600 13px system-ui;color:#1b2438}
+</style>
+</head>
+<body>
+<a href="credits.txt" target="_blank" rel="noopener">Credits</a>
+<script>
+// The lab's two pages (play.html, rig.html) run in a frame. They ask for each other, or another outfit, by message: "rig.html#buff".
+let frame;
+function show(page) {
+  frame?.remove();
+  frame = document.createElement('iframe');
+  frame.title = '3D Sean';
+  frame.allow = 'clipboard-write; fullscreen';
+  frame.src = page;
+  frame.onload = () => frame.focus();
+  document.body.append(frame);
+}
+addEventListener('message', (e) => {
+  if (e.source === frame?.contentWindow && /^(play|rig)\.html(#(buff|baseball))?$/.test(e.data?.lab)) show(e.data.lab);
+});
+show('play.html');
+</script>
+</body>
+</html>
+<!-- c0ab01e -->
