@@ -134,6 +134,7 @@
   /* 🎯 practice (2026-12-20): the chooser's two cards, and the bar that is up the whole time you practise */
   .pcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mbtn.pcard { min-height: 168px; text-align: center; font-size: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .mbtn.pcard .pi { font-size: 52px; line-height: 1.15; } .mbtn.pcard small { font-size: 12.5px; } .mbtn.pcard.on { border-color: var(--green); background: rgba(143, 227, 107, 0.2); }
+  #pr-hole { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; font-size: 18px; text-align: left; } #pr-hole .pi { font-size: 44px; line-height: 1; } #pr-hole small { font-size: 12.5px; } #pr-hole.on { border-color: var(--green); background: rgba(143, 227, 107, 0.2); }
   #pr-sub { margin: 0; color: var(--dim); font-size: 14px; } #pr-play { min-height: 60px; font-size: 19px; }
   @media (orientation: landscape) and (max-height: 500px) { .mbtn.pcard { min-height: 116px; } .mbtn.pcard .pi { font-size: 38px; } #pr-play { min-height: 50px; } }
   #pbar { position: fixed; left: calc(var(--sl) + 10px); top: calc(var(--st) + 46px); display: none; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 3; pointer-events: none; } #pbar button { pointer-events: auto; } /* (only its buttons take a touch: the gaps between them are the picture's) */
@@ -843,7 +844,7 @@
     <div class="seg cards course pick-course" role="group" aria-label="Course"><button data-c="basement" class="on"><img src="courses/basement.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Basement</span><small>The first nine</small></button><button data-c="living"><img src="courses/living.webp" alt="" width="640" height="400" decoding="async"><span class="cn">Living Room</span><small>By the tree</small></button><button data-c="college"><img src="courses/college.webp" alt="" width="640" height="400" decoding="async"><span class="cn">College Days</span><small>Eighteen holes</small></button></div>
     <div class="mbig">
       <button class="mbtn go" id="m-play">⛳ Play a Round</button>
-      <button class="mbtn" id="m-practice">🎯 Practice<small>Driving Range · Putting Green</small></button>
+      <button class="mbtn" id="m-practice">🎯 Practice<small>Range · Putting Green · Any Hole</small></button>
       <button class="mbtn" id="m-board">🏆 Leaderboard<small>Everyone's best round · Invite friends</small></button>
       <button class="mbtn" id="m-settings">⚙️ Settings<small>Golfer · Name · Sound · A lesson</small></button>
       <button class="mbtn" id="m-multi">👥 Multiplayer<small>Head-to-head · A round with a friend, live</small></button>
@@ -866,7 +867,7 @@
       <button class="mbtn pcard" id="m-range"><span class="pi">🏌️</span>Driving Range<small>One flat field · Every club's numbers</small></button>
       <button class="mbtn pcard" id="m-putt"><span class="pi">⛳</span>Putting Green<small>Five cups · Real breaks</small></button>
     </div>
-    <button class="mbtn" id="pr-hole" aria-expanded="false" aria-controls="pr-holes">🔁 Practice a Hole<small>Any shot, over and over · A flag for each one</small></button>
+    <button class="mbtn" id="pr-hole" aria-expanded="false" aria-controls="pr-holes"><span class="pi">🔁</span><span>Practice a Hole<small>The same shot, over and over</small></span></button>
     <div id="pr-holes" class="holes hidden"></div>
     <button class="mbtn go" id="pr-play">⛳ Play a Round</button>
   </div>
@@ -997,6 +998,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=eb5f39c"></script>
+<script src="mini-golf.js?v=7f6181e"></script>
 </body>
 </html>
