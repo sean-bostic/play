@@ -140,10 +140,16 @@
   body.range #pbar { display: flex; } #pbar .prow { display: flex; gap: 6px; } #pbar .pg { display: none; } body.pgreen #pbar .pg { display: flex; }
   #pbar button { min-height: 38px; min-width: 38px; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(12, 22, 14, 0.62); color: var(--ink); font-weight: 700; font-size: 13px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   /* 🔁 practising one hole: the bar with Play a Round and Next Hole, beside the little map */
-  #p-next { display: none; } body.drill #pbar { display: flex; left: calc(var(--sl) + 100px); } body.drill #p-next { display: block; } body.drill #p-switch { display: none; }
+  #p-next { display: none; } body.drill #pbar { display: flex; left: calc(var(--sl) + 100px); } body.drill #p-next { display: block; } body.drill #p-switch, #pbar .pd { display: none; } body.drill #pbar .pd { display: flex; } #p-tee { display: none; } body.offtee #p-tee { display: block; }
+  body.drill #b-mull, body.drill #b-restart { display: none; }
+  #dr-ask { position: fixed; z-index: 6; left: 50%; bottom: calc(var(--sb) + 21%); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; } #dr-ask.hidden { display: none; }
+  #dr-play { position: relative; overflow: hidden; pointer-events: auto; min-height: 56px; padding: 6px 26px 10px; border-radius: 999px; border: 2px solid #d9ffc6; background: #8fe36b; color: #10200b; font-size: 19px; font-weight: 900; white-space: nowrap; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5); touch-action: manipulation; }
+  @media (orientation: landscape) and (max-height: 500px) { body.drill.busy #pbar { display: none; } #dr-ask { bottom: calc(var(--sb) + 12px); } #dr-play { min-height: 48px; } }
+  #dr-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #10200b; opacity: 0.65; transform-origin: left; }
+  #dr-ask span { font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 0 2px #000, 0 1px 4px #000; }
   body.intro #pbar { display: none; } body.drill.busy #pbar { opacity: 0.45; }
   @media (orientation: landscape) { body.drill #pbar { left: calc(var(--sl) + 170px); } }
-  @media (orientation: portrait) { body.drill #hint { top: calc(var(--st) + 92px); } }
+  @media (orientation: portrait) { body.drill #hint { top: calc(var(--st) + 138px); } }
   #pbar button.go { background: rgba(143, 227, 107, 0.9); color: #10200b; border-color: #d9ffc6; } #pbar button.on { background: rgba(143, 227, 107, 0.35); border-color: var(--green); }
   #pbar button:active { filter: brightness(1.25); } #p-cups button { font-size: 16px; padding: 4px 0; } #p-dist button { padding: 4px 8px; } #p-dist i { width: 2px; } #p-dist [data-s].on { background: rgba(143, 227, 107, 0.9); color: #10200b; border-color: #d9ffc6; } /* (🏌️ Putt | Chip, then the length) */
   body.theater #pbar, body.mapping #pbar, body.lesson #pbar, body:has(#sheet-card.end.open) #pbar { opacity: 0 !important; } :is(body.theater, body.mapping, body.lesson, body:has(#sheet-card.end.open)) #pbar button { pointer-events: none !important; }
@@ -808,9 +814,12 @@
 <!-- 🎯 always up while practising (core/menu.js PRACTICE_BAR): a round in one tap, or the other practice; on the putting green the cups and the putt's length too -->
 <div id="pbar" aria-label="Practice">
   <div class="prow"><button id="p-play" class="go">⛳ Play a Round</button><button id="p-switch">🎯 Switch Practice</button><button id="p-next">Next Hole ▶</button></div>
+  <div class="prow pd"><button id="p-pick">🔁 Pick a Hole</button><button id="p-tee">↩ Back to Tee</button></div>
   <div class="prow pg" id="p-cups" role="group" aria-label="Cup"><button data-k="0">1</button><button data-k="1">2</button><button data-k="2">3</button><button data-k="3">4</button><button data-k="4">5</button><button id="p-again" aria-label="The same shot again">↺</button></div>
   <div class="prow pg" id="p-dist" role="group" aria-label="Putt or chip, and how long"><button data-s="putt" class="on">Putt</button><button data-s="chip">Chip</button><i></i><button data-d="short">Short</button><button data-d="medium">Medium</button><button data-d="long">Long</button></div>
 </div>
+<!-- 🔁 a practice shot has stopped (core/drill.js): tap to play on from there; the bar runs out and it's the same shot again -->
+<div id="dr-ask" class="hidden"><button id="dr-play">▶ Play It From Here<i id="dr-bar"></i></button><span>Double-tap: same shot again</span></div>
 <div id="topo-key" class="glass" aria-hidden="true">Slope<div class="bar"></div><div class="n"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>6%</span></div>A line every 2 cm up · Dots roll downhill</div>
 <div id="keys"><b>?</b> All the keys</div>
 <section id="sheet-card" class="sheet"><div class="box">
@@ -857,6 +866,8 @@
       <button class="mbtn pcard" id="m-range"><span class="pi">🏌️</span>Driving Range<small>One flat field · Every club's numbers</small></button>
       <button class="mbtn pcard" id="m-putt"><span class="pi">⛳</span>Putting Green<small>Five cups · Real breaks</small></button>
     </div>
+    <button class="mbtn" id="pr-hole" aria-expanded="false" aria-controls="pr-holes">🔁 Practice a Hole<small>Any shot, over and over · A flag for each one</small></button>
+    <div id="pr-holes" class="holes hidden"></div>
     <button class="mbtn go" id="pr-play">⛳ Play a Round</button>
   </div>
   <div class="pane hidden" data-pane="settings">
@@ -986,6 +997,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=1c19897"></script>
+<script src="mini-golf.js?v=320f695"></script>
 </body>
 </html>
