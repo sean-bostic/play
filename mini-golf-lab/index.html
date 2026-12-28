@@ -134,6 +134,7 @@
   /* 🎯 practice (2026-12-20): the chooser's two cards, and the bar that is up the whole time you practise */
   .pcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mbtn.pcard { min-height: 168px; text-align: center; font-size: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .mbtn.pcard .pi { font-size: 52px; line-height: 1.15; } .mbtn.pcard small { font-size: 12.5px; } .mbtn.pcard.on { border-color: var(--green); background: rgba(143, 227, 107, 0.2); }
+  #pr-courses.hidden { display: none; }
   #pr-hole { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; font-size: 18px; text-align: left; } #pr-hole .pi { font-size: 44px; line-height: 1; } #pr-hole small { font-size: 12.5px; } #pr-hole.on { border-color: var(--green); background: rgba(143, 227, 107, 0.2); }
   #pr-sub { margin: 0; color: var(--dim); font-size: 14px; } #pr-play { min-height: 60px; font-size: 19px; }
   @media (orientation: landscape) and (max-height: 500px) { .mbtn.pcard { min-height: 116px; } .mbtn.pcard .pi { font-size: 38px; } #pr-play { min-height: 50px; } }
@@ -998,6 +999,6 @@
     <div id="th-out" class="hidden"><img id="th-img" alt="The replay as a GIF"><div class="side"><p id="th-size"></p><div class="row"><button class="btn go" id="th-share">Share…</button><a class="btn" id="th-dl" download>⬇ Download</a><button class="btn" id="th-back">Back</button></div></div></div>
   </div>
 </div>
-<script src="mini-golf.js?v=7f6181e"></script>
+<script src="mini-golf.js?v=17c85da"></script>
 </body>
 </html>
