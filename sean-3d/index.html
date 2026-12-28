@@ -21,7 +21,7 @@ function show(page) {
   frame?.remove();
   frame = document.createElement('iframe');
   frame.title = '3D Sean';
-  frame.allow = 'clipboard-write; fullscreen';
+  frame.allow = 'clipboard-write; fullscreen; autoplay';
   frame.src = page;
   frame.onload = () => frame.focus();
   document.body.append(frame);
@@ -29,8 +29,9 @@ function show(page) {
 addEventListener('message', (e) => {
   if (e.source === frame?.contentWindow && /^(play|rig)\.html(#(buff|baseball))?$/.test(e.data?.lab)) show(e.data.lab);
 });
+for (const t of ['dragover', 'drop']) addEventListener(t, (e) => e.preventDefault()); // (a song dropped beside the frame must not open in its place)
 show('play.html');
 </script>
 </body>
 </html>
-<!-- c0ab01e -->
+<!-- 5701357 -->
