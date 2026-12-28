@@ -24,8 +24,8 @@ body.bcast #card, body.bcast #top, body.bcast #b-lb, body.bcast #radio, body.bca
 #bc-cap span { background: rgba(0, 0, 0, 0.72); padding: 4px 10px 5px; border-radius: 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 #bc-cap b { color: #ffd900; font-weight: 700; }
 #bc-cap span:empty { display: none; }
-#bc-skip { position: absolute; left: 50%; bottom: calc(var(--b) + 3px); transform: translateX(-50%); font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; opacity: 0; transition: opacity 0.4s; text-shadow: 0 0 2px #000, 0 1px 3px rgba(0,0,0,0.9); white-space: nowrap; }
-#bc.skip #bc-skip { opacity: 0.85; }
+#bc-skip { position: absolute; left: 50%; bottom: calc(var(--b) + 3px); transform: translateX(-50%); font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; font-weight: 700; opacity: 0; transition: opacity 0.4s; text-shadow: 0 0 2px #000, 0 1px 3px rgba(0,0,0,0.9); white-space: nowrap; }
+#bc.skip #bc-skip { opacity: 1; }
 #bc-wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 800; letter-spacing: 0.16em; font-size: 15px; text-shadow: 0 1px 4px #000; display: none; }
 #bc.wait #bc-wait { display: block; } #bc.wait #bc-l3, #bc.wait #bc-cap { display: none; }
 @media (orientation: landscape) and (max-height: 500px) { #bc-l3 { bottom: calc(var(--b) + 70px); } #bc-l3 .h { font-size: 22px; } }
