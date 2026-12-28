@@ -4,3 +4,5 @@
 - The swipe: Mini Golf's src/core/swing.js.
 - "Baseball Player" by patrick.ambrose2840, CC-BY 4.0 (its own bat removed, a skeleton added): https://sketchfab.com/3d-models/baseball-player-e0324e1f3cb54896b7072fc6cc697bca
 - The swing and the pitch (src/motion.js): motion capture, subject 124, trials 07 and 01, CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (created with funding from NSF EIA-0196217); BVH port by B. Hahne (cgspeed). Free to use, also in products; not to be resold as data.
+- Babe Ruth and the CLASSIC ballplayers: made with MakeHuman and its MPFB tool for Blender (its people, hair, shoes and skins are CC0): http://www.makehumancommunity.org
+- Babe Ruth's numbers: Baseball Almanac. The 1920s park's distances: Wikipedia and SABR.
