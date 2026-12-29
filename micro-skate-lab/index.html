@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Micro Skate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#14110f">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#14110f;font:900 14px Orbitron,system-ui,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}[hidden]{display:none!important}
+:root{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--t:max(10px,env(safe-area-inset-top));--b:max(12px,env(safe-area-inset-bottom));--ink:0 0 3px #000,2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#14110f;z-index:9;font-size:18px;letter-spacing:2px}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;text-shadow:var(--ink)}.play #hud{display:block}
+#tl{position:absolute;left:var(--l);top:var(--t);width:150px}#tl small{font-size:9px;letter-spacing:1px;color:#e8edf5;display:block}#score{font-size:21px;font-style:italic;color:#ffd21f;text-align:right;line-height:20px;margin-top:-6px;text-shadow:2px 2px 0 #15206b,0 0 3px #000}
+#meter{height:7px;border:2px solid #dfe5ee;border-radius:2px;background:#0009;margin-top:2px;box-shadow:0 1px 3px #000}#meter i{display:block;height:100%;width:0;background:#2fd84a}#meter i.hot{background:#ffe326;animation:hot .24s infinite alternate}@keyframes hot{to{background:#ff8a00}}
+#letters{margin-top:6px;font-size:15px;letter-spacing:4px}#letters i{color:#fff6;font-style:normal;text-shadow:none}#letters i.yes{color:#ffb31f;text-shadow:var(--ink)}
+#clock{position:absolute;left:0;right:0;top:var(--t);text-align:center;font-size:27px;color:#ff2a22;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,0 0 4px #000}#clock.low{animation:low .5s infinite alternate}@keyframes low{to{transform:scale(1.25)}}
+#switch{position:absolute;right:calc(var(--r) + 56px);top:calc(var(--t) + 6px);font-size:12px;font-style:italic;color:#d9b34a}
+#pause{position:fixed;display:none;right:var(--r);top:var(--t);width:44px;height:40px;border:0;border-radius:9px;background:#0007;color:#fff;font:900 15px system-ui;z-index:3}.play #pause{display:block}
+#combo{position:absolute;left:24%;right:24%;bottom:calc(var(--b) + 6px);text-align:center;font-style:italic;letter-spacing:.5px;transform-origin:50% 100%}#line{font-size:17px;line-height:22px;color:#e9edf2}#pts{font-size:25px;line-height:28px;color:#e9edf2}
+#combo .gap{color:#22b9ff}#combo .sp{color:#ffe326}#combo .perfect{color:#35e04b}#combo .sloppy{color:#ff6d86}
+#combo.gone{opacity:0;transform:scale(.4);transition:.22s}#combo.live{opacity:1}#combo.done{animation:done 1.15s both}@keyframes done{0%{transform:scale(1.22)}14%{transform:none}70%{transform:none;opacity:1}100%{transform:scale(.55);opacity:.9}}
+#combo.lost{color:#ff2643}#combo.lost #line,#combo.lost #pts{color:#ff2643}#combo.lost b{display:inline-block;animation:drop 1s var(--d) both ease-in}#combo.lost #pts{animation:drop 1s .6s both ease-in;--x:20px;--r:60deg}@keyframes drop{to{transform:translate(var(--x),60vh) rotate(var(--r));opacity:.6}}
+#bal{position:absolute;left:50%;top:46%}#bal::before{content:'';position:absolute;border:3px solid #ff2a22;border-radius:3px;box-shadow:0 0 3px #000}#bal i{position:absolute;background:#ffe326;box-shadow:0 0 4px #000;border-radius:2px}
+#bal.flat::before{width:130px;height:5px;left:-68px;top:-86px;border-top:0}#bal.flat i{width:6px;height:18px;left:-3px;top:-93px;transform:translateX(calc(var(--b) * 62px))}#bal.tall::before{height:120px;width:5px;left:-96px;top:-50px;border-right:0}#bal.tall i{height:6px;width:18px;left:-103px;top:11px;transform:translateY(calc(var(--b) * -57px))}
+#says{position:absolute;left:0;right:0;top:calc(var(--t) + 44px);text-align:center;font-size:15px;font-style:italic}#says div{animation:say 2.3s both}#says .goal{color:#ffd21f;font-size:18px}#says .hot{color:#ffe326;font-size:24px}@keyframes say{0%{transform:scale(2);opacity:0}10%{transform:none;opacity:1}85%{opacity:1}to{opacity:0}}
+#tips{position:absolute;left:0;right:0;top:calc(var(--t) + 52px);text-align:center;font-size:12px;line-height:20px}
+#ctl{position:fixed;inset:0;pointer-events:none;display:none}.touch.play #ctl{display:block}
+#stick{position:absolute;left:calc(var(--l) + 74px);top:calc(100% - var(--b) - 88px);width:112px;height:112px;margin:-56px;border-radius:50%;background:#fff1;border:2px solid #fff4;box-sizing:border-box;opacity:.65}#stick.on{opacity:1}#nub{position:absolute;left:31px;top:31px;width:46px;height:46px;border-radius:50%;background:#fff9}
+#pad{position:absolute;right:calc(var(--r) + 4px);bottom:calc(var(--b) + 6px);width:186px;height:186px}#pad b{position:absolute;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#0006;border:3px solid;box-sizing:border-box;text-shadow:0 1px 3px #000}#pad b.on{background:#fff5;transform:scale(.93)}
+#pad [data-b=ollie]{left:58px;bottom:0;color:#8fb7ff}#pad [data-b=flip]{left:0;top:58px;color:#ff9ad5}#pad [data-b=grab]{right:0;top:58px;color:#ff7468}#pad [data-b=grind]{left:58px;top:0;color:#62e6b0}
+.sheet{position:fixed;inset:0;display:none;overflow-y:auto;touch-action:pan-y;z-index:5;padding:calc(var(--t) + 6px) calc(var(--r) + 10px) calc(var(--b) + 10px) calc(var(--l) + 10px);box-sizing:border-box}.menu #menu,.results #results,.paused #paused{display:flex}.sheet{align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;align-content:safe center}#menu{background:linear-gradient(90deg,#120c08e8,#120c0866 60%,#120c0899)}#results,#paused{background:#120c08d9}
+.sheet>div{max-width:350px;width:100%}h1{font-size:44px;line-height:42px;margin:0 0 4px;font-style:italic;color:#ff5a1f;text-shadow:3px 3px 0 #000,-1px -1px 0 #ffd21f}h1 span{color:#fff;display:block}h2{margin:0;font-size:22px;color:#ffd21f;font-style:italic}.big{font-size:46px;color:#fff}p{margin:6px 0 10px;font:600 13px/19px system-ui;color:#e7dccb}
+.sheet button,.sheet label{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:13px 12px;border:2px solid #fff3;border-radius:10px;background:#0008;color:#fff;font:900 14px Orbitron,system-ui;text-align:center}.sheet button.go{background:#ff5a1f;border-color:#ffd21f;font-size:20px;padding:16px}.two{display:flex;gap:8px}
+ul{list-style:none;margin:0;padding:0;font-size:11px;line-height:21px;color:#fff9}li::before{content:'▢ '}li.yes{color:#ffd21f}li.yes::before{content:'✓ '}em{color:#35e04b;font-style:normal}#how{font:600 13px/20px system-ui;color:#e7dccb}#how b{color:#ffd21f}#file{display:none}
+@media (orientation:portrait){#combo{left:4%;right:4%;bottom:calc(var(--b) + 232px)}#clock{font-size:24px}#tl{width:128px}.sheet{gap:16px}}
+</style>
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head><body class="menu"><canvas id="c"></canvas><div id="load">LOADING THE BASEMENT…</div>
+<div id="hud"><div id="tl"><small>SCORE</small><div id="score">0</div><small>SPECIAL</small><div id="meter"><i></i></div><div id="letters"></div></div><div id="clock">2:00</div><div id="switch" hidden>SWITCH</div><div id="says"></div><div id="bal" hidden><i></i></div>
+<div id="tips" hidden>HOLD OLLIE, LET GO TO JUMP<br>IN THE AIR: FLIP, GRAB, OR HOLD GRIND NEAR A RAIL<br>LET GO OF A GRAB BEFORE YOU LAND</div><div id="combo" class="gone"><div id="line"></div><div id="pts"></div></div></div>
+<div id="ctl"><div id="stick"><div id="nub"></div></div><div id="pad"><b data-b="grind">GRIND</b><b data-b="flip">FLIP</b><b data-b="grab">GRAB</b><b data-b="ollie">OLLIE</b></div></div><button id="pause" class="ui">II</button>
+<div id="menu" class="sheet ui"><div><h1>MICRO<span>SKATE</span></h1><p>One tiny man, one skateboard, one basement. <span id="best"></span></p><button class="go" data-go="run">SKATE 2:00</button><div class="two"><button data-go="free">FREE SKATE</button><button data-go="how">TRICKS</button></div></div><div><div id="how" hidden><b>Ollie</b>: hold to crouch and go faster, let go to jump. Let go near the top of a ramp for big air.<br><b>Flip / Grab</b>: in the air. The stick picks which one. Let go of a grab before you land.<br><b>Grind</b>: hold it near a rail, a ramp's lip or a book's edge, then balance left and right. Near a wall it's a wall ride.<br><b>Manual</b>: stick down, then up, as you land. It keeps the combo going. Balance up and down.<br><b>Spin</b>: stick left or right in the air. Land straight.<br><b>Special</b>: with the bar full, left right (or up down), then Flip, Grab or Grind.<br><b>Keys</b>: arrows, Space ollie, J flip, L grab, I grind.</div><div id="mgoals"></div></div></div>
+<div id="paused" class="sheet ui"><div><h2>PAUSED</h2><button class="go" data-go="resume">KEEP SKATING</button><div class="two"><button data-go="again">RESTART</button><button data-go="end">END RUN</button></div><div class="two"><button data-go="music" id="mus">MUSIC</button><button data-go="sound" id="snd">SOUND</button></div><label><span id="own">PLAY MY OWN SONG</span><input id="file" type="file" accept="audio/*"></label></div><div id="pgoals"></div></div>
+<div id="results" class="sheet ui"><div id="res"></div><div><button class="go" data-go="again">SKATE AGAIN</button><button data-go="menu">MENU</button></div></div>
+<script src="skate.js?v=16d8cff"></script></body></html>

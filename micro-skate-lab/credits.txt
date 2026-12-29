@@ -1,0 +1,7 @@
+MICRO SKATE: a Dad Hour Studios game
+
+Skateboard: "SkateBoard - Default Wooden" by xivxiy (sketchfab.com/xivxiy), Sketchfab Standard licence, changed (cut into parts, new grip and graphic).
+Sean's hat (not worn here) and uniform parts: "Baseball Player" by patrick.ambrose2840, CC BY 4.0, changed.
+Sean's hands, suit fittings and skeleton: MakeHuman, CC0.
+Lettering: Orbitron by Matt McInerney, SIL Open Font License 1.1.
+Drawn with three.js (MIT). The room is Dad Hour Studios' own basement. Music and sounds are made by the game itself.
