@@ -1,0 +1,72 @@
+[
+ {
+  "id": "police-truck",
+  "title": "Police Truck",
+  "by": "Dead Kennedys",
+  "file": "police-truck.mp3",
+  "gain": 1.7
+ },
+ {
+  "id": "vilified",
+  "title": "Vilified",
+  "by": "Even Rude",
+  "file": "vilified.mp3",
+  "gain": 1.64
+ },
+ {
+  "id": "superman",
+  "title": "Superman",
+  "by": "Goldfinger",
+  "file": "superman.mp3",
+  "gain": 1.33
+ },
+ {
+  "id": "jerry-was-a-race-car-driver",
+  "title": "Jerry Was a Race Car Driver",
+  "by": "Primus",
+  "file": "jerry-was-a-race-car-driver.mp3",
+  "gain": 3
+ },
+ {
+  "id": "screamer",
+  "title": "Screamer",
+  "by": "Speedealer",
+  "file": "screamer.mp3",
+  "gain": 0.82
+ },
+ {
+  "id": "cyco-vision",
+  "title": "Cyco Vision",
+  "by": "Suicidal Tendencies",
+  "file": "cyco-vision.mp3",
+  "gain": 3
+ },
+ {
+  "id": "new-girl",
+  "title": "New Girl",
+  "by": "The Suicide Machines",
+  "file": "new-girl.mp3",
+  "gain": 1.06
+ },
+ {
+  "id": "here-now",
+  "title": "Here & Now",
+  "by": "The Ernies",
+  "file": "here-now.mp3",
+  "gain": 1.23
+ },
+ {
+  "id": "euro-barge",
+  "title": "Euro-Barge",
+  "by": "The Vandals",
+  "file": "euro-barge.mp3",
+  "gain": 1.26
+ },
+ {
+  "id": "committed",
+  "title": "Committed",
+  "by": "Unsane",
+  "file": "committed.mp3",
+  "gain": 1.23
+ }
+]
