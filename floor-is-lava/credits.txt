@@ -1,0 +1,6 @@
+MICRO FLOOR IS LAVA: a Dad Hour Studios game
+
+Sean's hands, suit fittings and skeleton: MakeHuman, CC0.
+Sean's hat (not worn here): "Baseball Player" by patrick.ambrose2840, CC BY 4.0, changed.
+Lettering: Orbitron by Matt McInerney, SIL Open Font License 1.1.
+Drawn with three.js (MIT). The room is Dad Hour Studios' own basement. Music and sounds are made by the game itself.

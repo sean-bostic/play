@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Micro Floor is Lava</title>
+<meta name="description" content="One tiny man, one big basement, and the floor is lava. Free, plays on your phone. Beat my time.">
+<meta property="og:title" content="Micro Floor is Lava"><meta property="og:description" content="One tiny man, one big basement, and the floor is lava. Free, plays on your phone. Beat my time."><meta property="og:type" content="website"><meta property="og:url" content="https://sean-bostic.github.io/play/floor-is-lava/"><meta property="og:image" content="https://sean-bostic.github.io/play/floor-is-lava/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1a0a05">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1a0a05;font:900 14px Orbitron,system-ui,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}[hidden]{display:none!important}
+:root{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--t:max(10px,env(safe-area-inset-top));--b:max(12px,env(safe-area-inset-bottom));--ink:0 0 3px #000,2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#1a0a05;z-index:9;font-size:18px;letter-spacing:2px;color:#ff8a1c}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;text-shadow:var(--ink)}.play #hud{display:block}
+#tl{position:absolute;left:var(--l);top:var(--t);font-size:21px;line-height:30px}#tl small{font:700 13px system-ui;margin-left:4px}#tl .c{color:#ffc46b}#tl .d{color:#ff7a4a}
+#time{position:absolute;left:0;right:0;top:var(--t);text-align:center;font-size:25px;color:#ffd21f}
+#shout{position:absolute;left:0;right:0;top:17vh;text-align:center;font-size:clamp(20px,5.4vw,38px);font-style:italic;color:#ffd21f}
+#says{position:absolute;left:0;right:0;top:24vh;padding:0 9vw;text-align:center;text-wrap:balance;font-style:italic;font-size:clamp(28px,8vw,60px)}#says div{animation:say 1.9s both}#says .num{font-size:clamp(80px,24vw,170px);line-height:1;color:#ffd21f;animation-duration:1s}#says .lava{color:#ff5a1f;text-shadow:0 0 18px #ff2a00,3px 3px 0 #000,-1px -1px 0 #ffd21f}#says .boing{color:#ffe326}#says .big{font-size:clamp(24px,7vw,48px)}
+@keyframes say{0%{transform:scale(2.4);opacity:0}14%{transform:scale(1);opacity:1}26%{transform:scale(1.07)}80%{opacity:1;transform:none}to{opacity:0}}
+#pause{position:fixed;display:none;right:var(--r);top:var(--t);width:46px;height:42px;border:0;border-radius:9px;background:#0007;color:#fff;font:900 15px system-ui;z-index:3}.play #pause{display:block}
+#ctl{position:fixed;inset:0;pointer-events:none;display:none}.touch.play #ctl{display:block}
+#stick{position:absolute;left:calc(var(--l) + 74px);top:calc(100% - var(--b) - 92px);width:116px;height:116px;margin:-58px;border-radius:50%;background:#fff1;border:2px solid #fff4;box-sizing:border-box;opacity:.7}#stick.on{opacity:1}#nub{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#fff9}
+#jump{position:absolute;right:calc(var(--r) + 10px);bottom:calc(var(--b) + 26px);width:124px;height:124px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#ff5a1f99;border:4px solid #ffd21f;box-sizing:border-box;text-shadow:var(--ink)}#jump.on{background:#ffd21fbb;transform:scale(.92)}
+#keys{position:absolute;left:0;right:0;bottom:var(--b);text-align:center;font:700 14px system-ui}.touch #keys{display:none}
+.sheet{position:fixed;inset:0;display:none;overflow-y:auto;touch-action:pan-y;z-index:5;padding:calc(var(--t) + 6px) calc(var(--r) + 10px) calc(var(--b) + 10px) calc(var(--l) + 10px);box-sizing:border-box;align-items:center;justify-content:center;align-content:safe center;gap:12px 34px;flex-wrap:wrap}.menu #menu,.paused #paused,.done #done{display:flex}#menu{background:linear-gradient(#1a0a05b0,#1a0a0540 45%,#1a0a05c0)}#paused,#done{background:#1a0a05c8}
+.sheet>div{max-width:360px;width:100%;text-align:center}h1{margin:0;font-size:clamp(40px,12.5vw,58px);line-height:.98;font-style:italic;color:#ff5a1f;text-shadow:0 0 22px #ff2a00,3px 3px 0 #000,-1px -1px 0 #ffd21f}h1 span{display:block;font-size:.5em;color:#fff;text-shadow:3px 3px 0 #000;letter-spacing:4px}h2{margin:0;font-size:32px;font-style:italic;color:#ffd21f;text-shadow:3px 3px 0 #000}p{margin:8px 0;font:600 15px/21px system-ui;color:#ffe9d6;text-shadow:0 1px 3px #000}em{color:#35e04b;font-style:normal}
+.sheet button{display:block;width:100%;box-sizing:border-box;margin:9px 0 0;padding:14px 12px;border:2px solid #fff3;border-radius:12px;background:#000a;color:#fff;font:900 14px Orbitron,system-ui}.sheet button.go{background:#ff5a1f;border-color:#ffd21f;font-size:19px;padding:17px 12px}.card small{display:block;font:800 13px/20px system-ui;margin-top:3px}.sheet .card.soon{opacity:.62;padding:10px}.two{display:flex;gap:9px}
+.stars i{font-style:normal;color:#0006;-webkit-text-stroke:1px #fff6}.stars i.yes{color:#ffd21f}.stars.large{display:block;font-size:66px;line-height:74px}.stars.large i.yes{display:inline-block;animation:star .5s calc(.35s + var(--i)*.35s) both cubic-bezier(.2,2,.5,1)}@keyframes star{0%{transform:scale(0) rotate(-120deg)}to{transform:none}}.time{font-size:38px}
+ul{list-style:none;margin:8px 0;padding:0;font:700 15px/25px system-ui;color:#fff9}li::before{content:'☆ '}li.yes{color:#ffd21f}li.yes::before{content:'★ '}
+#board{background:#1a0a05f2;z-index:8}.boards #board{display:flex}.boards :is(#menu,#paused,#done){visibility:hidden}.ask,.list{align-self:flex-start}.lb{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border-radius:8px;font:700 15px/20px system-ui;text-align:left}.lb:nth-of-type(odd){background:#ffffff0c}.lb i{width:28px;font-style:normal;color:#ffd21f}.lb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb em{color:#fff;font:900 14px Orbitron,system-ui}.sheet .lb.me{background:#ff5a1f}.lb.me i{color:#fff}
+.head{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:8px}.head h2{font-size:25px}.head p{margin:2px 0}.head p.asked{font-size:12px;opacity:.8}.head .fresh{flex:none;width:44px;height:44px;margin:0 0 0 auto;padding:0;border-radius:50%;font-size:24px;line-height:1}.fresh span{display:block}.fresh.on span{animation:fresh .7s linear infinite}@keyframes fresh{to{transform:rotate(360deg)}}#rocket img{width:64px;height:64px;object-fit:contain;display:block}.far{text-align:left;margin:2px 10px 8px 46px}.note{color:#ffd21f}.sheet button.cup{border-color:#ffd21f;color:#ffd21f}.sheet button.yes{background:#ffd21f;color:#1a0a05}
+.sheet form{display:flex;gap:8px;margin:12px 0}.sheet input{flex:1;min-width:0;box-sizing:border-box;padding:12px;border:2px solid #fff6;border-radius:12px;background:#000a;color:#fff;font:600 18px system-ui}.sheet form button{width:auto;flex:none;margin:0}#stand:not(:empty){margin-top:8px}
+</style>
+<!-- 👆 Callsign's touch feel: no zoom, no text highlight, no long-press bubble. Goes in every game's game/index.html.
+     1. The viewport meta, in place of the game's own:
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+     2. Everything below, at the end of <head>. Why each line (iPhone Safari is the picky one):
+     - user-select needs its -webkit- twin and has to be on every element (*), or Safari still highlights.
+     - touch-callout is the look-up / copy bubble on a long press. tap-highlight is the grey flash.
+     - manipulation on the page stops double-tap zoom but lets lists scroll; none on the canvas gives every touch to the game.
+       A scrolling panel inside the game keeps touch-action: pan-y, so don't put none on html or body.
+     - Safari ignores user-scalable=no for a pinch, so gesturestart and two-finger touchmove are cancelled by hand.
+     - Typing boxes are left alone. -->
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+</head><body class="menu"><canvas id="c"></canvas><div id="load">HEATING UP THE FLOOR…</div>
+<div id="hud"><div id="tl"><div class="c">🍪 <span id="cookies">0</span></div><div class="d">🔥 <span id="dips">0</span></div></div><div id="time">0:00.0</div><div id="shout"></div><div id="says"></div><div id="keys">Arrows or WASD to run · SPACE to jump, again in the air to flip</div></div>
+<div id="ctl"><div id="stick"><div id="nub"></div></div><div id="jump">JUMP</div></div><button id="pause" class="ui" data-go="pause">II</button>
+<div id="menu" class="sheet ui"><div><h1><span>MICRO</span>FLOOR IS LAVA</h1><p>Hop the furniture to the cookie jar on top of the fridge. Jump, then jump again in the air!</p></div><div><div id="levels"></div><button data-go="board" class="cup">🏆 LEADERBOARD</button><div class="two"><button data-go="sound">SOUND</button><button data-go="music">MUSIC</button></div></div></div>
+<div id="paused" class="sheet ui"><div><h2>PAUSED</h2><button class="go" data-go="resume">KEEP HOPPING</button><div class="two"><button data-go="play">START OVER</button><button data-go="menu">MENU</button></div><button data-go="board" class="cup">🏆 LEADERBOARD</button><div class="two"><button data-go="sound">SOUND</button><button data-go="music">MUSIC</button></div></div></div>
+<div id="done" class="sheet ui"><div id="res"></div><div><button id="put" class="cup" data-go="put">PUT MY NAME ON IT</button><button class="go" data-go="play">AGAIN!</button><div class="two"><button data-go="board" class="cup">🏆 TIMES</button><button data-go="menu">MENU</button></div></div></div>
+<div id="board" class="sheet ui"></div>
+<script src="lava.js?v=ee41b9a"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
+</body></html>
