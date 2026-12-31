@@ -2,7 +2,7 @@
   --ink: #2b2d42; --paper: #fdf6e3; --sun: #ffd23f; --sky: #8ecae6; --pop: #ff4d6d; --ok: #3ddc84;
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
-  --thing: clamp(64px, 11vmin, 104px); --show: clamp(64px, 12vmin, 96px);
+  --thing: clamp(64px, 11vmin, 104px); --show: clamp(84px, 16vmin, 136px); --slide: 0px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; height: 100%; height: 100dvh; background: var(--ink); color: var(--ink); overflow: hidden;
@@ -87,16 +87,16 @@ button.big { background: var(--pop); color: #fff; border-radius: 999px; padding:
 #play:not(.bars) #tray { transform: translateY(110%); }
 #play:not(.marking) #goal, #play:not(.marking) #hintBtn { display: none; }
 #play:not(.marking) #topbar { justify-content: center; }
-#show { position: absolute; z-index: 6; top: calc(10px + var(--safe-t)); left: calc(10px + var(--safe-l)); width: var(--show); height: var(--show); padding: 6px;
-  border-radius: 20px; background: #fffffff0; box-shadow: 0 0 0 4px var(--c), 0 6px 16px #0006; transition: transform .15s; }
+#show { position: absolute; z-index: 6; top: calc(10px + var(--safe-t)); right: calc(10px + var(--safe-r) + var(--slide)); width: var(--show); height: var(--show); padding: 6px;
+  border-radius: 20px; background: #fffffff0; box-shadow: 0 0 0 4px var(--c), 0 6px 16px #0006; transition: transform .15s, right .25s; }
 #show:active { transform: scale(.94); }
 #show canvas { width: 100%; height: 100%; display: block; }
-#show #showNum { position: absolute; right: -12px; bottom: -12px; min-width: 42px; height: 42px; padding: 0 7px; border-radius: 21px; background: var(--c); color: #fff;
+#show #showNum { position: absolute; left: -12px; bottom: -12px; min-width: 42px; height: 42px; padding: 0 7px; border-radius: 21px; background: var(--c); color: #fff;
   font-size: 24px; font-weight: 900; display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 2px 6px #0006; }
 #show.done #showNum { background: var(--ok); }
 #show.bump #showNum { animation: bump .5s; }
 #play.marking #show { display: none; }
-#lensBtn { position: absolute; z-index: 6; top: calc(10px + var(--safe-t)); right: calc(10px + var(--safe-r)); width: 58px; height: 58px; border-radius: 50%;
+#lensBtn { position: absolute; z-index: 6; top: calc(32px + var(--safe-t) + var(--show)); right: calc(10px + var(--safe-r) + var(--slide)); transition: right .25s; width: 58px; height: 58px; border-radius: 50%;
   background: #ffffffd9; font-size: 28px; box-shadow: 0 4px 12px #0005; }
 #lensBtn.on { background: var(--sun); box-shadow: 0 0 0 4px #fff8, 0 4px 12px #0005; }
 #play.marking #lensBtn { top: auto; bottom: calc(150px + var(--safe-b)); }
@@ -175,7 +175,7 @@ button.round.on { background: var(--sun); box-shadow: 0 0 0 4px #fff8, 0 3px 0 #
 
 /* phones on their side: thinner bars so the page gets the room */
 @media (max-height: 520px) {
-  :root { --thing: 44px; --show: 66px; }
+  :root { --thing: 44px; --show: 84px; }
   #playBtn { width: 64px; height: 64px; font-size: 30px; }
   #home .arrow { width: 46px; height: 46px; font-size: 32px; }
   #topbar { padding-top: calc(4px + var(--safe-t)); padding-bottom: 4px; }
