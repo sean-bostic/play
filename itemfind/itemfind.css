@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 #book.closed { transform: translateX(-25%); }
 #book.closed .L, #book.closed .gutter { opacity: 0; }
 #bookInfo { display: flex; gap: 12px; align-items: center; color: #fff8e7; font-size: clamp(15px, 3vmin, 22px); font-weight: 700; text-shadow: 0 2px 0 #0005; min-height: 44px; }
-#bookInfo button.small { color: var(--ink); text-shadow: none; }
+#bookInfo button.small { color: var(--ink); text-shadow: none; white-space: nowrap; flex: none; }
 #home .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 58px; height: 58px; border-radius: 50%; background: #fffaf0e6;
   font-size: 40px; line-height: 1; font-weight: 900; color: var(--ink); box-shadow: 0 4px 0 #0005; display: grid; place-items: center; padding-bottom: 6px; z-index: 4; }
 #prevPg { left: calc(12px + var(--safe-l)); } #nextPg { right: calc(12px + var(--safe-r)); }
@@ -85,7 +85,7 @@ button.big { background: var(--pop); color: #fff; border-radius: 999px; padding:
 #topbar, #tray { transition: transform .3s ease; z-index: 4; }
 #play:not(.bars) #topbar { transform: translateY(-110%); }
 #play:not(.bars) #tray { transform: translateY(110%); }
-#play:not(.marking) #goal, #play:not(.marking) #hintBtn { display: none; }
+#play:not(.marking) #goal, #play:not(.marking) #hintBtn, #play.marking #resetPg { display: none; }
 #play:not(.marking) #topbar { justify-content: center; }
 #show { position: absolute; z-index: 6; top: calc(10px + var(--safe-t)); right: calc(10px + var(--safe-r) + var(--slide)); width: var(--show); height: var(--show); padding: 6px;
   border-radius: 20px; background: #fffffff0; box-shadow: 0 0 0 4px var(--c), 0 6px 16px #0006; transition: transform .15s, right .25s; }
@@ -103,7 +103,7 @@ button.big { background: var(--pop); color: #fff; border-radius: 999px; padding:
 #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px;
   padding: calc(8px + var(--safe-t)) calc(10px + var(--safe-r)) 8px calc(10px + var(--safe-l));
   background: linear-gradient(#2b2d42ee, #2b2d42cc); color: #fff; }
-button.round { width: 52px; height: 52px; flex: none; border-radius: 50%; background: #fff; font-size: 26px; box-shadow: 0 3px 0 #0004; }
+button.round { color: var(--ink); width: 52px; height: 52px; flex: none; border-radius: 50%; background: #fff; font-size: 26px; box-shadow: 0 3px 0 #0004; }
 button.round.on { background: var(--sun); box-shadow: 0 0 0 4px #fff8, 0 3px 0 #0004; }
 #goal { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; justify-content: center; }
 #goalIcon { width: 52px; height: 52px; background: #fff; border-radius: 12px; flex: none; }
@@ -170,12 +170,16 @@ button.round.on { background: var(--sun); box-shadow: 0 0 0 4px #fff8, 0 3px 0 #
 
 /* phones held upright: the arrows go under the book, beside the words */
 @media (orientation: portrait) and (max-width: 700px) {
-  #home .arrow { top: calc(50% + var(--bh, 200px) / 2 + 70px); }
+  #home .arrow { top: calc(50% + var(--bh, 200px) / 2 + 80px); }
+  #home footer { flex-direction: column-reverse; align-items: flex-start; }
+  #bookInfo button.small { font-size: 14px; padding: 8px 12px; }
 }
 
 /* phones on their side: thinner bars so the page gets the room */
 @media (max-height: 520px) {
   :root { --thing: 44px; --show: 84px; }
+  #resetBook { position: fixed; top: calc(12px + var(--safe-t)); left: calc(14px + var(--safe-l)); }
+  #bookInfo button.small { font-size: 13px; padding: 7px 12px; }
   #playBtn { width: 64px; height: 64px; font-size: 30px; }
   #home .arrow { width: 46px; height: 46px; font-size: 32px; }
   #topbar { padding-top: calc(4px + var(--safe-t)); padding-bottom: 4px; }
@@ -189,3 +193,10 @@ button.round.on { background: var(--sun); box-shadow: 0 0 0 4px #fff8, 0 3px 0 #
   #markbar { top: calc(50px + var(--safe-t)); padding: 4px 8px; }
   #markbar button { padding: 5px 7px; font-size: 13px; }
 }
+
+/* "are you sure?" before a reset */
+#ask { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 20; padding: 16px; }
+#ask .box { background: var(--paper); border-radius: 28px; padding: 24px 28px; text-align: center; max-width: 480px; width: 100%; box-shadow: 0 20px 60px #0008; }
+#ask h2 { margin: 0 0 8px; }
+#ask p { font-size: 18px; margin: 0 0 8px; }
+#ask .row { align-items: center; }
