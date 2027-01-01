@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Walkthrough</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style id="touch-feel">
+  html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; touch-action: manipulation; }
+  *, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+  canvas { touch-action: none; }
+</style>
+<script id="touch-feel-js">
+  (() => {
+    const typing = (e) => e.target.closest?.('input, textarea, [contenteditable]');
+    for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #14110f; color: #fff; overflow: hidden; font: 600 15px/1.25 system-ui, -apple-system, sans-serif; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  button { font: inherit; color: #fff; background: rgba(14,16,22,.72); border: 1px solid rgba(255,255,255,.28); border-radius: 12px; padding: 8px 13px; min-height: 44px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #ffd23f; } button.on { background: #ffd23f; color: #1b1d26; } [hidden] { display: none !important; } small { display: block; font-weight: 500; font-size: 12px; opacity: .75; }
+  #top { position: fixed; left: calc(env(safe-area-inset-left) + 12px); top: calc(env(safe-area-inset-top) + 12px); right: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; pointer-events: none; } #top > * { pointer-events: auto; } #level { text-align: left; }
+  #stick { position: fixed; left: calc(env(safe-area-inset-left) + 22px); bottom: calc(env(safe-area-inset-bottom) + 24px); width: 128px; height: 128px; border-radius: 50%; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.35); box-sizing: border-box; touch-action: none; }
+  #stick i { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: rgba(255,255,255,.55); pointer-events: none; }
+  #acts { position: fixed; right: calc(env(safe-area-inset-right) + 20px); bottom: calc(env(safe-area-inset-bottom) + 28px); display: flex; gap: 12px; align-items: flex-end; } #acts button { width: 70px; height: 70px; border-radius: 50%; padding: 0; font-size: 13px; } #jump { margin-bottom: 44px; }
+  #hint { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 170px); transform: translateX(-50%); font-size: 13px; text-shadow: 0 1px 3px #000; white-space: nowrap; pointer-events: none; transition: opacity 1s; } #hint.off { opacity: 0; }
+  #menu { position: fixed; inset: 0; background: rgba(8,9,13,.6); display: flex; align-items: center; justify-content: center; z-index: 5; } #list { display: grid; gap: 8px; width: min(340px, 86vw); max-height: 86vh; overflow: auto; touch-action: pan-y; } #list button { display: flex; gap: 14px; align-items: center; text-align: left; background: #1c1f2a; } #list button.on { background: #ffd23f; } #list b { font-size: 24px; }
+  #load { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #14110f; z-index: 9; }
+  .still > :not(canvas) { display: none !important; }
+  @media (hover: hover) and (pointer: fine) { #stick, #acts { display: none; } #hint { bottom: 18px; } }
+</style></head>
+<body>
+<canvas id="view"></canvas>
+<div id="top"><button id="level"></button><button id="size"></button><button id="who" hidden></button><button id="home" aria-label="Back to the start">↺ Start</button></div>
+<div id="stick"><i></i></div><div id="acts"><button id="run">Run</button><button id="jump">Jump</button></div>
+<div id="hint">Stick: walk · drag: look round</div>
+<div id="menu" hidden><div id="list"></div></div>
+<div id="load">Loading…</div>
+<script src="boot.js?v=0bb34ec"></script>
+</body></html>
