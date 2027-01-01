@@ -1,0 +1,5 @@
+# Credits
+
+- Forest ground, fallen leaves, bark, fern, log, stump, mossy rocks and the misty pine sky: Poly Haven (polyhaven.com), CC0.
+- three.js: MIT. Narration: Kokoro (Apache 2.0), voice af_heart.
+- The mushrooms, trees, roots and threads are made by this project's own code.
