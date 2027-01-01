@@ -5,133 +5,175 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dad Hour Studios: Play</title>
+<meta name="description" content="Free games for your phone or computer, built during Dad Hour. Home of Micro Man.">
+<meta name="theme-color" content="#1d3557">
+<link rel="icon" href="logo.webp">
 <style>
-  html { scroll-behavior: smooth; }
-  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 30%, #ffb347 0%, #e63946 85%) fixed; font-family: system-ui, -apple-system, sans-serif;
-         display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 32px 16px 48px; box-sizing: border-box;
-         -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  h1 { margin: 0; font-size: 44px; color: #fff3b0; text-shadow: 0 3px 0 #1d3557; text-align: center; }
-  h2 { margin: 14px 0 -4px; font-size: 26px; color: #fff3b0; text-shadow: 0 2px 0 #1d3557; text-align: center; }
-  nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; width: 100%; max-width: 980px; }
-  a { display: block; border-radius: 20px; background: #fff3b0; color: #1d3557; text-decoration: none; text-align: center; overflow: hidden;
-      font: 900 17px system-ui; box-shadow: 0 8px 20px rgba(29,53,87,0.35); transition: transform .15s ease; }
-  a img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #1d3557; }
-  a b { display: block; padding: 10px 6px 12px; }
-  a:hover { transform: translateY(-3px); }
-  nav.dad a { background: #d9e6f2; }
-  @media (max-width: 520px) { nav { grid-template-columns: 1fr 1fr; gap: 12px; } a b { font-size: 15px; padding: 8px 4px 10px; } }
-  header { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 560px; text-align: center; }
-  header img { width: min(44vw, 190px); height: auto; filter: drop-shadow(0 10px 18px rgba(29,53,87,0.45)); }
-  header .lead { margin: 0; font-size: 20px; font-weight: 800; color: #fff3b0; text-shadow: 0 2px 0 #1d3557; }
-  .why { max-width: 560px; box-sizing: border-box; margin-top: 18px; background: rgba(29,53,87,0.82); color: #fff3b0; border-radius: 22px; padding: 18px 20px; box-shadow: 0 8px 20px rgba(29,53,87,0.35); text-align: left; }
-  .why h3 { margin: 0 0 6px; font-size: 19px; }
-  .why p { margin: 0; font-size: 16px; line-height: 1.5; -webkit-user-select: text; user-select: text; }
-  a.about { background: none; box-shadow: none; border-radius: 6px; padding: 6px 10px; font-size: 15px; color: #1d3557; text-decoration: underline; text-underline-offset: 3px; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; color: #fff3b0; background: #e63946; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+  img { max-width: 100%; }
+  .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  section, .hero { padding-block: clamp(44px, 6vw, 80px); }
+  h1, h2 { margin: 0; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+  h1 { font-size: clamp(36px, 5.4vw, 60px); font-weight: 900; } h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 900; }
+  .sub { margin: 8px 0 26px; max-width: 60ch; font-size: 18px; }
 
-  /* Trailer carousel (2026-12-15) */
-  .reel { width: 100%; max-width: 980px; position: relative; }
-  .reel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 22px;
-                 box-shadow: 0 12px 30px rgba(29,53,87,0.45); background: #1d3557; overscroll-behavior-x: contain; }
+  .top { position: sticky; top: 0; z-index: 10; background: #1d3557; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+  .top .wrap { display: flex; align-items: center; gap: 6px; min-height: 60px; }
+  .top a { color: #fff3b0; text-decoration: none; font-weight: 700; font-size: 16px; padding: 11px 12px; border-radius: 10px; white-space: nowrap; }
+  .top a:hover { background: rgba(255,243,176,.12); }
+  .top .home { display: flex; align-items: center; gap: 10px; margin-right: auto; padding-left: 0; font-weight: 900; font-size: 18px; } .top .home img { width: 42px; height: 42px; }
+
+  .hero { background: radial-gradient(circle at 74% 45%, #ffb347 0%, #f4743f 48%, #e63946 100%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
+  .hero h1, .hero p { color: #14263f; } .hero p { font-size: 20px; font-weight: 600; max-width: 34ch; margin: 16px 0 26px; }
+  .hero .logo { display: block; width: min(100%, 430px); height: auto; margin: 0 auto; filter: drop-shadow(0 18px 28px rgba(29,53,87,.45)); }
+  .hero .btn { min-height: 56px; font-size: 20px; }
+  .hero .meet, .more { vertical-align: middle; } .hero .meet { gap: 12px; padding: 6px 26px 6px 6px; min-height: 60px; } .meet img { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+  .more { display: inline-block; margin-left: 10px; padding: 12px; color: #14263f; font-weight: 700; text-underline-offset: 4px; }
+
+  .mm { background: #1d3557; color: #fff3b0; }
+  .mm .games { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .game { grid-column: span 2; display: flex; flex-direction: column; color: #fff3b0; text-decoration: none; background: #152844; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,.28); transition: transform .18s ease; }
+  .game video { display: block; width: 100%; aspect-ratio: 40 / 21; object-fit: cover; background: #0e1c31; pointer-events: none; }
+  .game .txt { flex: 1; padding: 16px 18px 0; } .game strong { display: block; font-size: 22px; line-height: 1.2; } .game .txt span { display: block; margin-top: 5px; font-size: 16px; line-height: 1.45; color: #d9e6f2; }
+  .lb { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 4px 12px 4px 9px; border: 1.5px solid #ffd23f; border-radius: 999px; color: #ffd23f; font-size: 15px; font-weight: 700; font-style: normal; line-height: 1.4; }
+  .game .btn { margin: 16px 18px 20px; align-self: flex-start; }
+  .game:hover { transform: translateY(-3px); } .game:hover .btn { background: #ffe066; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #ffd23f; color: #1d3557; font: 800 18px system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none; box-shadow: 0 3px 0 #c98a00; white-space: nowrap; }
+  a.btn:hover { background: #ffe066; } a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .mm .head { display: grid; grid-template-columns: 230px 1fr; gap: 36px; align-items: center; margin-bottom: 34px; }
+  .mm .head img { display: block; width: 100%; height: auto; } .mm h2 { font-size: clamp(36px, 5vw, 56px); } .mm .sub { margin-bottom: 0; font-size: 20px; color: #d9e6f2; }
+  .mm .game:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr auto; }
+  .mm .game:first-child video { grid-row: 1 / 3; height: 100%; } .mm .game:first-child .txt { align-self: end; padding: 24px 26px 0; } .mm .game:first-child strong { font-size: 32px; } .mm .game:first-child .txt span { font-size: 18px; } .mm .game:first-child .btn { margin: 20px 26px 30px; align-self: start; justify-self: start; }
+  .mm .game:not(:first-child) { grid-column: span 3; }
+
+  .proto { margin-top: 44px; } .proto h3 { margin: 0 0 18px; font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; line-height: 1.2; }
+  .proto .game { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: 1fr auto; background: none; border: 2px dashed rgba(255,243,176,.5); box-shadow: none; }
+  .proto img { grid-row: 1 / 3; display: block; width: 100%; height: 100%; aspect-ratio: 40 / 21; object-fit: cover; } .proto .txt { align-self: end; } .proto .btn { justify-self: start; }
+
+  .trailers { background: linear-gradient(#e63946, #f4743f); }
+  .kids { background: linear-gradient(#f4743f, #ffb347); color: #14263f; }
+  .dads { background: #ffb347; color: #14263f; padding-top: 0; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
+  .cards a { border-radius: 16px; background: #fff3b0; color: #1d3557; text-decoration: none; overflow: hidden; box-shadow: 0 6px 16px rgba(29,53,87,.28); transition: transform .18s ease; }
+  .cards a:hover { transform: translateY(-3px); } .cards img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #1d3557; }
+  .cards b { display: block; padding: 12px 14px 14px; font-size: 17px; line-height: 1.25; }
+  .kids .cards { grid-template-columns: repeat(20, minmax(0, 1fr)); } .kids .cards a { grid-column: span 4; } .kids .cards a:nth-child(-n+4) { grid-column: span 5; }
+  .dads .cards a { background: #d9e6f2; }
+
+  .reel { position: relative; padding: 0; margin-top: 24px; }
+  .reel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; background: #1d3557; box-shadow: 0 12px 30px rgba(29,53,87,.4); overscroll-behavior-x: contain; }
   .reel .track::-webkit-scrollbar { display: none; }
-  .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; background: #1d3557; }
-  .screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
-  .screen video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .screen { position: relative; aspect-ratio: 16 / 9; max-height: 620px; width: 100%; background: #000; } .screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .screen .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: #ffb347; transition: width .3s linear; }
-  .sound { position: absolute; top: 10px; left: 10px; border: 0; border-radius: 999px; padding: 9px 14px; min-height: 40px;
-           background: rgba(29,53,87,0.78); color: #fff3b0; font: 800 14px system-ui; cursor: pointer; }
-  .cap { display: flex; align-items: center; gap: 12px; padding: 14px 16px 16px; }
-  .cap div { flex: 1; min-width: 0; text-align: left; color: #fff3b0; }
-  .cap strong { display: block; font-size: 22px; line-height: 1.15; }
-  .cap span { display: block; font-size: 14px; opacity: .85; margin-top: 3px; }
-  a.play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; min-height: 56px; min-width: 132px; padding: 0 26px;
-           border-radius: 999px; background: #ffd23f; color: #1d3557; font: 900 22px system-ui; letter-spacing: .02em; box-shadow: 0 4px 0 #c98a00, 0 8px 18px rgba(0,0,0,0.35); }
-  a.play:hover { transform: translateY(-2px); background: #ffe066; }
-  a.play:active { transform: translateY(2px); box-shadow: 0 2px 0 #c98a00; }
-  .arrow { position: absolute; top: calc((min(100vw - 32px, 980px)) * 9 / 32 - 24px); width: 48px; height: 48px; border: 0; border-radius: 50%;
-           background: rgba(255,243,176,0.92); color: #1d3557; font: 900 24px system-ui; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.35); z-index: 2; }
-  .arrow.prev { left: 10px; } .arrow.next { right: 10px; }
-  .dots { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
-  .dots button { width: 36px; height: 32px; border: 0; background: none; cursor: pointer; padding: 0; display: grid; place-items: center; }
-  .dots button::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,243,176,0.5); transition: all .2s; }
-  .dots button[aria-current="true"]::after { width: 28px; border-radius: 6px; background: #fff3b0; }
-  /* The Micro games, up front (2026-12-31) */
-  .micro { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; max-width: 980px; }
-  .micro h1, .micro .sub, .micro .first { grid-column: 1 / -1; }
-  .micro .sub { margin: -12px 0 0; text-align: center; font-size: 17px; font-weight: 700; color: #1d3557; }
-  a.big { display: flex; flex-direction: column; background: #1d3557; border-radius: 22px; box-shadow: 0 12px 30px rgba(29,53,87,0.45); }
-  a.big video { display: block; width: 100%; aspect-ratio: 40 / 21; object-fit: cover; background: #1d3557; pointer-events: none; }
-  a.big .cap { flex: 1; } a.big .txt { flex: 1; min-width: 0; text-align: left; color: #fff3b0; }
-  a.big .txt span { font-weight: 500; } a.big.first strong { font-size: 32px; } a.big.first .txt span { font-size: 17px; }
-  a.big .play { display: inline-flex; margin: 0; opacity: 1; align-items: center; justify-content: center; flex: none; min-height: 56px; min-width: 132px; box-sizing: border-box; padding: 0 22px; white-space: nowrap;
-          border-radius: 999px; background: #ffd23f; color: #1d3557; font: 900 22px system-ui; box-shadow: 0 4px 0 #c98a00, 0 8px 18px rgba(0,0,0,0.35); }
-  header .lead { text-wrap: balance; }
-  @media (min-width: 800px) { header { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: center; text-align: left; } header img { width: 130px; grid-row: 1 / 3; } header .lead { align-self: end; } a.about { justify-self: start; align-self: start; padding-left: 0; } body { padding-top: 18px; gap: 14px; } a.big.first video { aspect-ratio: 12 / 5; } }
-  a:focus-visible, button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
-  @media (max-width: 640px) { .micro { grid-template-columns: 1fr; gap: 14px; } a.big.first strong { font-size: 26px; } a.big.first .txt span { font-size: 14px; } a.big .play { min-width: 112px; padding: 0 18px; font-size: 20px; } .micro .sub { font-size: 16px; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a, .dots button::after { transition: none; } }
-  @media (max-width: 520px) {
-    .cap { padding: 12px 12px 14px; gap: 10px; } .cap strong { font-size: 19px; } .cap span { font-size: 13px; }
-    a.play { min-width: 112px; padding: 0 18px; font-size: 20px; }
-    .arrow { width: 40px; height: 40px; font-size: 20px; top: calc((100vw - 32px) * 9 / 32 - 20px); }
+  .sound { position: absolute; top: 14px; left: 14px; border: 0; border-radius: 999px; padding: 0 18px; min-height: 44px; background: rgba(29,53,87,.88); color: #fff3b0; font: 700 15px system-ui, sans-serif; cursor: pointer; }
+  .cap { display: flex; align-items: center; gap: 16px; padding: 18px 22px 22px; } .cap div { flex: 1; } .cap strong { display: block; font-size: 24px; line-height: 1.2; } .cap span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.4; color: #d9e6f2; }
+  .arrow { position: absolute; top: min(28.125vw, 290px); width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff3b0; color: #1d3557; font: 900 24px/1 system-ui; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.35); z-index: 2; }
+  .prev { left: 14px; } .next { right: 14px; }
+  .dots { display: flex; justify-content: center; margin-top: 8px; } .dots button { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 0; display: grid; place-items: center; }
+  .dots button::after { content: ""; width: 12px; height: 12px; border-radius: 6px; background: rgba(255,243,176,.55); transition: width .2s; } .dots button[aria-current="true"]::after { width: 28px; background: #fff3b0; }
+
+  .about { background: #fff3b0; color: #1d3557; } .about .wrap { display: grid; grid-template-columns: minmax(0, 450px) 1fr; gap: 40px; } .about p { margin: 0; font-size: 19px; line-height: 1.6; max-width: 62ch; }
+  .copy { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; height: 44px; margin: -8px 0 -8px 4px; padding: 0 11px; border-radius: 10px; color: inherit; opacity: .75; vertical-align: middle; text-decoration: none; } .copy:hover, .copy:focus-visible { opacity: 1; } .copy span { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  footer { background: #14263f; } footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 26px; font-size: 16px; } footer a { color: #fff3b0; padding: 10px 0; text-underline-offset: 4px; }
+
+  @media (max-width: 900px) { .kids .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kids .cards a { grid-column: span 1; } .kids .cards a:nth-child(-n+4) { grid-column: span 1; } .kids .cards a:nth-child(-n+2) { grid-column: span 2; } }
+  @media (max-width: 720px) {
+    .top a:not(.home) { padding: 11px 8px; font-size: 15px; } .top .home span { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 20px; text-align: center; } .hero .logo { order: -1; width: min(62vw, 250px); } .hero p { margin-inline: auto; font-size: 18px; } .hero { padding-block: 26px 40px; }
+    .more { display: table; margin: 8px auto 0; }
+    .mm .head { grid-template-columns: 1fr; gap: 14px; text-align: center; justify-items: center; } .mm .head img { width: 190px; }
+    .mm .game, .mm .game:first-child, .mm .game:not(:first-child) { grid-column: 1 / -1; display: flex; } .mm .game:first-child video { height: auto; }
+    .mm .game:first-child .txt { align-self: stretch; padding: 16px 18px 0; } .mm .game:first-child .btn { margin: 16px 18px 20px; align-self: flex-start; } .mm .game:first-child strong { font-size: 26px; }
+    .proto .game { display: flex; } .proto img { height: auto; }
+    .kids .cards, .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .kids .cards a:nth-child(n) { grid-column: span 1; } .cards b { font-size: 16px; padding: 10px 12px 12px; }
+    .cap { padding: 14px 16px 18px; } .cap strong { font-size: 20px; } .cap .btn { padding: 0 22px; } .arrow { width: 44px; height: 44px; top: calc((100vw - 40px) * 9 / 32 - 22px); }
+    .about .wrap { grid-template-columns: 1fr; gap: 14px; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <img src="logo.webp" alt="Dad Hour Studios" width="340" height="340">
-  <p class="lead">Below is a collection of games I've built during my Dad Hours.</p>
-  <a class="about" href="#dad-hour">What's a Dad Hour?</a>
-</header>
-<main class="micro" id="games">
-  <h1>Micro Games</h1>
-  <p class="sub">One tiny man, one big house. Free, right here on your phone or computer.</p>
-  <a class="big first" href="mini-golf/">
-    <video muted loop playsinline preload="none" poster="trailers/micro-golf.jpg" src="trailers/micro-golf.mp4" aria-hidden="true"></video>
-    <span class="cap"><span class="txt"><strong>Micro Golf</strong><span>Real golf for a tiny golfer. Three courses, live leaderboards.</span></span><span class="play">▶ Play</span></span>
-  </a>
-  <a class="big" href="micro-skate/">
-    <video muted loop playsinline preload="none" poster="trailers/micro-skate.jpg" src="trailers/micro-skate.mp4" aria-hidden="true"></video>
-    <span class="cap"><span class="txt"><strong>Micro Skate</strong><span>Two minutes. Beat my score.</span></span><span class="play">▶ Play</span></span>
-  </a>
-  <a class="big" href="floor-is-lava/">
-    <video muted loop playsinline preload="none" poster="trailers/floor-is-lava.jpg" src="trailers/floor-is-lava.mp4" aria-hidden="true"></video>
-    <span class="cap"><span class="txt"><strong>Micro Floor is Lava</strong><span>Hop the furniture. Beat my time.</span></span><span class="play">▶ Play</span></span>
-  </a>
-</main>
-<h2>More big ones</h2>
-<section class="reel" aria-roledescription="carousel" aria-label="Trailers">
+<header class="top"><div class="wrap">
+  <a class="home" href="#top"><img src="logo.webp" alt="Dad Hour Studios" width="42" height="42"><span>Dad Hour Studios</span></a>
+  <a href="#micro-man">Micro Man</a><a href="#kids">Kids</a><a href="#dads">Dad's</a><a href="#dad-hour">About</a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Games I've built during my Dad Hours</h1>
+    <p>Free to play, right here on your phone or computer.</p>
+    <a class="btn meet" href="#micro-man"><img src="micro-man-face.webp" alt="" width="48" height="48">Meet Micro Man</a><a class="more" href="#dad-hour">What's a Dad Hour?</a>
+  </div>
+  <img class="logo" src="logo.webp" alt="Dad Hour Studios: a dad giving a thumbs up with a kid on his shoulders and one on his arm" width="560" height="560">
+</div></div>
+<section class="mm" id="micro-man"><div class="wrap">
+  <div class="head">
+    <img src="micro-man.webp" alt="Micro Man, in a tuxedo, giving a thumbs up" width="654" height="840">
+    <div><h2>Micro Man<a class="copy" href="#micro-man" aria-label="Copy a link to Micro Man" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2><p class="sub">One tiny man, one big house. He golfs it, skates it and keeps off the lava.</p></div>
+  </div>
+  <div class="games">
+    <a class="game" href="mini-golf/">
+      <video muted loop playsinline preload="none" poster="trailers/micro-golf.jpg" src="trailers/micro-golf.mp4" aria-hidden="true" tabindex="-1"></video>
+      <span class="txt"><strong>Micro Golf</strong><span>Real golf for a tiny golfer. Three courses to play.</span><em class="lb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v5M8 21h8"/></svg>Global leaderboards</em></span><span class="btn">Play</span>
+    </a>
+    <a class="game" href="micro-skate/">
+      <video muted loop playsinline preload="none" poster="trailers/micro-skate.jpg" src="trailers/micro-skate.mp4" aria-hidden="true" tabindex="-1"></video>
+      <span class="txt"><strong>Micro Skate</strong><span>Two minutes on the board. Beat my score.</span><em class="lb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v5M8 21h8"/></svg>Global leaderboards</em></span><span class="btn">Play</span>
+    </a>
+    <a class="game" href="floor-is-lava/">
+      <video muted loop playsinline preload="none" poster="trailers/floor-is-lava.jpg" src="trailers/floor-is-lava.mp4" aria-hidden="true" tabindex="-1"></video>
+      <span class="txt"><strong>Micro Floor is Lava</strong><span>Hop the furniture to the cookie jar. Beat my time.</span><em class="lb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v5M8 21h8"/></svg>Global leaderboards</em></span><span class="btn">Play</span>
+    </a>
+  </div>
+  <div class="proto" id="prototyping">
+    <h3>Currently prototyping...<a class="copy" href="#prototyping" aria-label="Copy a link to Currently prototyping" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h3>
+    <a class="game" href="laser-tag-lab/">
+      <img src="shots/laser-tag-lab.webp" alt="" width="940" height="494" loading="lazy">
+      <span class="txt"><strong>Micro Laser Tag</strong><span>Capture the flag in the basement, four a side with bots. Still being built, so expect rough edges.</span></span><span class="btn">Try it</span>
+    </a>
+  </div>
+</div></section>
+<section class="trailers" id="trailers"><div class="wrap">
+  <h2>More big ones<a class="copy" href="#trailers" aria-label="Copy a link to More big ones" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2>
+  <section class="reel" aria-roledescription="carousel" aria-label="Trailers">
   <div class="track">
   <article class="slide" aria-roledescription="slide" aria-label="Callsign Challenge">
     <div class="screen">
       <video muted playsinline preload="none" poster="trailers/callsign.jpg" src="trailers/callsign.mp4" data-sound aria-label="Callsign Challenge trailer"></video>
       <i class="bar"></i>
-      <button class="sound" type="button" hidden>🔇 Tap for sound</button>
+      <button class="sound" type="button" hidden>Turn sound on</button>
     </div>
-    <div class="cap"><div><strong>Callsign Challenge</strong><span>Toy planes dogfight in the basement and the pool</span></div><a class="play" href="dogfight/">▶ Play</a></div>
+    <div class="cap"><div><strong>Callsign Challenge</strong><span>Toy planes dogfight in the basement and the pool</span></div><a class="btn" href="dogfight/">Play</a></div>
   </article>
   <article class="slide" aria-roledescription="slide" aria-label="Marble Run">
     <div class="screen">
       <video muted playsinline preload="none" poster="trailers/marble-run.jpg" src="trailers/marble-run.mp4" data-sound aria-label="Marble Run trailer"></video>
       <i class="bar"></i>
-      <button class="sound" type="button" hidden>🔇 Tap for sound</button>
+      <button class="sound" type="button" hidden>Turn sound on</button>
     </div>
-    <div class="cap"><div><strong>Marble Run</strong><span>Build glowing marble tracks, then race them</span></div><a class="play" href="marble-run-lab/">▶ Play</a></div>
+    <div class="cap"><div><strong>Marble Run</strong><span>Build glowing marble tracks, then race them</span></div><a class="btn" href="marble-run-lab/">Play</a></div>
   </article>
   <article class="slide" aria-roledescription="slide" aria-label="Hide the Elf">
     <div class="screen">
       <video muted playsinline preload="none" poster="trailers/hide-elf.jpg" src="trailers/hide-elf.mp4" data-sound aria-label="Hide the Elf trailer"></video>
       <i class="bar"></i>
-      <button class="sound" type="button" hidden>🔇 Tap for sound</button>
+      <button class="sound" type="button" hidden>Turn sound on</button>
     </div>
-    <div class="cap"><div><strong>Hide the Elf</strong><span>Christmas hide-and-seek, with friends online</span></div><a class="play" href="hide-elf/">▶ Play</a></div>
+    <div class="cap"><div><strong>Hide the Elf</strong><span>Christmas hide-and-seek, with friends online</span></div><a class="btn" href="hide-elf/">Play</a></div>
   </article>
   </div>
   <button class="arrow prev" type="button" aria-label="Previous trailer">‹</button>
   <button class="arrow next" type="button" aria-label="Next trailer">›</button>
   <div class="dots"></div>
 </section>
-<h2>Kids' Games</h2>
-<nav>
+</div></section>
+<section class="kids" id="kids"><div class="wrap">
+  <h2>Kids' Games<a class="copy" href="#kids" aria-label="Copy a link to Kids' Games" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2>
+  <div class="cards">
   <a href="vehicles/"><img src="shots/vehicles.webp" alt="" width="480" height="300" loading="lazy"><b>Vehicles</b></a>
   <a href="garbage/"><img src="shots/garbage.webp" alt="" width="480" height="300" loading="lazy"><b>Garbage Truck</b></a>
   <a href="dino/"><img src="shots/dino.webp" alt="" width="480" height="300" loading="lazy"><b>Dino</b></a>
@@ -146,18 +188,23 @@
   <a href="reading/"><img src="shots/reading.webp" alt="" width="480" height="300" loading="lazy"><b>Reading Rainbow</b></a>
   <a href="backyard/"><img src="shots/backyard.webp" alt="" width="480" height="300" loading="lazy"><b>The Backyard</b></a>
   <a href="basement/"><img src="shots/basement.webp" alt="" width="480" height="300" loading="lazy"><b>The Basement</b></a>
-</nav>
-<h2>Dad's Games</h2>
-<nav class="dad">
+  </div>
+</div></section>
+<section class="dads" id="dads"><div class="wrap">
+  <h2>Dad's Games<a class="copy" href="#dads" aria-label="Copy a link to Dad's Games" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2>
+  <div class="cards">
   <a href="nautilus-lab/"><img src="shots/nautilus-lab.webp" alt="" width="480" height="300" loading="lazy"><b>Nautilus</b></a>
   <a href="drainage/"><img src="shots/drainage.webp" alt="" width="480" height="300" loading="lazy"><b>Drainage</b></a>
   <a href="brawl/"><img src="shots/brawl.webp" alt="" width="480" height="300" loading="lazy"><b>Brawl</b></a>
   <a href="xrp-bathtub/"><img src="shots/xrp-bathtub.webp" alt="" width="480" height="300" loading="lazy"><b>Ticker Tub</b></a>
-</nav>
-<div class="why" id="dad-hour">
-  <h3>What's a Dad Hour?</h3>
+  </div>
+</div></section>
+<section class="about" id="dad-hour"><div class="wrap">
+  <h2>What's a Dad Hour?<a class="copy" href="#dad-hour" aria-label="Copy a link to What's a Dad Hour?" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2>
   <p>It's the one hour of my day that's all focus: no kids to wrangle, just me and the work. I love my kids, and being a great dad comes first. Dad Hour is my final frontier: the hours before Dad Duties start, or after they end for the day. Sometimes both. When my kids are asleep, I'm on the clock.</p>
-</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Dad Hour Studios</span><a href="https://sean-bostic.github.io/">More from Sean</a></div></footer>
 <script>
 (() => {
   const reel = document.querySelector('.reel'), track = reel.querySelector('.track');
@@ -175,7 +222,7 @@
   function setActive(i) {
     if (i !== cur) { const old = vids[cur]; old.pause(); old.load(); slides[cur].querySelector('.bar').style.width = '0'; cur = i; }
     btns.forEach((b, j) => b.setAttribute('aria-current', j === cur));
-    slides.forEach((s, j) => { const b = s.querySelector('.sound'); if (b) { b.hidden = j !== cur; b.textContent = soundOn ? '🔊 Sound on' : '🔇 Tap for sound'; } });
+    slides.forEach((s, j) => { const b = s.querySelector('.sound'); if (b) { b.hidden = j !== cur; b.textContent = soundOn ? 'Turn sound off' : 'Turn sound on'; } });
     play();
   }
   function go(i) { i = (i + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); setActive(i); }
@@ -196,11 +243,19 @@
 // The Micro games' clips: silent, playing only while on the screen; just the picture for anyone saving data or avoiding motion
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  const vids = [...document.querySelectorAll('.micro video')], seen = new Set();
+  const vids = [...document.querySelectorAll('.mm video')], seen = new Set();
   const run = () => vids.forEach((v) => { if (seen.has(v) && !document.hidden) v.play()?.catch(() => {}); else v.pause(); });
   const io = new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); run(); }, { threshold: 0.4 });
   vids.forEach((v) => io.observe(v)); document.addEventListener('visibilitychange', run);
 })();
+</script>
+<script>
+// the link icon beside each section heading copies that section's address
+document.querySelectorAll('.copy').forEach((a) => a.addEventListener('click', async () => {
+  const s = a.querySelector('span');
+  try { await navigator.clipboard.writeText(a.href); s.textContent = 'Link copied'; } catch { s.textContent = 'Link is in the address bar'; }
+  setTimeout(() => { s.textContent = ''; }, 2000);
+}));
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f6becd7ef8d42cb9c0342ccb126012a"}'></script>
 </body>
