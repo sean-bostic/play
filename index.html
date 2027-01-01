@@ -53,6 +53,16 @@
   .proto .game { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: 1fr auto; background: none; border: 2px dashed rgba(255,243,176,.5); box-shadow: none; }
   .proto img { grid-row: 1 / 3; display: block; width: 100%; height: 100%; aspect-ratio: 40 / 21; object-fit: cover; } .proto .txt { align-self: end; } .proto .btn { justify-self: start; }
 
+  .phone { background: #d9e6f2; color: #14263f; padding-block: clamp(36px, 4.5vw, 56px); } .phone .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; } .phone p { margin: 14px 0 0; font-size: 18px; max-width: 52ch; }
+  .tip h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; font-weight: 800; } .tip ol { margin: 0; padding-left: 24px; font-size: 18px; } .tip li { padding: 3px 0 3px 4px; } .tip li::marker { font-weight: 800; } .tip svg { vertical-align: -3px; } .tip p { margin-top: 8px; font-size: 16px; } .phone a:focus-visible { outline-color: #1d3557; }
+
+  .call { background: #fff3b0; color: #1d3557; } .call h2 { max-width: 22ch; }
+  .story { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: center; margin-top: 28px; }
+  .story video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: #0e1c31; box-shadow: 0 14px 32px rgba(29,53,87,.35); } .story video:focus-visible { outline: 3px solid #1d3557; outline-offset: 3px; }
+  .story h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; font-weight: 900; } .story p { margin: 0 0 14px; } .story .dream { font-size: 20px; line-height: 1.45; font-weight: 700; } .story .btn { margin-top: 8px; }
+  .planes { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; } .planes li { text-align: center; font-size: 15px; font-weight: 700; line-height: 1.25; } .planes img { display: block; width: 100%; height: auto; margin-bottom: 6px; filter: drop-shadow(0 6px 5px rgba(29,53,87,.35)); }
+  .credit { margin: 22px 0 0; font-size: 14px; color: #3c4f69; } .credit a { color: inherit; } .call a:focus-visible { outline-color: #1d3557; }
+
   .trailers { background: linear-gradient(#e63946, #f4743f); }
   .kids { background: linear-gradient(#f4743f, #ffb347); color: #14263f; }
   .dads { background: #ffb347; color: #14263f; padding-top: 0; }
@@ -81,6 +91,8 @@
   footer { background: #14263f; } footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 26px; font-size: 16px; } footer a { color: #fff3b0; padding: 10px 0; text-underline-offset: 4px; }
 
   @media (max-width: 900px) { .kids .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kids .cards a { grid-column: span 1; } .kids .cards a:nth-child(-n+4) { grid-column: span 1; } .kids .cards a:nth-child(-n+2) { grid-column: span 2; } }
+  @media (max-width: 900px) { .story { grid-template-columns: 1fr; gap: 24px; } .planes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .top .wrap { gap: 0; } .top a[href='#dad-hour'] { display: none; } }
   @media (max-width: 720px) {
     .top a:not(.home) { padding: 11px 8px; font-size: 15px; } .top .home span { display: none; }
     .hero .wrap { grid-template-columns: 1fr; gap: 20px; text-align: center; } .hero .logo { order: -1; width: min(62vw, 250px); } .hero p { margin-inline: auto; font-size: 18px; } .hero { padding-block: 26px 40px; }
@@ -91,6 +103,7 @@
     .proto .game { display: flex; } .proto img { height: auto; }
     .kids .cards, .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .kids .cards a:nth-child(n) { grid-column: span 1; } .cards b { font-size: 16px; padding: 10px 12px 12px; }
     .cap { padding: 14px 16px 18px; } .cap strong { font-size: 20px; } .cap .btn { padding: 0 22px; } .arrow { width: 44px; height: 44px; top: calc((100vw - 40px) * 9 / 32 - 22px); }
+    .phone .wrap { grid-template-columns: 1fr; gap: 24px; }
     .about .wrap { grid-template-columns: 1fr; gap: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -99,7 +112,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="home" href="#top"><img src="logo.webp" alt="Dad Hour Studios" width="42" height="42"><span>Dad Hour Studios</span></a>
-  <a href="#micro-man">Micro Man</a><a href="#kids">Kids</a><a href="#dads">Dad's</a><a href="#dad-hour">About</a>
+  <a href="#micro-man">Micro Man</a><a href="#callsign">Callsign</a><a href="#kids">Kids</a><a href="#dads">Dad's</a><a href="#dad-hour">About</a>
 </div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -110,6 +123,21 @@
   </div>
   <img class="logo" src="logo.webp" alt="Dad Hour Studios: a dad giving a thumbs up with a kid on his shoulders and one on his arm" width="560" height="560">
 </div></div>
+<section class="phone" id="phone"><div class="wrap">
+  <div>
+    <h2>Made for your phone<a class="copy" href="#phone" aria-label="Copy a link to Made for your phone" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2>
+    <p>My phone is really the only platform I have during Dad Hour, so every game here is built to play on one. They run fine in your browser too, but I prefer the web app experience.</p>
+  </div>
+  <div class="tip">
+    <h3>Turn a game into an app on iPhone</h3>
+    <ol>
+      <li>Open the game you want in Safari.</li>
+      <li>Tap <b>Share</b> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M8 11H5v10h14V11h-3"/></svg></li>
+      <li>Choose <b>Add to Home Screen</b>.</li>
+    </ol>
+    <p>The game gets its own spot on your Home Screen, and most open full screen with no browser bars in the way.</p>
+  </div>
+</div></section>
 <section class="mm" id="micro-man"><div class="wrap">
   <div class="head">
     <img src="micro-man.webp" alt="Micro Man, in a tuxedo, giving a thumbs up" width="654" height="840">
@@ -137,18 +165,34 @@
     </a>
   </div>
 </div></section>
+<section class="call" id="callsign"><div class="wrap">
+  <h2>The Game I Hope to Get Back Working On<a class="copy" href="#callsign" aria-label="Copy a link to Callsign Challenge" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2>
+  <div class="story">
+    <video controls playsinline preload="none" poster="trailers/callsign-tomcat.jpg" src="trailers/callsign.mp4" aria-label="Callsign Challenge trailer: toy planes dogfight over a backyard pool"></video>
+    <div>
+      <h3>Callsign Challenge</h3>
+      <p class="dream">As a kid, I always dreamed of watching my model planes duke it out in my bedroom. This is that dream, built around my exact collection of model planes.</p>
+      <p>I stopped working on it because coordinating live multiplayer tests got very tiresome. Phone-to-phone multiplayer felt viable, but I'd need to release the app first.</p>
+      <p>If I get around to turning it into a downloadable app, this becomes my top priority, because it's the one filled with passion.</p>
+      <a class="btn" href="dogfight/">Play it as it is today</a>
+    </div>
+  </div>
+  <ul class="planes">
+    <li><img src="shots/planes/spitfire.webp" alt="" width="400" height="250" loading="lazy">Spitfire</li>
+    <li><img src="shots/planes/sbd.webp" alt="" width="400" height="250" loading="lazy">SBD Dauntless</li>
+    <li><img src="shots/planes/x1.webp" alt="" width="400" height="250" loading="lazy">Bell X-1</li>
+    <li><img src="shots/planes/x15.webp" alt="" width="400" height="250" loading="lazy">X-15</li>
+    <li><img src="shots/planes/xb35.webp" alt="" width="400" height="250" loading="lazy">XB-35</li>
+    <li><img src="shots/planes/f14.webp" alt="" width="400" height="250" loading="lazy">F-14 Tomcat</li>
+    <li><img src="shots/planes/f16.webp" alt="" width="400" height="250" loading="lazy">F-16</li>
+    <li><img src="shots/planes/typhoon.webp" alt="" width="400" height="250" loading="lazy">Typhoon</li>
+  </ul>
+  <p class="credit">Plane models: Spitfire by barking_dogo, SBD by PaintedTarget, X-1 and XB-35 by helijah, X-15 by cmoreau, F-14 by manilov.ap, F-16 by fahmy, Typhoon by robnewman76. All <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shown as they look in the game.</p>
+</div></section>
 <section class="trailers" id="trailers"><div class="wrap">
   <h2>More big ones<a class="copy" href="#trailers" aria-label="Copy a link to More big ones" title="Copy link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><span role="status"></span></a></h2>
   <section class="reel" aria-roledescription="carousel" aria-label="Trailers">
   <div class="track">
-  <article class="slide" aria-roledescription="slide" aria-label="Callsign Challenge">
-    <div class="screen">
-      <video muted playsinline preload="none" poster="trailers/callsign.jpg" src="trailers/callsign.mp4" data-sound aria-label="Callsign Challenge trailer"></video>
-      <i class="bar"></i>
-      <button class="sound" type="button" hidden>Turn sound on</button>
-    </div>
-    <div class="cap"><div><strong>Callsign Challenge</strong><span>Toy planes dogfight in the basement and the pool</span></div><a class="btn" href="dogfight/">Play</a></div>
-  </article>
   <article class="slide" aria-roledescription="slide" aria-label="Marble Run">
     <div class="screen">
       <video muted playsinline preload="none" poster="trailers/marble-run.jpg" src="trailers/marble-run.mp4" data-sound aria-label="Marble Run trailer"></video>
