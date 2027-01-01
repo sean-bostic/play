@@ -14,6 +14,8 @@
   #tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; } #tray button { border-color: var(--c); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; font-size: .85em; min-width: 72px; } #tray button { touch-action: none; } #tray img { pointer-events: none; width: 2.9em; height: 2.9em; } #go { align-self: center; } #tray .on { background: var(--c); color: #1c1730; } #tray .pick { border-color: #fff; }
   #way i { display: inline-block; width: 1em; height: 1em; border-radius: 50%; margin-right: 8px; vertical-align: -0.12em; border: 2px solid #fff; }
   @media (min-width: 1200px) and (min-height: 700px) { html, body { font-size: 22px; } button, label { min-height: 64px; border-radius: 20px; } #tip, #hint { font-size: 28px; } #fps { font-size: 20px; } #sense { width: 220px; } }
+  #extra { display: flex; flex-basis: 100%; gap: 8px; justify-content: center; flex-wrap: wrap; pointer-events: none; } #extra > * { pointer-events: auto; }
+  @media (max-height: 480px) { .bar { gap: 6px; padding-top: 4px; padding-bottom: 4px; } button { font-size: 14px; min-height: 40px; padding: 6px 10px; border-radius: 12px; } .setup.upper { justify-content: flex-start; } .setup #tip { flex: 1 1 200px; font-size: 15px; text-align: left; align-self: center; } #tray { gap: 6px; } #tray button { flex-direction: row; min-width: 0; padding: 2px 8px; } #tray img { width: 2em; height: 2em; } }
   #tip, #hint { flex-basis: 100%; text-align: center; font-size: 18px; text-shadow: 0 1px 6px #000, 0 0 2px #000; pointer-events: none; }
   #go, #start, #good { background: #ffc531; color: #1c1730; }
   label { display: flex; align-items: center; gap: 8px; background: rgba(28,23,48,.82); border-radius: 16px; padding: 0 14px; min-height: 48px; } #sense { width: 110px; touch-action: pan-x; accent-color: #ffc531; }
@@ -38,10 +40,10 @@
 </script>
 </head><body data-mode="title">
 <video id="cam" playsinline muted autoplay></video><canvas id="top"></canvas>
-<div class="bar upper setup"><div id="tip"></div><button id="smaller">− Smaller</button><button id="bigger">+ Bigger</button><button id="off">Remove</button><button id="flip">🔄 Camera</button><button id="way"></button><button id="sync">🎯 Sync sticks</button><button id="reset">🗑 Reset</button></div>
+<div class="bar upper setup"><div id="tip"></div><button id="smaller">− Smaller</button><button id="bigger">+ Bigger</button><button id="off">Remove</button><button id="reset">🗑 Reset</button><button id="more" aria-label="More">⚙️</button><div id="extra" hidden><button id="sync">🎯 Sync sticks</button><button id="flip">🔄 Camera</button><button id="way"></button></div></div>
 <div class="bar upper sync"><div id="hint"></div></div><div class="bar lower sync"><button id="skip">Skip</button><button id="again" hidden>Try again</button><button id="good" hidden>👍 Looks good</button></div>
 <div class="bar lower setup"><div id="tray"></div><button id="go">▶ Play</button></div>
 <div class="bar lower play"><div id="fps"></div><button id="move">✋ Move drums</button><label>Light taps <input id="sense" type="range" min="0" max="1" step="0.05"></label></div>
-<div id="title"><h1>Couch Drums</h1><p>Set the camera so it can see the couch and stays still. Put a drum on each cushion, then whack away with a blue-taped stick.</p><button id="start">Start</button><p>The camera picture never leaves this device.</p><p id="why"></p></div>
+<div id="title"><h1>Couch Drums</h1><p>Set the camera so it can see the couch and stays still. Tap a cushion and a line goes around it: now it's a drum. Whack it with a blue-taped stick.</p><button id="start">Start</button><p>The camera picture never leaves this device.</p><p id="why"></p></div>
 <div id="say"></div>
-<script src="drums.js?v=59d0b9f"></script></body></html>
+<script src="drums.js?v=9a21d9a"></script></body></html>
