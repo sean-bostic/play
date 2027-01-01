@@ -21,7 +21,7 @@
   label { display: flex; align-items: center; gap: 8px; background: rgba(28,23,48,.82); border-radius: 16px; padding: 0 14px; min-height: 48px; } #sense { width: 110px; touch-action: pan-x; accent-color: #ffc531; }
   #fps { flex-basis: 100%; text-align: center; font-size: 14px; text-shadow: 0 1px 4px #000; pointer-events: none; }
   #title { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px; background: #1c1730; } [data-mode=title] #title { display: flex; }
-  h1 { font-size: clamp(44px, 12vmin, 84px); line-height: 1; margin: 0; color: #ffc531; } #title p { margin: 0; max-width: 30em; font-weight: 600; } #start { font-size: 24px; padding: 14px 34px; } #why { color: #ff8f86; }
+  h1 { font-size: clamp(44px, 12vmin, 84px); line-height: 1; margin: 0; color: #ffc531; } #title p { margin: 0; max-width: 30em; font-weight: 600; } #start { font-size: 24px; padding: 14px 34px; } #why { color: #ff8f86; } #when { font-size: 14px; opacity: .7; }
   #say { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); background: #1c1730; padding: 14px 20px; border-radius: 16px; opacity: 0; transition: opacity .2s; pointer-events: none; } #say.up { opacity: 1; }
 </style>
 <style id="touch-feel">
@@ -44,6 +44,6 @@
 <div class="bar upper sync"><div id="hint"></div></div><div class="bar lower sync"><button id="skip">Skip</button><button id="again" hidden>Try again</button><button id="good" hidden>👍 Looks good</button></div>
 <div class="bar lower setup"><div id="tray"></div><button id="go">▶ Play</button></div>
 <div class="bar lower play"><div id="fps"></div><button id="move">✋ Move drums</button><label>Light taps <input id="sense" type="range" min="0" max="1" step="0.05"></label></div>
-<div id="title"><h1>Couch Drums</h1><p>Set the camera so it can see the couch and stays still. Tap a cushion and a line goes around it: now it's a drum. Whack it with a blue-taped stick.</p><button id="start">Start</button><p>The camera picture never leaves this device.</p><p id="why"></p></div>
+<div id="title"><h1>Couch Drums</h1><p>Set the camera so it can see the couch and stays still. Tap a cushion and a line goes around it: now it's a drum. Whack it with a blue-taped stick.</p><button id="start">Start</button><p>The camera picture never leaves this device.</p><p id="why"></p><p id="when"></p></div>
 <div id="say"></div>
-<script src="drums.js?v=9a21d9a"></script></body></html>
+<script src="drums.js?v=8f6c665"></script></body></html>
