@@ -10,12 +10,12 @@
   .bar { position: fixed; left: 0; right: 0; display: none; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 10px calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left)); pointer-events: none; } .bar > * { pointer-events: auto; }
   .dragging .bar { opacity: .15; }
   .upper { top: env(safe-area-inset-top); } .lower { bottom: env(safe-area-inset-bottom); }
-  [data-mode=setup] .setup, [data-mode=play] .play { display: flex; }
+  [data-mode=setup] .setup, [data-mode=play] .play, [data-mode=sync] .sync { display: flex; }
   #tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; } #tray button { border-color: var(--c); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; font-size: .85em; min-width: 72px; } #tray button { touch-action: none; } #tray img { pointer-events: none; width: 2.9em; height: 2.9em; } #go { align-self: center; } #tray .on { background: var(--c); color: #1c1730; } #tray .pick { border-color: #fff; }
   #way i { display: inline-block; width: 1em; height: 1em; border-radius: 50%; margin-right: 8px; vertical-align: -0.12em; border: 2px solid #fff; }
-  @media (min-width: 1200px) and (min-height: 700px) { html, body { font-size: 22px; } button, label { min-height: 64px; border-radius: 20px; } #tip { font-size: 28px; } #fps { font-size: 20px; } #sense { width: 220px; } }
-  #tip { flex-basis: 100%; text-align: center; font-size: 18px; text-shadow: 0 1px 6px #000, 0 0 2px #000; pointer-events: none; }
-  #go, #start { background: #ffc531; color: #1c1730; }
+  @media (min-width: 1200px) and (min-height: 700px) { html, body { font-size: 22px; } button, label { min-height: 64px; border-radius: 20px; } #tip, #hint { font-size: 28px; } #fps { font-size: 20px; } #sense { width: 220px; } }
+  #tip, #hint { flex-basis: 100%; text-align: center; font-size: 18px; text-shadow: 0 1px 6px #000, 0 0 2px #000; pointer-events: none; }
+  #go, #start, #good { background: #ffc531; color: #1c1730; }
   label { display: flex; align-items: center; gap: 8px; background: rgba(28,23,48,.82); border-radius: 16px; padding: 0 14px; min-height: 48px; } #sense { width: 110px; touch-action: pan-x; accent-color: #ffc531; }
   #fps { flex-basis: 100%; text-align: center; font-size: 14px; text-shadow: 0 1px 4px #000; pointer-events: none; }
   #title { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px; background: #1c1730; } [data-mode=title] #title { display: flex; }
@@ -38,9 +38,10 @@
 </script>
 </head><body data-mode="title">
 <video id="cam" playsinline muted autoplay></video><canvas id="top"></canvas>
-<div class="bar upper setup"><div id="tip"></div><button id="smaller">− Smaller</button><button id="bigger">+ Bigger</button><button id="off">Remove</button><button id="flip">🔄 Camera</button><button id="way"></button><button id="dye">Other color</button><button id="reset">🗑 Reset</button></div>
+<div class="bar upper setup"><div id="tip"></div><button id="smaller">− Smaller</button><button id="bigger">+ Bigger</button><button id="off">Remove</button><button id="flip">🔄 Camera</button><button id="way"></button><button id="sync">🎯 Sync sticks</button><button id="reset">🗑 Reset</button></div>
+<div class="bar upper sync"><div id="hint"></div></div><div class="bar lower sync"><button id="skip">Skip</button><button id="again" hidden>Try again</button><button id="good" hidden>👍 Looks good</button></div>
 <div class="bar lower setup"><div id="tray"></div><button id="go">▶ Play</button></div>
 <div class="bar lower play"><div id="fps"></div><button id="move">✋ Move drums</button><label>Light taps <input id="sense" type="range" min="0" max="1" step="0.05"></label></div>
 <div id="title"><h1>Couch Drums</h1><p>Set the camera so it can see the couch and stays still. Put a drum on each cushion, then whack away with a blue-taped stick.</p><button id="start">Start</button><p>The camera picture never leaves this device.</p><p id="why"></p></div>
 <div id="say"></div>
-<script src="drums.js?v=fde447f"></script></body></html>
+<script src="drums.js?v=59d0b9f"></script></body></html>
