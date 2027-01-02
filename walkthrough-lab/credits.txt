@@ -17,6 +17,8 @@
 | sketchfab/woodstove.glb | "Wood burning stove" by Emiloly, https://sketchfab.com/3d-models/wood-burning-stove-d3a699e25f9142739dce8af16d8a64cb (made smaller) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | sketchfab/boombox.glb | "Boombox" by Prince Obrymec, https://sketchfab.com/3d-models/boombox-fef048e1891f481a9a7b65e15a014fe0 (made smaller) | Sketchfab Standard |
 | ../college/assets/xbox360.glb | "Xbox 360 FAT (low poly)" by Senkinsky, https://sketchfab.com/3d-models/xbox-360-fat-low-poly-3b8b0231e7214a148246635a03521727 (console and controller split apart) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| sketchfab/couch.glb | "Old Couch" by Oliver Triplett, https://sketchfab.com/3d-models/old-couch-8da7e0d122f544e2862b4e592988e183 (made smaller) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| sketchfab/joint.glb | "Joint scan" by PreyK, https://sketchfab.com/3d-models/joint-scan-0198702303f6405497751c20acbbf2c4 (made smaller) | CC BY 4.0 |
 
 
 # 3D model credits
