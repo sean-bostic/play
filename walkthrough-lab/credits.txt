@@ -10,12 +10,13 @@
 | Folder / file | Source | License |
 |---|---|---|
 | kenney-furniture/ | [Kenney Furniture Kit](https://kenney.nl/assets/furniture-kit) (recoloured in game) | CC0 |
-| poly/stove.glb | "Pot Belly Stove" by Don Carson, [poly.pizza/m/4Zpt6uhxBAC](https://poly.pizza/m/4Zpt6uhxBAC) | [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| poly/oldtv.glb | "old tv" by Justin Randall, [poly.pizza/m/9y-mTmCyefL](https://poly.pizza/m/9y-mTmCyefL) | CC-BY 3.0 |
-| poly/crt.glb | "CRT Monitor" by Jarlan Perez, [poly.pizza/m/8jVB0zIXKCv](https://poly.pizza/m/8jVB0zIXKCv) | CC-BY 3.0 |
-| poly/boombox.glb | "Boombox" by Poly by Google, [poly.pizza/m/4hZk7Fg8KiP](https://poly.pizza/m/4hZk7Fg8KiP) | CC-BY 3.0 |
 | poly/widedresser.glb | "Wide Dresser" by Jarlan Perez, [poly.pizza/m/3um_R3zPdkZ](https://poly.pizza/m/3um_R3zPdkZ) (recoloured in game) | CC-BY 3.0 |
-| quaternius/shiba.glb | "Shiba Inu" by Quaternius, [poly.pizza/m/y4wdQpg767](https://poly.pizza/m/y4wdQpg767) | CC0 |
+| sketchfab/retriever.glb | "lying golden retriever dog" by SALT21_Content_Realization, https://sketchfab.com/3d-models/lying-golden-retriever-dog-fbe95b8b4c944b2eb7ae89b138e6da34 (made smaller; tinted redder in game) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| sketchfab/panasonic.glb | "Panasonic CRT TV (1990s)" by DamianToons, https://sketchfab.com/3d-models/panasonic-crt-tv-1990s-45f7728e4f534d9393ef1d681137b6d9 (made smaller) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| sketchfab/pc.glb | "Retro CRT Computer (1990s Desktop PC)" by MadeByYeshe, https://sketchfab.com/3d-models/retro-crt-computer-1990s-desktop-pc-ea9faf1298d24497b916c27a4ea38636 (made smaller) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| sketchfab/woodstove.glb | "Wood burning stove" by Emiloly, https://sketchfab.com/3d-models/wood-burning-stove-d3a699e25f9142739dce8af16d8a64cb (made smaller) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| sketchfab/boombox.glb | "Boombox" by Prince Obrymec, https://sketchfab.com/3d-models/boombox-fef048e1891f481a9a7b65e15a014fe0 (made smaller) | Sketchfab Standard |
+| ../college/assets/xbox360.glb | "Xbox 360 FAT (low poly)" by Senkinsky, https://sketchfab.com/3d-models/xbox-360-fat-low-poly-3b8b0231e7214a148246635a03521727 (console and controller split apart) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 
 # 3D model credits
