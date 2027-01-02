@@ -3,5 +3,6 @@ MICRO LASER TAG: a Dad Hour Studios game
 The gun's sounds were recorded from the family's own toy laser gun.
 Sean's hands, suit fittings and skeleton: MakeHuman, CC0.
 Sean's hat (not worn here): "Baseball Player" by patrick.ambrose2840, CC BY 4.0, changed.
+Sniper rifle: "Halo - Sniper Rifle (FREE DOWNLOAD)" by Glitch5970 (sketchfab.com/Glitch5970), CC BY 4.0, made smaller and brighter.
 Lettering: Orbitron by Matt McInerney, SIL Open Font License 1.1.
 Drawn with three.js (MIT). The room is Dad Hour Studios' own basement. The music is made by the game itself.
