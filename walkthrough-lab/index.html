@@ -27,17 +27,19 @@
   #stick i { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: rgba(255,255,255,.55); pointer-events: none; }
   #acts { position: fixed; right: calc(env(safe-area-inset-right) + 20px); bottom: calc(env(safe-area-inset-bottom) + 28px); display: flex; gap: 12px; align-items: flex-end; } #acts button { width: 70px; height: 70px; border-radius: 50%; padding: 0; font-size: 13px; } #jump { margin-bottom: 44px; }
   #hint { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 170px); transform: translateX(-50%); font-size: 13px; text-shadow: 0 1px 3px #000; white-space: nowrap; pointer-events: none; transition: opacity 1s; } #hint.off { opacity: 0; }
-  #menu { position: fixed; inset: 0; background: rgba(8,9,13,.6); display: flex; align-items: center; justify-content: center; z-index: 5; } #list { display: grid; gap: 8px; width: min(340px, 86vw); max-height: 86vh; overflow: auto; touch-action: pan-y; } #list button { display: flex; gap: 14px; align-items: center; text-align: left; background: #1c1f2a; } #list button.on { background: #ffd23f; } #list b { font-size: 24px; }
+  #here { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 200px); transform: translateX(-50%); background: #ffd23f; color: #1b1d26; border: 0; font-size: 16px; padding: 10px 18px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
+  #menu, #todo { position: fixed; inset: 0; background: rgba(8,9,13,.6); display: flex; align-items: center; justify-content: center; z-index: 5; } #list, #dolist { display: grid; gap: 8px; width: min(340px, 86vw); max-height: 86vh; overflow: auto; touch-action: pan-y; } #list button, #dolist button { display: flex; gap: 14px; align-items: center; text-align: left; background: #1c1f2a; } #list button.on { background: #ffd23f; } #list b, #dolist b { font-size: 24px; }
   #load { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #14110f; z-index: 9; }
   .still > :not(canvas) { display: none !important; }
-  @media (hover: hover) and (pointer: fine) { #stick, #acts { display: none; } #hint { bottom: 18px; } }
+  @media (hover: hover) and (pointer: fine) { #stick, #acts { display: none; } #hint { bottom: 18px; } #here { bottom: 48px; } }
 </style></head>
 <body>
 <canvas id="view"></canvas>
-<div id="top"><button id="level"></button><button id="size"></button><button id="who" hidden></button><button id="edit" hidden>✏️ Edit</button><button id="music" hidden>📻 Play</button><button id="next" hidden aria-label="Next song">⏭</button><button id="home" aria-label="Back to the start">↺ Start</button></div>
+<div id="top"><button id="level"></button><button id="size"></button><button id="who" hidden></button><button id="edit" hidden>✏️ Edit</button><button id="do" hidden>🎬 Do…</button><button id="music" hidden>📻 Play</button><button id="next" hidden aria-label="Next song">⏭</button><button id="home" aria-label="Back to the start">↺ Start</button></div>
 <div id="stick"><i></i></div><div id="acts"><button id="run">Run</button><button id="jump">Jump</button></div>
 <div id="hint">Stick: walk · drag: look round</div>
 <div id="menu" hidden><div id="list"></div></div>
+<div id="todo" hidden><div id="dolist"></div></div><button id="here" hidden></button>
 <div id="load">Loading…</div>
-<script src="boot.js?v=65e21b2"></script>
+<script src="boot.js?v=0f6666f"></script>
 </body></html>
